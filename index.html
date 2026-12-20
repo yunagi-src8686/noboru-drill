@@ -109,7 +109,7 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 .vh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0;padding:0!important;margin:0!important;border:0!important}.phl{cursor:pointer;margin-top:6px;display:inline-flex!important}.phl:focus-within{outline:3px solid var(--ume);outline-offset:2px}.pho:not(:empty){margin-top:10px}.pho{display:flex;flex-wrap:wrap;gap:10px}.pho span{position:relative;display:block}.pho button{border:0;padding:0;background:none}.pho img{display:block;width:84px;height:84px;object-fit:cover;border-radius:8px;background:var(--tint)}.pho .rm{position:absolute;right:-8px;top:-8px;width:32px;height:32px;min-height:0;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;line-height:1}.lg .pho{grid-column:1/-1;margin-top:6px}
 #l-ch{display:flex;flex-wrap:wrap;gap:8px}#l-ch button{border:1.5px solid var(--line);background:none;border-radius:20px;padding:6px 14px;font-size:15px}
 #vw{position:fixed;inset:0;z-index:20;background:#17121f;color:#fff;overflow-y:auto;padding:64px 0 24px}#vw img{display:block;width:100%;max-width:900px;margin:0 auto 12px}#vw button{position:fixed;top:12px;right:12px;background:#fff;color:#17121f;border:0;border-radius:8px;padding:8px 18px;font-weight:700}
-.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.five label{text-align:center;font-size:15px;font-weight:700}.five input{text-align:center;padding:8px 2px!important}
+.tt{width:100%;border-collapse:collapse;table-layout:fixed}.tt th{font-size:14px;color:var(--sub);font-weight:700;padding:4px 2px;text-align:center}.tt th:first-child{width:4.2em;text-align:left;font-size:16px;color:var(--ink)}.tt td{padding:3px;text-align:center;font-variant-numeric:tabular-nums}#tf .tt input{margin:0;text-align:center;padding:8px 2px}#tf .tt input.au{color:var(--pur);font-weight:700;background:var(--tint)}.tt tr:last-child th,.tt tr:last-child td{border-top:2px solid var(--line);padding-top:8px}#tr .tt{margin-top:14px}#tr .tt td{padding:7px 2px;font-size:17px}#tr .tt tr{border-bottom:1px solid var(--line)}.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.five label{text-align:center;font-size:15px;font-weight:700}.five input{text-align:center;padding:8px 2px!important}
 .tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:12px 0 4px}.tot b{font-size:46px;font-weight:900;line-height:1.1;color:var(--pur)}.tot strong{font-size:20px}
 .gap{padding:26px 0 4px}.gap li{display:grid;grid-template-columns:2.4em minmax(0,1fr) 6.6em;gap:10px;align-items:center;padding:8px 0}.gap ul{list-style:none;margin:0;padding:0}.gap .tr{position:relative;height:16px;background:var(--tint);border-radius:4px}.gap .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--pur);border-radius:0 4px 4px 0}.gap .tr u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--ume);box-shadow:0 0 0 2px var(--bg)}.gap .tr em{position:absolute;bottom:22px;font-style:normal;font-size:13px;color:var(--sub);transform:translateX(-50%);white-space:nowrap}.gap .v{text-align:right;line-height:1.3}.gap .v b{display:block;font-size:19px}.gap .v span{font-size:13px;color:var(--sub)}
 #tc{display:block;width:100%;height:210px}#tc text{fill:var(--sub);font-size:13px}#tc .s{fill:var(--ink);font-weight:700}
@@ -121,10 +121,9 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 <h3 style="margin-top:34px" id="th">テストの結果を書く</h3>
 <form id="tf" novalidate><label>受けた日<input type="date" id="t-d"></label><label>種類<select id="t-y"><option>過去問</option><option>模試</option><option>実力テスト</option><option>定期テスト</option><option>その他</option></select></label>
 <label class="fu">テストの名前<input id="t-m" autocomplete="off" placeholder="例：茨城 令和7年度"></label>
-<div class="fu"><div class="five" id="t5"></div></div>
+<label>1教科の満点<input id="t-f" inputmode="numeric" value="100"></label><label>受けた人数<input id="t-n" inputmode="numeric" placeholder="120"></label><div class="fu"><table class="tt" id="t5"><thead><tr><th></th><th>点数</th><th>順位</th><th>偏差値</th></tr></thead><tbody></tbody></table><p class="sm" style="margin-top:6px">人数と順位を入れると、偏差値の見当が出るよ。空けておいてもOK。</p></div>
 <div class="fu phb"><b>答案や成績表の写真</b><div class="pho" id="t-ph"></div><label class="b lb phl"><input type="file" accept="image/*" multiple id="t-pi" class="vh">写真をとる・えらぶ</label><p class="sm" id="t-pm" role="status"></p></div>
-<label>1教科の満点<input id="t-f" inputmode="numeric" value="100"></label><label>5教科の偏差値<input id="t-h" inputmode="decimal" placeholder="模試のとき"></label>
-<label class="fu">第一志望の判定<select id="t-j"><option value="">なし</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+
 <label class="fu">ひとこと<textarea id="t-x" rows="2" placeholder="例：数学の大問6に時間が足りなかった"></textarea></label>
 <label class="fu">次の作戦<input id="t-w" autocomplete="off" maxlength="80" placeholder="例：毎日1問、図形の証明を書く"></label>
 <div class="fu row"><button class="b m" id="t-go">記録する</button><button type="button" class="b" id="t-no" hidden>直すのをやめる</button><span class="sm" id="t-e" role="status"></span></div></form>
@@ -448,7 +447,7 @@ async function auto(k){const ids=[...S.pf[k]],m=$(k+'-pm'),me=++octk;if(!ids.len
   let o;try{o=guess(await ocread(ids,k))}catch{if(me===octk)m.textContent='';return}if(me!==octk||!S.pf[k].length)return;const put=[];
   if(k==='l'){const f=$('lf');if(o.s&&!f.dataset.s){$v('s').value=o.s;put.push(o.s)}for(const i of['m','p1','p2'])if(o[i]&&!$v(i).value)$v(i).value=o[i];if(o.r&&$v('r').value==='1')$v('r').value=String(o.r);
     if($v('m').value)put.push($v('m').value);if($v('p1').value)put.push('p.'+$v('p1').value+($v('p2').value?'〜'+$v('p2').value:''));if(+$v('r').value>1)put.push($v('r').value+'回目');f.dispatchEvent(new Event('input'))}
-  else{SU.forEach((s,i)=>{const x=o.raw.match(new RegExp(s[0]+'\\s*'+s[1]+'[^0-9\\n]{0,6}(\\d{1,3})(?![\\d.])'));if(x&&+x[1]<=100&&!$('t-v'+i).value){$('t-v'+i).value=x[1];put.push(s+x[1])}});const x=o.t.match(/偏差値[^0-9]{0,4}(\d\d(?:\.\d)?)/);if(x&&!$t('h').value){$t('h').value=x[1];put.push('偏差値'+x[1])}$('tf').dispatchEvent(new Event('input'))}
+  else{SU.forEach((s,i)=>{const x=o.raw.match(new RegExp(s[0]+'\\s*'+s[1]+'[^0-9\\n]{0,6}(\\d{1,3})(?![\\d.])'));if(x&&+x[1]<=100&&!$('t-v'+i).value){$('t-v'+i).value=x[1];put.push(s+x[1])}});const x=o.t.match(/偏差値[^0-9]{0,4}(\d\d(?:\.\d)?)/);if(x&&!$t('h').value){$t('h').value=x[1];put.push('偏差値'+x[1])}const rk=o.t.match(/順位[^0-9]{0,6}(\d{1,3})(?:位)?[\/／](\d{2,3})/);if(rk&&!$t('r5').value&&+rk[1]<=+rk[2]){$t('r5').value=rk[1];$t('n').value||=rk[2];put.push(`順位${rk[1]}/${rk[2]}`)}$('tf').dispatchEvent(new Event('input'))}
   m.textContent=put.length?'自動：'+put.join('・')+'（ちがったら直してね）':'文字を読み取れなかった。手で入れてね。'}
 $('l-s').addEventListener('change',()=>{$('lf').dataset.s=1});
 // どの記録にも使われていない写真と、送ってから60日たった写真を片づける
@@ -470,7 +469,7 @@ function line(e){
   if(e.k==='miss')return `まちがい直し ${e.c}問（できた ${e.ok}）`;
   if(e.k==='aloud')return `音読「${e.m}${e.w?' '+e.w:''}」 `+(Array.isArray(e.au)?`録音${e.c}本（合計${e.sc}秒）`:e.c+'回')+(e.v?`・${e.v}`:'')+(e.f?`（${e.f}）`:'');
   if(e.k==='kata')return `型トレ「${e.m}」 ${e.c}周`+(e.n?`（言えた ${e.ok}/${e.n}・録音 ${e.rc||0}）`:'');
-  if(e.k==='test'){const c=calc(e);return `${e.y}「${e.m}」${pn_(e)} `+SU.map((s,i)=>e.v[i]==null?'':s+e.v[i]).filter(Boolean).join(' ')+`／合計 ${c.raw}/${c.full}点（目標${c.goal}点${c.n<5?'・'+c.n+'教科':''}${e.f!==100?'・100点換算で'+c.got+'点':''}、${gapT(c.got-c.goal)}）`+(e.h?` 偏差値${e.h}`:'')+(e.j?` ${e.j}判定`:'')}
+  if(e.k==='test'){const c=calc(e);return `${e.y}「${e.m}」${pn_(e)} `+SU.map((s,i)=>e.v[i]==null?'':s+e.v[i]).filter(Boolean).join(' ')+`／合計 ${c.raw}/${c.full}点（目標${c.goal}点${c.n<5?'・'+c.n+'教科':''}${e.f!==100?'・100点換算で'+c.got+'点':''}、${gapT(c.got-c.goal)}）`+(e.h||e.s?.some(x=>x!=null)?` ${e.au?.length&&e.y!=='模試'?'校内':''}偏差値`+(e.h?`${e.au?.includes(5)?'約':''}${e.h}`:'')+(e.s?.some(x=>x!=null)?`（${SU.map((s,i)=>e.s[i]==null?'':s+(e.au?.includes(i)?'約':'')+e.s[i]).filter(Boolean).join(' ')}）`:''):'')+(e.r?.[5]?` ${e.r[5]}位${e.n?'/'+e.n+'人':''}`:'')+(e.j?` ${e.j}判定`:'')}
   if(e.k==='drill'){const v=Object.values(e.r);return `ドリル「${e.m}」 一回でできた ${v.filter(x=>x===2).length}/${v.length}問`+(e.gn?`・類題 ${e.go||0}/${e.gn}`:'')}
   return `${e.s}「${e.m}」`+pn_(e)+(e.p1?` p.${e.p1}${e.p2&&e.p2!==e.p1?'〜'+e.p2:''}`:'')+` ${e.r>=4?'4回目以上':e.r+'回目'}`+(e.n?` できた ${e.ok??'？'}/${e.n}問`:'')+(e.t?` ${e.t}分`:'')}
 const byDay=l=>[...new Set(l.map(e=>e.d))].sort().map(d=>[d,l.filter(e=>e.d===d)]);
@@ -520,7 +519,7 @@ $('sd').onclick=()=>{S.l.forEach(e=>{if(sentIds.includes(e.id))e.sent=day()});sa
 if(S.f?.v){edit=S.l.some(e=>e.id===S.f.edit)?S.f.edit:null;dt=!!S.f.dt;for(const k of FL)if(S.f.v[k]!=null)$v(k).value=S.f.v[k];if(edit){$('l-mo').open=true;$('lh').textContent='記録を直す';$('l-go').textContent='直して保存';$('l-no').hidden=false}}
 // ---- 志望校までの差と、ひとこと ----
 function dist(){
-  const T=tests(),s=T.filter(x=>calc(x).n===5).at(-1)||T.at(-1),hv=T.filter(x=>x.h).at(-1),H=hs()[0],c=s&&calc(s),left=Math.max(0,Math.round((pd(XD())-pd(day()))/864e5));
+  const T=tests(),s=T.filter(x=>calc(x).n===5).at(-1)||T.at(-1),hv=T.filter(x=>x.h&&!(x.au?.includes(5)&&x.y!=='模試')).at(-1),H=hs()[0],c=s&&calc(s),left=Math.max(0,Math.round((pd(XD())-pd(day()))/864e5));
   const o={H,s,c,hv,left,w:T.filter(x=>x.w).at(-1)?.w||''};
   if(c)o.gap=r1(c.goal-c.got);if(H?.h&&hv)o.hg=r1(H.h-hv.h);
   if(!s){o.msg='最近のテストの点を入れてみよう。';return o}
@@ -541,14 +540,19 @@ function distCard(){
 const r1=x=>Math.round(x*10)/10,gapT=g=>g>=0?(g?'目標より＋'+r1(g)+'点':'目標ぴったり'):'あと'+r1(-g)+'点';
 function calc(e){let raw=0,got=0,goal=0,n=0;e.v.forEach((x,i)=>{if(x!=null){raw+=x;got+=x/e.f*100;goal+=S.g[i];n++}});return{raw,full:n*e.f,got:r1(got),goal,n}}
 let te=null,td=false,sel=null;
-const TL=['d','y','m','f','h','j','x','w'],$t=i=>$('t-'+i);
-$('t5').append(...SU.map((s,i)=>el('label',{},s,el('input',{id:'t-v'+i,inputMode:'numeric'}))));
+const TL=['d','y','m','f','h','x','w'],$t=i=>$('t-'+i);
+// 順位と人数から偏差値の見当（点の散らばりが、ふつうの山の形だとして計算）
+const ncdf=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-d:d},hen=(r,n)=>{if(!(n>=2&&r>=1&&r<=n))return null;const p=1-(r-.5)/n;let a=-4,b=4;for(let i=0;i<50;i++){const m=(a+b)/2;ncdf(m)<p?a=m:b=m}return Math.min(80,Math.max(20,Math.round((50+10*a)*10)/10))};
+const tnum=i=>{const s=$(i).value.normalize('NFKC').trim();return s===''||isNaN(+s)?null:+s},HID=i=>i<5?'t-s'+i:'t-h';
+{const I=(id,l,m='numeric')=>{const x=el('input',{id,inputMode:m,autocomplete:'off'});x.setAttribute('aria-label',l);return x};$('t5').tBodies[0].append(...[...SU,'5教科'].map((s,i)=>el('tr',{},el('th',{scope:'row',textContent:s}),el('td',{},i<5?I('t-v'+i,s+'の点数'):el('b',{id:'t-sum'})),el('td',{},I('t-r'+i,s+'の順位')),el('td',{},I(HID(i),s+'の偏差値','decimal')))))}
+function thens(){const n=tnum('t-n');for(let i=0;i<6;i++){const x=$(HID(i));if(x.value&&!x.classList.contains('au'))continue;const v=hen(tnum('t-r'+i),n);x.value=v??'';x.classList.toggle('au',v!=null)}const v=SU.map((_,i)=>tnum('t-v'+i)).filter(x=>x!=null);$('t-sum').textContent=v.length?v.reduce((a,b)=>a+b,0):''}
+const XT=['n','r0','r1','r2','r3','r4','r5','s0','s1','s2','s3','s4'];
 $('gf').append(...SU.map((s,i)=>el('label',{},s,el('input',{id:'g-'+i,inputMode:'numeric',onchange(){const x=+this.value.normalize('NFKC');if(this.value.trim()&&x>=0&&x<=100)S.g[i]=Math.round(x);save();test()}}))));
 $('gp').append(...Object.keys(PRE).map(k=>el('button',{className:'b',textContent:'合計'+k,onclick(){S.g=[...PRE[k]];save();test()}})));
 const tests=()=>S.l.filter(e=>e.k==='test').sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:S.l.indexOf(a)-S.l.indexOf(b));
-function tclr(){te=null;td=false;S.pf.t=[];pbox('t');$('t-pm').textContent='';for(const k of['m','h','x','w'])$t(k).value='';$t('j').value='';$t('f').value='100';SU.forEach((_,i)=>$('t-v'+i).value='');$t('d').value=day();delete S.tf;tlab()}
+function tclr(){te=null;td=false;S.pf.t=[];pbox('t');$('t-pm').textContent='';for(const k of['m','h','x','w',...XT])$t(k).value='';for(let i=0;i<6;i++)$(HID(i)).classList.remove('au');$t('f').value='100';SU.forEach((_,i)=>$('t-v'+i).value='');$t('d').value=day();delete S.tf;thens();tlab()}
 function tlab(){$('th').textContent=te?'テストの記録を直す':'テストの結果を書く';$('t-go').textContent=te?'直して保存':'記録する';$('t-no').hidden=!te}
-function tedit(e){te=e.id;S.pf.t=[...phs(e)];pbox('t');for(const k of TL)$t(k).value=e[k]??'';SU.forEach((_,i)=>$('t-v'+i).value=e.v[i]??'');tlab();$('t-e').textContent='';const go=()=>$('th').scrollIntoView({block:'start'});if(location.hash==='#test')go();else{location.hash='test';setTimeout(go,60)}}
+function tedit(e){te=e.id;S.pf.t=[...phs(e)];pbox('t');for(const k of TL)$t(k).value=e[k]??'';SU.forEach((_,i)=>$('t-v'+i).value=e.v[i]??'');$t('n').value=e.n??'';for(let i=0;i<6;i++){$('t-r'+i).value=e.r?.[i]??'';if(i<5)$('t-s'+i).value=e.s?.[i]??'';$(HID(i)).classList.toggle('au',!!e.au?.includes(i))}thens();tlab();$('t-e').textContent='';const go=()=>$('th').scrollIntoView({block:'start'});if(location.hash==='#test')go();else{location.hash='test';setTimeout(go,60)}}
 function test(){
   pbox('t');
   $t('d').max=day();if(!td&&!te)$t('d').value=day();
@@ -563,7 +567,7 @@ function test(){
     ul.append(el('li',{},el('b',{textContent:SU[i]}),el('div',{className:'tr',title:`${SU[i]} ${p}点、目標 ${g}点`},bar,tk,...(ul.children.length?[]:[lb])),el('div',{className:'v'},el('b',{textContent:p+'点'}),el('span',{textContent:`目標${g}　${p>=g?'達成':'あと'+r1(g-p)}`}))))});
   box.append(pick,el('div',{className:'tot'},el('b',{textContent:c.got}),el('span',{textContent:`／${c.n*100}点${e.f!==100?'（100点換算）':''}`}),el('strong',{textContent:c.got>=c.goal?(c.got===c.goal?'目標ぴったり！':`目標を${r1(c.got-c.goal)}点こえた！`):`目標${c.goal}点まで あと${r1(c.goal-c.got)}点`})));
   if(prev){const q=r1(c.got-calc(prev).got);box.append(el('p',{className:'sm',textContent:`前の${e.y}（${md(prev.d)}）より ${q>0?'＋'+q:q===0?'±0':'−'+-q}点`}))}
-    if(e.h||e.j)box.append(el('p',{className:'sm',textContent:[e.h&&'偏差値 '+e.h,e.j&&e.j+'判定'].filter(Boolean).join('　')}));
+    if(e.h||e.s?.some(x=>x!=null)||e.r?.some(x=>x!=null)){const ds=(x,i)=>x==null?'—':(e.au?.includes(i)?'約':'')+x,tb=el('tbody',{},...SU.flatMap((s,i)=>e.v[i]==null&&e.s?.[i]==null?[]:[[s,e.v[i],e.r?.[i],e.s?.[i],i]]).concat([['5教科',c.raw,e.r?.[5],e.h,5]]).map(([s,v,k,d,i])=>el('tr',{},el('th',{textContent:s}),el('td',{textContent:v??'—'}),el('td',{textContent:k==null?'—':k+(e.n?`／${e.n}`:'')+'位'}),el('td',{},el('b',{textContent:ds(d,i)})))));box.append(el('table',{className:'tt'},el('thead',{},el('tr',{},...['','点数','順位','偏差値'].map(x=>el('th',{textContent:x})))),tb),...(e.au?.length?[el('p',{className:'sm',style:'margin-top:6px',textContent:e.y==='模試'?'「約」は、順位から出した見当。':'「約」は、学校の中の順位から出した見当。模試の偏差値とは、くらべられないよ。'})]:[]))}
   const gp=el('div',{className:'gap'},ul);gp.firstChild.lastChild&&0;box.append(gp);
   const d=e.v.map((x,i)=>x==null?-999:S.g[i]-x/e.f*100),m=Math.max(...d),b=d.indexOf(m);
   if(m>0){const us=UNITS.filter(u=>!u.nx&&!u.px&&u.s===SU[b]&&allow(u).length).map(u=>[u,allow(u).filter(i=>S.q[i]?.l===2).length/allow(u).length]).sort((a,z)=>a[1]-z[1]),u=us[0][0];
@@ -580,14 +584,14 @@ function chart(L,cur){
   const show=ev=>{const i=ev.target.dataset?.i;if(i!=null)$('tcd').textContent=`${md(P[i].d)} ${P[i].m}：${v[i]}点（${gapT(v[i]-G)}）`};svg.onclick=show;svg.onpointerover=show;$('tcd').textContent=''}
 const tro=new ResizeObserver(()=>{if(!$('v-test').hidden&&!$('tcw').hidden){const T=tests(),e=T.find(x=>x.id===sel)||T.at(-1);if(e&&$('tc').getAttribute('viewBox')!==`0 0 ${$('tc').clientWidth} 210`)chart(T.filter(x=>x.y===e.y&&calc(x).n===5),e)}});tro.observe($('tc'));
 $('tf').onsubmit=ev=>{ev.preventDefault();const num=s=>{s=s.normalize('NFKC').trim();return s===''?null:+s},E=(m,i)=>{$('t-e').textContent=m;$t(i).focus()};
-  const v=SU.map((_,i)=>num($('t-v'+i).value)),f=num($t('f').value)??100,hh=num($t('h').value),o={d:$t('d').value||day(),y:$t('y').value,m:$t('m').value.trim(),f,v,h:hh||undefined,j:$t('j').value,x:$t('x').value.trim(),w:$t('w').value.trim()};
+  const v=SU.map((_,i)=>num($('t-v'+i).value)),f=num($t('f').value)??100,hh=num($t('h').value),o={d:$t('d').value||day(),y:$t('y').value,m:$t('m').value.trim(),f,v,h:hh||undefined,n:tnum('t-n')??undefined,r:[0,1,2,3,4,5].map(i=>tnum('t-r'+i)),s:SU.map((_,i)=>tnum('t-s'+i)),au:[0,1,2,3,4,5].filter(i=>$(HID(i)).value&&$(HID(i)).classList.contains('au')),x:$t('x').value.trim(),w:$t('w').value.trim()};
   if(!o.m)return E('テストの名前を書こう。','m');if(o.d>day())return E('受けた日が未来になっているよ。','d');if(!(f>0))return E('満点を数字で書こう。','f');if(v.every(x=>x==null))return E('1教科だけでも点数を書こう。','v0');
-  const bad=v.findIndex(x=>x!=null&&!(x>=0&&x<=f));if(bad>=0)return E(`${SU[bad]}の点は0〜${f}の数字で書こう。`,'v'+bad);if(hh!=null&&!(hh>0&&hh<100))return E('偏差値を確かめよう。','h');
+  const bad=v.findIndex(x=>x!=null&&!(x>=0&&x<=f));if(bad>=0)return E(`${SU[bad]}の点は0〜${f}の数字で書こう。`,'v'+bad);if(hh!=null&&!(hh>0&&hh<100))return E('偏差値を確かめよう。','h');const bs=o.s.findIndex(x=>x!=null&&!(x>0&&x<100));if(bs>=0)return E(`${SU[bs]}の偏差値を確かめよう。`,'s'+bs);const br=o.r.findIndex(x=>x!=null&&(x<1||x%1||o.n&&x>o.n));if(br>=0)return E(`${[...SU,'5教科'][br]}の順位を確かめよう。`,'r'+br);
   const was=S.l.find(e=>e.id===te);const ph=[...S.pf.t];if(was){Object.assign(was,o,{ph});delete was.sent;sel=was.id}else{const n={id:uid(),k:'test',...o,ph};S.l.push(n);sel=n.id}
   tclr();save();test();$('t-e').textContent=was?'直したよ。':'記録したよ。';$('v-test').scrollIntoView({block:'start'})};
-$('tf').oninput=e=>{if(e.target.id==='t-d')td=true;$('t-e').textContent='';S.tf={te,td,v:Object.fromEntries(TL.map(k=>[k,$t(k).value])),p:SU.map((_,i)=>$('t-v'+i).value)};save()};
+$('tf').oninput=e=>{if(e.target.id==='t-d')td=true;if(/^t-(s\d|h)$/.test(e.target.id))e.target.classList.remove('au');thens();$('t-e').textContent='';S.tf={te,td,v:Object.fromEntries(TL.map(k=>[k,$t(k).value])),p:SU.map((_,i)=>$('t-v'+i).value),z:XT.map(k=>$t(k).value),a:[0,1,2,3,4,5].filter(i=>$(HID(i)).classList.contains('au'))};save()};
 $('t-no').onclick=()=>{tclr();save();$('t-e').textContent=''};
-if(S.tf?.v){te=S.l.some(e=>e.id===S.tf.te)?S.tf.te:null;td=!!S.tf.td;for(const k of TL)if(S.tf.v[k]!=null)$t(k).value=S.tf.v[k];S.tf.p?.forEach((x,i)=>$('t-v'+i).value=x);tlab()}
+if(S.tf?.v){te=S.l.some(e=>e.id===S.tf.te)?S.tf.te:null;td=!!S.tf.td;for(const k of TL)if(S.tf.v[k]!=null)$t(k).value=S.tf.v[k];S.tf.p?.forEach((x,i)=>$('t-v'+i).value=x);S.tf.z?.forEach((x,i)=>$t(XT[i]).value=x);S.tf.a?.forEach(i=>$(HID(i)).classList.add('au'));thens();tlab()}
 // ---- 単元 ----
 const SJ=['英語','数学','国語','理科','社会'];
 // 教科をえらぶと、その教科の練習が全部ここに並ぶ
