@@ -50,9 +50,9 @@ nav a{flex:none;color:#e4dafc;text-decoration:none;padding:11px 12px;min-height:
 <div class="w panel"><button class="b m go" id="start">きょうの10問をはじめる</button><p class="sm" id="mix" style="margin-top:8px"></p>
 <div class="stat"><div><b id="n1">0</b><span class="sm">きょう解いた数</span></div><div><b id="n2">0</b><span class="sm">身についた問題</span></div><div><b id="n3">0</b><span class="sm">復習待ち</span></div></div>
 <div id="dc1"></div><h2 style="margin-top:30px">今やること</h2><p class="sm" id="wk"></p><ul id="week" class="todo"></ul>
-<div class="row" style="margin-top:20px"><a class="b lb" href="#log" id="tolog">記録を見る・先生に送る</a><span class="sm" id="unsent"></span></div>
+<div class="row" style="margin-top:20px"><button class="b m" id="qp">写真で記録</button><a class="b lb" href="#log" id="tolog">記録を見る・先生に送る</a><span class="sm" id="unsent"></span></div>
 <p class="sm" style="margin-top:22px">記録はこの端末のブラウザの中だけに残るよ。いつも同じ端末、同じブラウザで開いてね。問題と解説はAIがつくったもの（過去問は、問題に出典を書いてあるよ）。おかしいと思ったら先生に聞いてみよう。</p>
-<details style="margin-top:14px"><summary style="min-height:44px;cursor:pointer">記録の引っこし・バックアップ</summary><p class="sm">ブラウザの記録は、長く開かなかったりスマホを変えたりすると消えることがあるよ。月に1回コピーして、LINEなどに残しておこう。新しい端末では、下にはって「もどす」を押す。</p><div class="row" style="margin:10px 0"><button class="b" id="bk">記録をコピー</button><button class="b" id="rs">もどす</button></div><textarea id="bkt" class="b" style="width:100%;min-height:90px;font-size:16px" aria-label="記録のデータ" placeholder="コピーした記録をここにはる"></textarea><p class="sm" id="bkm"></p></details></div>
+<details style="margin-top:14px"><summary style="min-height:44px;cursor:pointer">記録の引っこし・バックアップ</summary><p class="sm">ブラウザの記録は、長く開かなかったりスマホを変えたりすると消えることがあるよ。月に1回コピーして、LINEなどに残しておこう。新しい端末では、下にはって「もどす」を押す。写真は移らないので、先に先生へ送っておこう。</p><div class="row" style="margin:10px 0"><button class="b" id="bk">記録をコピー</button><button class="b" id="rs">もどす</button></div><textarea id="bkt" class="b" style="width:100%;min-height:90px;font-size:16px" aria-label="記録のデータ" placeholder="コピーした記録をここにはる"></textarea><p class="sm" id="bkm"></p></details></div>
 </section>
 <style>
 .todo{list-style:none;margin:10px 0 0;padding:0}.todo li{border-bottom:1px solid var(--line)}.todo label{display:flex;gap:12px;padding:11px 2px;align-items:flex-start;cursor:pointer}.todo input{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--btn)}.todo input:checked+span{color:var(--sub);text-decoration:line-through}
@@ -66,9 +66,11 @@ nav a{flex:none;color:#e4dafc;text-decoration:none;padding:11px 12px;min-height:
 .lg{list-style:none;margin:0;padding:0}.lg li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border-bottom:1px solid var(--line);padding:12px 0}.lg button{border:0;background:none;color:var(--pur);text-decoration:underline;padding:0 4px}.lg .row{grid-column:1/-1;gap:4px 14px}.tag{font-size:14px;font-weight:700;color:var(--ume)}.tag.ok{color:var(--ok)}.dy{font-size:17px;margin:22px 0 0}
 </style>
 <section id="v-log" hidden><div class="w panel"><h2>勉強の記録</h2><p>ドリルと型トレは自動で残るよ。テキストやワークは、終わったら下に書こう。送るのは、あとでまとめてでOK。</p>
-<div class="send"><b id="sn"></b><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wa" checked style="width:22px;height:22px;accent-color:var(--btn)">説明問題で書いた答えも入れる</label><div class="row"><button class="b m" id="sc">まとめてコピー</button><button class="b" id="sd" hidden>LINEで送った</button></div><p class="sm" id="sm" role="status" style="margin-top:8px"></p><details id="pv"><summary style="min-height:44px;cursor:pointer;padding-top:8px">送る文を見る</summary><pre id="pt" style="white-space:pre-wrap;font:inherit;font-size:14px;margin:0"></pre></details></div>
-<h3 id="lh">テキスト・ワークを記録する</h3>
+<div class="send"><b id="sn"></b><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="wa" checked style="width:22px;height:22px;accent-color:var(--btn)">説明問題で書いた答えも入れる</label><div class="row"><button class="b m" id="sc">文をコピー</button><button class="b m" id="sp" hidden></button><button class="b" id="sd" hidden>LINEで送った</button></div><p class="sm" id="sm" role="status" style="margin-top:8px"></p><details id="pv"><summary style="min-height:44px;cursor:pointer;padding-top:8px">送る文を見る</summary><pre id="pt" style="white-space:pre-wrap;font:inherit;font-size:14px;margin:0"></pre></details></div>
+<h3 id="lh">テキスト・ワークを記録する</h3><p class="sm">写真だけでも記録できるよ。丸つけしてからとろう。名前や顔、家の中は写らないようにね。先生に送った写真は、60日たつとアプリから消えるよ。</p>
 <form id="lf" novalidate><label>やった日<input type="date" id="l-d"></label><label>教科<select id="l-s"><option>数学</option><option>英語</option><option>国語</option><option>理科</option><option>社会</option><option>その他</option></select></label>
+<div class="fu phb"><b>ノートやワークの写真</b><div class="pho" id="l-ph"></div><label class="b lb phl"><input type="file" accept="image/*" multiple id="l-pi" class="vh">写真をとる・えらぶ</label><p class="sm" id="l-pm" role="status"></p></div>
+<div class="fu" id="l-ch"></div>
 <label class="fu">教材の名前<input id="l-m" list="ml" autocomplete="off" placeholder="例：学校の数学ワーク"><datalist id="ml"></datalist></label>
 <div class="fu"><label for="l-p1">ページ</label><div class="pr"><input id="l-p1" inputmode="numeric" aria-label="最初のページ" placeholder="24"><span>〜</span><input id="l-p2" inputmode="numeric" aria-label="最後のページ" placeholder="27"></div></div>
 <div class="fu"><label for="l-ok">できた問題数 ／ 解いた問題数</label><div class="pr"><input id="l-ok" inputmode="numeric" aria-label="できた問題数" placeholder="9"><span>／</span><input id="l-n" inputmode="numeric" aria-label="解いた問題数" placeholder="12"></div><p class="sm">「できた」は、答えを見ないで解けた問題だけ。</p></div>
@@ -78,6 +80,9 @@ nav a{flex:none;color:#e4dafc;text-decoration:none;padding:11px 12px;min-height:
 <h3 style="margin-top:34px">これまでの記録</h3><div id="logs"></div></div></section>
 <style>
 .dc{background:var(--tint);border-radius:12px;padding:16px 18px;margin:18px 0}.dc h3{font-size:19px}.dc ul{list-style:none;margin:8px 0;padding:0}.dc li{display:grid;grid-template-columns:minmax(3.2em,auto) minmax(0,1fr) auto;gap:8px 14px;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 0}.dc li>a{display:flex;align-items:center;min-height:32px}.dc strong{font-size:19px;color:var(--ume);white-space:nowrap}.dc .me{margin-top:8px;font-weight:700;color:var(--pur)}
+.vh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0;padding:0!important;margin:0!important;border:0!important}.phl{cursor:pointer;margin-top:6px;display:inline-flex!important}.phl:focus-within{outline:3px solid var(--ume);outline-offset:2px}.pho:not(:empty){margin-top:10px}.pho{display:flex;flex-wrap:wrap;gap:10px}.pho span{position:relative;display:block}.pho button{border:0;padding:0;background:none}.pho img{display:block;width:84px;height:84px;object-fit:cover;border-radius:8px;background:var(--tint)}.pho .rm{position:absolute;right:-8px;top:-8px;width:32px;height:32px;min-height:0;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;line-height:1}.lg .pho{grid-column:1/-1;margin-top:6px}
+#l-ch{display:flex;flex-wrap:wrap;gap:8px}#l-ch button{border:1.5px solid var(--line);background:none;border-radius:20px;padding:6px 14px;font-size:15px}
+#vw{position:fixed;inset:0;z-index:20;background:#17121f;color:#fff;overflow-y:auto;padding:64px 0 24px}#vw img{display:block;width:100%;max-width:900px;margin:0 auto 12px}#vw button{position:fixed;top:12px;right:12px;background:#fff;color:#17121f;border:0;border-radius:8px;padding:8px 18px;font-weight:700}
 .five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.five label{text-align:center;font-size:15px;font-weight:700}.five input{text-align:center;padding:8px 2px!important}
 .tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:12px 0 4px}.tot b{font-size:46px;font-weight:900;line-height:1.1;color:var(--pur)}.tot strong{font-size:20px}
 .gap{padding:26px 0 4px}.gap li{display:grid;grid-template-columns:2.4em minmax(0,1fr) 6.6em;gap:10px;align-items:center;padding:8px 0}.gap ul{list-style:none;margin:0;padding:0}.gap .tr{position:relative;height:16px;background:var(--tint);border-radius:4px}.gap .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--pur);border-radius:0 4px 4px 0}.gap .tr u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--ume);box-shadow:0 0 0 2px var(--bg)}.gap .tr em{position:absolute;bottom:22px;font-style:normal;font-size:13px;color:var(--sub);transform:translateX(-50%);white-space:nowrap}.gap .v{text-align:right;line-height:1.3}.gap .v b{display:block;font-size:19px}.gap .v span{font-size:13px;color:var(--sub)}
@@ -91,6 +96,7 @@ nav a{flex:none;color:#e4dafc;text-decoration:none;padding:11px 12px;min-height:
 <form id="tf" novalidate><label>受けた日<input type="date" id="t-d"></label><label>種類<select id="t-y"><option>過去問</option><option>模試</option><option>実力テスト</option><option>定期テスト</option><option>その他</option></select></label>
 <label class="fu">テストの名前<input id="t-m" autocomplete="off" placeholder="例：茨城 令和7年度"></label>
 <div class="fu"><p class="sm">受けていない教科は空けておいてOK</p><div class="five" id="t5"></div></div>
+<div class="fu phb"><b>答案や成績表の写真</b><div class="pho" id="t-ph"></div><label class="b lb phl"><input type="file" accept="image/*" multiple id="t-pi" class="vh">写真をとる・えらぶ</label><p class="sm" id="t-pm" role="status"></p></div>
 <label>1教科の満点<input id="t-f" inputmode="numeric" value="100"></label><label>5教科の偏差値<input id="t-h" inputmode="decimal" placeholder="模試のとき"></label>
 <label class="fu">第一志望の判定<select id="t-j"><option value="">なし</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
 <label class="fu">ふり返り・ひとこと<textarea id="t-x" rows="2" placeholder="例：数学の大問6に時間が足りなかった"></textarea></label>
@@ -145,6 +151,7 @@ dl{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:6px 12px;margin:12
 #act{margin-top:16px}.hint{margin-top:12px;color:var(--sub)}
 </style>
 <main id="play" class="w" hidden aria-live="polite"></main>
+<div id="vw" role="dialog" aria-modal="true" aria-label="写真" hidden></div>
 <script src="questions.js"></script>
 <script>
 {
@@ -256,13 +263,43 @@ function today(){
   const pl=plan();$('wk').textContent=pl.title;$('week').replaceChildren(...todo(pl.list));
 }
 async function cp(text,out){try{await navigator.clipboard.writeText(text);out.textContent='コピーしたよ。LINEにはりつけよう。';return true}catch{out.textContent='コピーできなかった。もう一度押すか、画面のスクリーンショットを送ろう。';return false}}
+// ---- 写真。この端末のIndexedDBに置き、記録には番号だけを書く ----
+let dbp=null;const PU={};
+const idb=()=>dbp??=new Promise((ok,ng)=>{const q=indexedDB.open('noboru-img',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>ok(q.result);q.onerror=()=>{dbp=null;ng(q.error)}});
+const pdo=(mode,f)=>idb().then(d=>new Promise((ok,ng)=>{const t=d.transaction('p',mode),q=f(t.objectStore('p'));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>ng(t.error)}));
+const pget=id=>PU[id]??=pdo('readonly',s=>s.get(id)).then(a=>{if(!a)return null;const b=new Blob([a],{type:'image/jpeg'});return{u:URL.createObjectURL(b),f:new File([b],id+'.jpg',{type:'image/jpeg'})}}).catch(()=>{delete PU[id];return null});
+async function shrink(file){ // 長いほうを1600pxにして軽くする。位置情報などもここで消える
+  const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8));if(!b)throw 0;return await b.arrayBuffer()}finally{URL.revokeObjectURL(u)}}
+if(!S.pf||!Array.isArray(S.pf.l)||!Array.isArray(S.pf.t))S.pf={l:[],t:[]};if(!Array.isArray(S.ps))S.ps=[];
+const phs=e=>Array.isArray(e.ph)?e.ph:[];
+function thumb(id,list,rm){const im=el('img',{alt:'写真'+(list.indexOf(id)+1)}),s=el('span',{},el('button',{type:'button',onclick(){view(list)}},im));pget(id).then(p=>{if(p)im.src=p.u;else s.replaceChildren(el('span',{className:'sm',textContent:'写真はこの端末にないよ'}))});if(rm)s.append(el('button',{type:'button',className:'rm',textContent:'×',ariaLabel:'この写真をはずす',onclick:rm}));return s}
+let vf=null;function view(list){const v=$('vw');vf=document.activeElement;v.replaceChildren(el('button',{type:'button',textContent:'とじる',onclick:vclose}),...list.map((id,i)=>{const im=el('img',{alt:'写真'+(i+1)});pget(id).then(p=>p?im.src=p.u:im.remove());return im}));v.hidden=false;document.body.style.overflow='hidden';v.firstChild.focus()}
+function vclose(){$('vw').hidden=true;$('vw').replaceChildren();document.body.style.overflow='';vf?.focus?.()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vw').hidden)vclose()});
+function pbox(k){$(k+'-ph').replaceChildren(...S.pf[k].map(id=>thumb(id,S.pf[k],()=>{S.pf[k]=S.pf[k].filter(x=>x!==id);save();pbox(k)})))}
+for(const k of['l','t'])$(k+'-pi').onchange=async function(){
+  const fs=[...this.files],m=$(k+'-pm');this.value='';if(!fs.length)return;let bad=0,full=false;m.textContent='写真を準備しているよ…';
+  for(const f of fs){if(S.pf[k].length>=10){full=true;break}try{const a=await shrink(f),id='p'+uid();await pdo('readwrite',s=>s.put(a,id));S.pf[k].push(id);save();pbox(k)}catch{bad++}}
+  m.textContent=full?'1回の記録につけられるのは10枚までだよ。':bad?`${bad}枚は入れられなかった。スクリーンショットにするか、端末の空きを確かめてみてね。`:'写真をつけたよ。下のボタンで記録しよう。'};
+// どの記録にも使われていない写真と、送ってから60日たった写真を片づける
+function ptidy(){const lim=add(day(),-60);for(const e of S.l)if(e.sent&&e.sent<lim&&phs(e).length){e.pn=phs(e).length;e.ph=[]}
+  const use=new Set([...S.pf.l,...S.pf.t,...S.l.flatMap(phs)]);S.ps=S.ps.filter(i=>use.has(i));save();
+  pdo('readonly',s=>s.getAllKeys()).then(ks=>{const d=ks.filter(i=>!use.has(i));if(d.length)return pdo('readwrite',s=>{d.forEach(i=>s.delete(i))})}).catch(()=>{})}
+setTimeout(ptidy,1500);
+let SF=[];const canP=()=>{try{return!!navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]})}catch{return false}};
+// 押した瞬間に共有できるよう、送る写真は先に読んでおく
+async function pready(){const ids=open_().flatMap(phs).filter(i=>!S.ps.includes(i)),b=$('sp');if(!ids.length||!canP()){SF=[];b.hidden=true;return}
+  const l=(await Promise.all(ids.slice(0,10).map(async i=>({i,f:(await pget(i))?.f})))).filter(x=>x.f);SF=l;b.hidden=!l.length;b.textContent=`写真を送る（${ids.length>10?'まず10枚／全'+ids.length:l.length}枚）`}
+$('qp').onclick=()=>{$('l-pi').click();location.hash='log'};
 // ---- 記録 ----
 const open_=()=>S.l.filter(e=>!e.sent),$v=i=>$('l-'+i);
+const pn_=e=>{const n=phs(e).length||e.pn;return n?` 写真${n}枚`:''};
 function line(e){
   if(e.k==='kata')return `型トレ「${e.m}」 ${e.c}周`;
-  if(e.k==='test'){const c=calc(e);return `${e.y}「${e.m}」 `+SU.map((s,i)=>e.v[i]==null?'':s+e.v[i]).filter(Boolean).join(' ')+`／合計 ${c.raw}/${c.full}点（目標${c.goal}点${c.n<5?'・'+c.n+'教科':''}${e.f!==100?'・100点換算で'+c.got+'点':''}、${gapT(c.got-c.goal)}）`+(e.h?` 偏差値${e.h}`:'')+(e.j?` ${e.j}判定`:'')}
+  if(e.k==='test'){const c=calc(e);return `${e.y}「${e.m}」${pn_(e)} `+SU.map((s,i)=>e.v[i]==null?'':s+e.v[i]).filter(Boolean).join(' ')+`／合計 ${c.raw}/${c.full}点（目標${c.goal}点${c.n<5?'・'+c.n+'教科':''}${e.f!==100?'・100点換算で'+c.got+'点':''}、${gapT(c.got-c.goal)}）`+(e.h?` 偏差値${e.h}`:'')+(e.j?` ${e.j}判定`:'')}
   if(e.k==='drill'){const v=Object.values(e.r);return `ドリル「${e.m}」 一回でできた ${v.filter(x=>x===2).length}/${v.length}問`}
-  return `${e.s}「${e.m}」`+(e.p1?` p.${e.p1}${e.p2&&e.p2!==e.p1?'〜'+e.p2:''}`:'')+` ${e.r>=4?'4回目以上':e.r+'回目'}`+(e.n?` できた ${e.ok??'？'}/${e.n}問`:'')+(e.t?` ${e.t}分`:'')}
+  return `${e.s}「${e.m}」`+pn_(e)+(e.p1?` p.${e.p1}${e.p2&&e.p2!==e.p1?'〜'+e.p2:''}`:'')+` ${e.r>=4?'4回目以上':e.r+'回目'}`+(e.n?` できた ${e.ok??'？'}/${e.n}問`:'')+(e.t?` ${e.t}分`:'')}
 const byDay=l=>[...new Set(l.map(e=>e.d))].sort().map(d=>[d,l.filter(e=>e.d===d)]);
 function report(){
   const l=open_();if(!l.length)return '';const ds=byDay(l),a=ds[0][0],b=ds.at(-1)[0];
@@ -274,29 +311,31 @@ function report(){
   return t.trim()}
 let edit=null,dt=false;
 const FL=['d','s','m','p1','p2','ok','n','r','t','x'];
-function clr(){edit=null;dt=false;for(const k of['m','p1','p2','ok','n','t','x'])$v(k).value='';$v('r').value='1';$v('d').value=day();delete S.f;$('lh').textContent='テキスト・ワークを記録する';$('l-go').textContent='記録する';$('l-no').hidden=true}
+function clr(){edit=null;dt=false;S.pf.l=[];pbox('l');$('l-pm').textContent='';for(const k of['m','p1','p2','ok','n','t','x'])$v(k).value='';$v('r').value='1';$v('d').value=day();delete S.f;$('lh').textContent='テキスト・ワークを記録する';$('l-go').textContent='記録する';$('l-no').hidden=true}
 function log(){
-  const n=open_().length;$('sn').textContent=n?`まだ送っていない記録 ${n}件`:'送っていない記録はないよ';$('sc').disabled=!n;$('sc').style.opacity=n?1:.5;if(!n)$('sd').hidden=true;$('pv').hidden=!n;$('pt').textContent=report();
+  const n=open_().length;$('sn').textContent=n?`まだ送っていない記録 ${n}件`:'送っていない記録はないよ';$('sc').disabled=!n;$('sc').style.opacity=n?1:.5;if(!n)$('sd').hidden=true;$('pv').hidden=!n;$('pt').textContent=report();pready();pbox('l');
   $v('d').max=day();if(!dt&&!edit)$v('d').value=day();
+  const rc=[...new Map(S.l.filter(e=>e.k==='text'&&e.m!=='写真の記録').reverse().map(e=>[e.s+e.m,e])).values()].slice(0,4);$('l-ch').replaceChildren(...rc.map(e=>el('button',{type:'button',textContent:e.s+' '+e.m,onclick(){$v('s').value=e.s;$v('m').value=e.m;$('lf').dispatchEvent(new Event('input'))}})));
   const ms=[...new Set(['速読英単語 中学版','チャート式 中学社会 総仕上げ',...S.l.filter(e=>e.k==='text').map(e=>e.m)])];$('ml').replaceChildren(...ms.map(m=>el('option',{value:m})));
   const L=byDay(S.l).reverse();$('logs').replaceChildren(...(L.length?L.flatMap(([d,es])=>[el('h4',{className:'dy',textContent:md(d)}),el('ul',{className:'lg'},...es.slice().reverse().map(item))]):[el('p',{className:'sm',textContent:'まだ記録はないよ。1ページだけでも書いてみよう。'})]))}
 const redo=()=>location.hash==='#test'?test():log(),note=()=>location.hash==='#test'?$('t-e'):$('sm');
 function item(e){
   const row=el('div',{className:'row'});
-  if(e.k==='text')row.append(el('button',{textContent:'直す',onclick(){edit=e.id;for(const k of FL)$v(k).value=e[k]??'';$('lh').textContent='記録を直す';$('l-go').textContent='直して保存';$('l-no').hidden=false;$('l-e').textContent='';$('lh').scrollIntoView({block:'start'})}}));
+  if(e.k==='text')row.append(el('button',{textContent:'直す',onclick(){edit=e.id;S.pf.l=[...phs(e)];pbox('l');for(const k of FL)$v(k).value=e[k]??'';$('lh').textContent='記録を直す';$('l-go').textContent='直して保存';$('l-no').hidden=false;$('l-e').textContent='';$('lh').scrollIntoView({block:'start'})}}));
   if(e.k==='test')row.append(el('button',{textContent:'直す',onclick(){tedit(e)}}));
-  if(e.sent)row.append(el('button',{textContent:'もう一度送る',onclick(){delete e.sent;save();redo()}}));
+  if(e.sent)row.append(el('button',{textContent:'もう一度送る',onclick(){delete e.sent;S.ps=S.ps.filter(i=>!phs(e).includes(i));save();redo()}}));
   row.append(el('button',{textContent:'消す',onclick(){const i=S.l.indexOf(e);S.l.splice(i,1);if(edit===e.id)clr();if(te===e.id)tclr();save();redo();note().replaceChildren('1件消したよ。',el('button',{className:'b',textContent:'もとにもどす',onclick(){S.l.splice(i,0,e);save();note().textContent='もどしたよ。';redo()}}));note().scrollIntoView({block:'center'})}}));
-  return el('li',{},el('span',{textContent:line(e)+(e.x?'　'+e.x:'')}),el('span',{className:'tag'+(e.sent?' ok':''),textContent:e.sent?'送った':'まだ'}),row)}
+  return el('li',{},el('span',{textContent:line(e)+(e.x?'　'+e.x:'')}),el('span',{className:'tag'+(e.sent?' ok':''),textContent:e.sent?'送った':'まだ'}),...(phs(e).length?[el('div',{className:'pho'},...phs(e).map(i=>thumb(i,phs(e))))]:[]),row)}
 $('lf').onsubmit=ev=>{ev.preventDefault();const num=i=>{const s=$v(i).value.normalize('NFKC').replace(/[^0-9]/g,'');return s?+s:undefined},E=(m,i)=>{$('l-e').textContent=m;$v(i).focus()};
   const o={d:$v('d').value||day(),s:$v('s').value,m:$v('m').value.trim(),p1:num('p1'),p2:num('p2'),ok:num('ok'),n:num('n'),r:+$v('r').value,t:num('t'),x:$v('x').value.trim()};
-  if(!o.m)return E('教材の名前を書こう。','m');if(o.d>day())return E('やった日が未来になっているよ。','d');if(o.p2&&!o.p1)return E('最初のページも書こう。','p1');if(o.p2&&o.p2<o.p1)return E('ページの順番を確かめよう。','p2');if(o.ok!=null&&!o.n)return E('解いた問題数も書こう。','n');if(o.ok>o.n)return E('「できた」が「解いた」より多くなっているよ。','ok');
-  const was=S.l.find(e=>e.id===edit);if(was){for(const k of FL)delete was[k];Object.assign(was,o);delete was.sent}else S.l.push({id:uid(),k:'text',...o});
+  const ph=[...S.pf.l];if(!o.m){if(ph.length)o.m='写真の記録';else return E('教材の名前を書くか、写真をつけよう。','m')}if(o.d>day())return E('やった日が未来になっているよ。','d');if(o.p2&&!o.p1)return E('最初のページも書こう。','p1');if(o.p2&&o.p2<o.p1)return E('ページの順番を確かめよう。','p2');if(o.ok!=null&&!o.n)return E('解いた問題数も書こう。','n');if(o.ok>o.n)return E('「できた」が「解いた」より多くなっているよ。','ok');
+  const was=S.l.find(e=>e.id===edit);if(was){for(const k of FL)delete was[k];Object.assign(was,o,{ph});delete was.sent}else S.l.push({id:uid(),k:'text',...o,ph});
   clr();save();log();$('l-e').textContent=was?'直したよ。':'記録したよ。おつかれさま。'};
 $('lf').oninput=e=>{if(e.target.id==='l-d')dt=true;$('l-e').textContent='';S.f={edit,dt,v:Object.fromEntries(FL.map(k=>[k,$v(k).value]))};save()};
 $('l-no').onclick=()=>{clr();save();$('l-e').textContent=''};$('wa').onchange=log;
 let sentIds=[];
-$('sc').onclick=async()=>{const ids=open_().map(e=>e.id);log();if(await cp(report(),$('sm'))){sentIds=ids;$('sd').hidden=false;$('sm').textContent='コピーしたよ。LINEにはって送ったら「LINEで送った」を押そう。'}else $('pv').open=true};
+$('sc').onclick=async()=>{const ids=open_().map(e=>e.id);log();if(await cp(report(),$('sm'))){sentIds=ids;$('sd').hidden=false;$('sm').textContent=SF.length?'文をコピーしたよ。LINEにはって送ったら、次は「写真を送る」。最後に「LINEで送った」を押そう。':'コピーしたよ。LINEにはって送ったら「LINEで送った」を押そう。'}else $('pv').open=true};
+$('sp').onclick=async()=>{if(!SF.length)return;const l=SF,ids=open_().map(e=>e.id);try{await navigator.share({files:l.map(x=>x.f)});S.ps.push(...l.map(x=>x.i));save();sentIds=[...new Set([...sentIds,...ids])];await pready();$('sd').hidden=false;$('sm').textContent=SF.length?'続きの写真も「写真を送る」で送ろう。':'写真を送り終えたら、文も送ったか確かめて「LINEで送った」を押そう。'}catch(e){$('sm').textContent=e?.name==='AbortError'?'写真はまだ送っていないよ。':'写真を送れなかった。下の記録の写真を開いて、長押しで保存して送ろう。'}};
 $('sd').onclick=()=>{S.l.forEach(e=>{if(sentIds.includes(e.id))e.sent=day()});save();$('sd').hidden=true;$('sm').textContent='送った記録にしたよ。';log()};
 if(S.f?.v){edit=S.l.some(e=>e.id===S.f.edit)?S.f.edit:null;dt=!!S.f.dt;for(const k of FL)if(S.f.v[k]!=null)$v(k).value=S.f.v[k];if(edit){$('lh').textContent='記録を直す';$('l-go').textContent='直して保存';$('l-no').hidden=false}}
 // ---- 志望校までの差と、ひとこと ----
@@ -327,10 +366,11 @@ $('t5').append(...SU.map((s,i)=>el('label',{},s,el('input',{id:'t-v'+i,inputMode
 $('gf').append(...SU.map((s,i)=>el('label',{},s,el('input',{id:'g-'+i,inputMode:'numeric',onchange(){const x=+this.value.normalize('NFKC');if(this.value.trim()&&x>=0&&x<=100)S.g[i]=Math.round(x);save();test()}}))));
 $('gp').append(...Object.keys(PRE).map(k=>el('button',{className:'b',textContent:'合計'+k,onclick(){S.g=[...PRE[k]];save();test()}})));
 const tests=()=>S.l.filter(e=>e.k==='test').sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:S.l.indexOf(a)-S.l.indexOf(b));
-function tclr(){te=null;td=false;for(const k of['m','h','x','w'])$t(k).value='';$t('j').value='';$t('f').value='100';SU.forEach((_,i)=>$('t-v'+i).value='');$t('d').value=day();delete S.tf;tlab()}
+function tclr(){te=null;td=false;S.pf.t=[];pbox('t');$('t-pm').textContent='';for(const k of['m','h','x','w'])$t(k).value='';$t('j').value='';$t('f').value='100';SU.forEach((_,i)=>$('t-v'+i).value='');$t('d').value=day();delete S.tf;tlab()}
 function tlab(){$('th').textContent=te?'テストの記録を直す':'テストの結果を書く';$('t-go').textContent=te?'直して保存':'記録する';$('t-no').hidden=!te}
-function tedit(e){te=e.id;for(const k of TL)$t(k).value=e[k]??'';SU.forEach((_,i)=>$('t-v'+i).value=e.v[i]??'');tlab();$('t-e').textContent='';const go=()=>$('th').scrollIntoView({block:'start'});if(location.hash==='#test')go();else{location.hash='test';setTimeout(go,60)}}
+function tedit(e){te=e.id;S.pf.t=[...phs(e)];pbox('t');for(const k of TL)$t(k).value=e[k]??'';SU.forEach((_,i)=>$('t-v'+i).value=e.v[i]??'');tlab();$('t-e').textContent='';const go=()=>$('th').scrollIntoView({block:'start'});if(location.hash==='#test')go();else{location.hash='test';setTimeout(go,60)}}
 function test(){
+  pbox('t');
   $t('d').max=day();if(!td&&!te)$t('d').value=day();
   SU.forEach((_,i)=>$('g-'+i).value=S.g[i]);$('gs').textContent=`5教科の合計目標：${S.g.reduce((a,b)=>a+b)}点`;
   const T=tests(),e=T.find(x=>x.id===sel)||T.at(-1),box=$('tr');box.replaceChildren();
@@ -363,7 +403,7 @@ $('tf').onsubmit=ev=>{ev.preventDefault();const num=s=>{s=s.normalize('NFKC').tr
   const v=SU.map((_,i)=>num($('t-v'+i).value)),f=num($t('f').value)??100,hh=num($t('h').value),o={d:$t('d').value||day(),y:$t('y').value,m:$t('m').value.trim(),f,v,h:hh||undefined,j:$t('j').value,x:$t('x').value.trim(),w:$t('w').value.trim()};
   if(!o.m)return E('テストの名前を書こう。','m');if(o.d>day())return E('受けた日が未来になっているよ。','d');if(!(f>0))return E('満点を数字で書こう。','f');if(v.every(x=>x==null))return E('1教科だけでも点数を書こう。','v0');
   const bad=v.findIndex(x=>x!=null&&!(x>=0&&x<=f));if(bad>=0)return E(`${SU[bad]}の点は0〜${f}の数字で書こう。`,'v'+bad);if(hh!=null&&!(hh>0&&hh<100))return E('偏差値を確かめよう。','h');
-  const was=S.l.find(e=>e.id===te);if(was){Object.assign(was,o);delete was.sent;sel=was.id}else{const n={id:uid(),k:'test',...o};S.l.push(n);sel=n.id}
+  const was=S.l.find(e=>e.id===te);const ph=[...S.pf.t];if(was){Object.assign(was,o,{ph});delete was.sent;sel=was.id}else{const n={id:uid(),k:'test',...o,ph};S.l.push(n);sel=n.id}
   tclr();save();test();$('t-e').textContent=was?'直したよ。':'記録したよ。';$('v-test').scrollIntoView({block:'start'})};
 $('tf').oninput=e=>{if(e.target.id==='t-d')td=true;$('t-e').textContent='';S.tf={te,td,v:Object.fromEntries(TL.map(k=>[k,$t(k).value])),p:SU.map((_,i)=>$('t-v'+i).value)};save()};
 $('t-no').onclick=()=>{tclr();save();$('t-e').textContent=''};
