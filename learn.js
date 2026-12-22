@@ -301,4 +301,62 @@ GEN.e8[1]=()=>{const x=rd(WH);return X(`A: (　) ${x[1]}　B: ${x[0]}`,[x[2],...
 const fq=(n,d)=>{const g=(a,b)=>b?g(b,a%b):a,k=g(n,d);return d/k===1?''+n/k:`{${n/k}/${d/k}}`};
 GEN.a3[3]=()=>{const r=rd([2,3,4,5,6,9,10]);return X(`半径${r}cmの球の体積は？`,[fq(4*r**3,3)+'π cm³',4*r**3+'π cm³',r**3+'π cm³',fq(2*r**3,3)+'π cm³'],`球の体積は {4/3}πr³。{4/3}×${r}³＝${fq(4*r**3,3)}。`)};
 GEN.m6[3]=()=>{const[r,h,l]=rd([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25],[12,9,15],[8,6,10],[15,8,17]].filter(t=>t[0]*t[0]*t[1]%3===0));return X(`底面の半径${r}cm、母線${l}cmの円すいの体積は？`,[r*r*h/3+'π cm³',r*r*h+'π cm³',fq(r*r*l,3)+'π cm³',r*r*h/3*2+'π cm³'],`高さは √(${l}²−${r}²)＝${h}。体積は {1/3}×π×${r}²×${h}＝${r*r*h/3}π。母線と高さをまちがえない。`)};
+// ---- 英文を、場面ごとに組み合わせて自然にする（学校・部活・家族・買い物） ----
+const lc=s=>/^(Ken|Emma|Mika|I\b)/.test(s)?s:s[0].toLowerCase()+s.slice(1);
+// [主語, 三単現か] × 場面ごとの [動詞のかたまり（原形）, 三単現, 過去, ing, いつ（今の習慣）, いつ（過去）]
+const PEO=[['I',0],['You',0],['We',0],['They',0],['He',1],['She',1],['Ken',1],['My sister',1],['Emma',1],['Mika and Taro',0],['My brother',1],['My friends',0]];
+const ACTS=[['play tennis','plays tennis','played tennis','playing tennis',['after school','every Saturday'],['yesterday','last Sunday']],
+ ['practice the piano','practices the piano','practiced the piano','practicing the piano',['every evening','before dinner'],['last night','yesterday']],
+ ['study math','studies math','studied math','studying math',['every day','in the library'],['last night','for two hours yesterday']],
+ ['watch TV','watches TV','watched TV','watching TV',['after dinner','on weekends'],['last night','yesterday evening']],
+ ['clean the classroom','cleans the classroom','cleaned the classroom','cleaning the classroom',['after school','every Friday'],['yesterday','last week']],
+ ['walk the dog','walks the dog','walked the dog','walking the dog',['every morning','before school'],['this morning','yesterday']],
+ ['make breakfast','makes breakfast','made breakfast','making breakfast',['every morning','on Sundays'],['this morning','last Sunday']],
+ ['read comics','reads comics','read comics','reading comics',['on weekends','before bed'],['last night','yesterday']],
+ ['go to the library','goes to the library','went to the library','going to the library',['on Saturdays','after school'],['yesterday','last Saturday']],
+ ['buy snacks at the store','buys snacks at the store','bought snacks at the store','buying snacks at the store',['after practice','on Fridays'],['yesterday','after practice yesterday']],
+ ['write in a diary','writes in a diary','wrote in a diary','writing in a diary',['every night','before bed'],['last night','yesterday']],
+ ['take a bath','takes a bath','took a bath','taking a bath',['after dinner','every night'],['last night','before dinner yesterday']]];
+const ac=()=>{const p=rd(PEO),a=rd(ACTS);return{p,a}};
+GEN.e1[1]=()=>{const{p,a}=ac(),past=Math.random()<.5,t=past?rd(a[5]):rd(a[4]),v=past?a[2]:p[1]?a[1]:a[0],w=x=>x.split(' ')[0];
+  const opt=[...new Set([w(v),...sh([w(a[0]),w(a[1]),w(a[2]),w(a[3]),(p[1]?'is ':p[0]==='I'?'am ':'are ')+w(a[3])].filter(x=>x!==w(v)))])].slice(0,4);const rest=a[0].split(' ').slice(1).join(' ').replace(/^my /,p[0]==='I'?'my ':p[1]||/^(We|They|Mika|My friends|You)/.test(p[0])?'':'my ');
+  return X(`${p[0]} (　) ${(past?a[2]:p[1]?a[1]:a[0]).split(' ').slice(1).join(' ')} ${t}.`,opt,past?`「${t}」があるので過去形 ${w(a[2])}。`:p[1]?`主語が1人（三人称単数）で、いつもしていることなので ${w(a[1])}。`:`主語が I／you／複数なので、もとの形 ${w(a[0])}。`)};
+const BEQ=[['busy today',0],['hungry',0],['in the gym now',0],['from Canada',0],['good at math',0],['tired after practice',0]];
+GEN.e8[0]=()=>{const p=rd(PEO.filter(x=>x[0]!=='I')),s=lc(p[0]);if(Math.random()<.55){const a=rd(ACTS),me=p[1]?'Does':'Do';return X(`(　) ${s} ${a[0].replace(/\bmy\b/,p[1]?(/^(He|Ken|My brother)/.test(p[0])?'his':'her'):'your')} ${rd(a[4])}?`,[me,...['Do','Does','Is','Are'].filter(x=>x!==me)],`${a[0].split(' ')[0]} というふつうの動詞があるので Do／Does。主語が${p[1]?'1人なので Does':'you／複数なので Do'}。`)}
+  const p2=p[0]==='We'?rd(PEO.filter(x=>!/^(I|We)$/.test(x[0]))):p,s2=lc(p2[0]),b=rd(BEQ),me=p2[1]?'Is':'Are';return X(`(　) ${s2} ${b[0]}?`,[me,...['Is','Are','Do','Does'].filter(x=>x!==me)],`ふつうの動詞がないので be動詞。主語が${p2[1]?'1人なので Is':'you／複数なので Are'}。`)};
+GEN.e8[2]=()=>{const{p,a}=ac(),be=p[0]==='I'?'am':p[1]?'is':'are',ob=a[0].split(' ').slice(1).join(' ');return X(`${p[0]} (　) ${ob} now.`.replace('  ',' '),[`${be} ${a[3].split(' ')[0]}`,`${be} ${a[0].split(' ')[0]}`,a[3].split(' ')[0],p[1]?a[1].split(' ')[0]:a[0].split(' ')[0]],'今しているところは、be動詞＋〜ing。')};
+// 現在完了：文ごとに合う「いつから・どのくらい」
+const PF=[['I have lived in this town',['2020','I was five','last year'],['ten years','a long time','three years']],
+ ['She has studied English',['April','she was ten','last year'],['three years','two months','a long time']],
+ ['We have known each other',['we were children','2019','last spring'],['five years','a long time','six years']],
+ ['They have played tennis',['nine o’clock','this morning','they were ten'],['an hour','two hours','three years']],
+ ['Ken has wanted a dog',['he was six','last summer','last year'],['a long time','two years','many years']],
+ ['My father has worked at the hospital',['1999','I was born','2010'],['twenty years','a long time','fifteen years']],
+ ['It has been rainy',['last night','Sunday','yesterday'],['three days','a week','two days']],
+ ['Our club has used this gym',['last April','2015','the new school year started'],['ten years','a long time','two months']]];
+GEN.e2[0]=()=>{const x=rd(PF),s=Math.random()<.5,t=s?rd(x[1]):rd(x[2]),me=s?'since':'for';return X(`${x[0]} (　) ${t}.`,[me,s?'for':'since','in','from'],s?`「${t}」は始まった時なので since。`:`「${t}」は期間の長さなので for。`)};
+// 受け身：いつもの事と、過去の出来事を分ける
+const PSN=[['This book','read','many students',1,'reading'],['English','spoken','many people around the world',1,'speaking'],['These cars','made','a Japanese company',0,'making'],['This song','sung','many children',1,'singing'],['Our classroom','cleaned','the students every day',1,'cleaning'],['These shoes','loved','young people',0,'loving']],
+  PSP=[['The window','broken','the boy',1,'yesterday','breaking'],['This letter','written','my grandfather',1,'ten years ago','writing'],['These pictures','taken','Mika',0,'last summer','taking'],['This cake','made','my mother',1,'last night','making'],['The dishes','washed','my brother',0,'after dinner','washing'],['This temple','built','people',1,'about 600 years ago','building']];
+GEN.e2[1]=()=>{if(Math.random()<.5){const x=rd(PSN),be=x[3]?'is':'are';return X(`${x[0]} (　) by ${x[2]}.`,[`${be} ${x[1]}`,`${be} ${x[4]}`,`${x[3]?'was':'were'} ${x[1]}`,`has ${x[1]}`],`「〜される」は be動詞＋過去分詞。今もいつもそうで、主語が${x[3]?'1つ':'2つ以上'}なので ${be}。`)}
+  const x=rd(PSP),be=x[3]?'was':'were',by=x[2]==='people'?'':` by ${x[2]}`;return X(`${x[0]} (　)${by} ${x[4]}.`,[`${be} ${x[1]}`,`${be} ${x[5]}`,`${x[3]?'is':'are'} ${x[1]}`,`has ${x[1]}`],`「〜された」は be動詞の過去＋過去分詞。主語が${x[3]?'1つ':'2つ以上'}なので ${be}。`+(by?'':'だれがしたか言わなくてよいときは by 〜 を省く。'))};
+// to〜 と -ing：動詞ごとに合う動作
+const TOV={wanted:['visit Kyoto','join the music club','talk with her','eat sushi'],decided:['join the tennis club','walk home','study abroad','clean my room'],planned:['visit my grandmother','have a party','go camping'],hoped:['see you again','win the game','become a teacher']},
+  INGV={enjoyed:['talk with friends','play tennis','sing songs','watch the movie'],finished:['clean the room','write the letter','eat lunch','do my homework'],stopped:['talk','cry','run','play the game'],kept:['run','sing','practice','talk']},
+  INGF=b=>{const[w,...r]=b.split(' ');const g=/^(run|swim|stop|sit|put|get|win)$/.test(w)?w+w.slice(-1)+'ing':/[^e]e$/.test(w)?w.slice(0,-1)+'ing':w+'ing';return[g,...r].join(' ')};
+const BASE={enjoyed:'enjoy',finished:'finish',stopped:'stop',kept:'keep',wanted:'want',decided:'decide',planned:'plan',hoped:'hope'};
+GEN.e3[0]=()=>{const s=rd(['We','I','She','They','My brother']),g=Math.random()<.5,v=g?rd(Object.keys(INGV)):rd(Object.keys(TOV)),b=rd(g?INGV[v]:TOV[v]).replace(/\bmy\b/,s==='I'?'my':s==='She'?'her':s==='My brother'?'his':s==='We'?'our':'their'),me=g?INGF(b):'to '+b;
+  return X(`${s} ${v} (　).`,[me,g?'to '+b:INGF(b),b,'for '+INGF(b)],`${BASE[v]} のあとは ${g?'〜ing（していることを言う）':'to＋もとの形（これからのことを言う）'}。`)};
+const ITP=[['important','study English every day'],['fun','play games with friends'],['difficult','speak English well'],['interesting','learn about other countries'],['easy','make friends at this school'],['hard','get up early in winter'],['exciting','watch soccer games'],['dangerous','swim in this river'],['good for us','eat breakfast every morning'],['necessary','sleep well before a test']];
+GEN.e3[2]=()=>{const[a,x]=rd(ITP);return X(`It is ${a} (　).`,['to '+x,x,'for '+x,INGF(x)],'It is … to〜 で「〜することは…だ」。It は形だけの主語。')};
+// For example／However／First の使い分け
+const EXM=[['I like many kinds of sports','I play tennis and swim'],['There are many things we can do for the earth','we can use our own bags'],['Our school has many clubs','we have a music club and a science club'],['I like Japanese food','I often eat sushi and tempura'],['There are many good places in Ibaraki','we can visit Kairakuen in spring']],
+  HOW=[['It was raining','we played soccer'],['The test was difficult','I did my best'],['I was tired','I finished my homework'],['The bag was expensive','my mother bought it for me'],['I practiced hard','I lost the game']],
+  FST=[['I have two reasons','I like reading'],['There are two good points','I can talk with many people'],['I have two ideas','we can clean the park']];
+GEN.e7[1]=()=>{const k=rd([0,1,2]);if(k===0){const x=rd(EXM);return X(`${x[0]}. (　), ${x[1]}.`,['For example','However','First','Because of'],'前の文の「いろいろある」の中から、例を1つあげるときは For example。')}
+  if(k===1){const x=rd(HOW);return X(`${x[0]}. (　), ${x[1]}.`,['However','For example','So','Because'],'前と反対のことが続くときは However（しかし）。')}
+  const x=rd(FST);return X(`${x[0]}. (　), ${x[1]}. Second, ….`,['First','However','For example','But'],'理由をいくつか並べるときは First, Second で始める。')};
+// 助動詞：意味ごとに合う場面
+const MD=[['「してはいけない」','must not',['run in the hall','use your phone in class','eat in the library','swim in this river']],['「しなくてよい」',"don't have to",['come early tomorrow','bring lunch tomorrow','wear your uniform today','finish it today']],['「しなければならない」','have to',['finish your homework today','get up early tomorrow','wear your uniform at school']],['「してもよい」','may',['use this computer','sit here','go home now']],['「したほうがよい」','should',['go to bed early','drink more water','see a doctor']]];
+GEN.e9[0]=()=>{const m=rd(MD),a=rd(m[2]);return X(`${m[0]}　You (　) ${a}.`,[m[1],...sh(MD.filter(x=>x!==m).map(x=>x[1])).slice(0,3)],`${m[0]}は ${m[1]}。`+(/must not|don't/.test(m[1])?"must not（禁止）と don't have to（しなくてよい）は、形がにているが意味はまったくちがう。":''))};
 })();
