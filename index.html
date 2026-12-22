@@ -45,7 +45,7 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 </style>
 <section id="v-plan" hidden><div class="w panel"><h2>学年と目標をえらぼう</h2><p class="sm" style="margin:6px 0 20px">あとで変えられるよ。</p>
 <h3>名前</h3><input id="p-nm" autocomplete="off" maxlength="20" placeholder="ニックネームでもOK" aria-label="名前" style="width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:10px"><p class="sm" style="margin:4px 0 26px"></p>
-<p class="sm" style="margin:0 0 10px">アプリの版：12/22 21:48</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
+<p class="sm" style="margin:0 0 10px">アプリの版：12/22 21:57</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
 <h3>志望校（3校まで）</h3><ol id="p-h" class="hl"></ol><p class="sm" id="p-hn" hidden>偏差値のめやすは、塾や模試の資料を見て入れてね。自分の模試の数字にも直せるよ。</p>
 <div id="p-s"><div class="sr"><select id="p-sp" aria-label="学校をさがす都道府県"></select><input id="p-q" autocomplete="off" placeholder="学校名でさがす（例：第一）" aria-label="学校名でさがす"></div><ul id="p-r" class="sl"></ul><p class="sm" id="p-rn" role="status"></p></div>
 <h3 style="margin-top:28px">5教科で、とりたい点</h3><div class="ops" id="p-t"></div><h3>高校のあと</h3><div class="ops" id="p-u"></div><h3>進み方</h3><div class="ops" id="p-a"></div>
@@ -350,7 +350,7 @@ function steps(){const t=tdy(),u=un(t.un),D_=S.l.filter(e=>e.d===day()),T=done_(
   out.push({g:'d',...(MIC?{go(){gohash('read')}}:{id:'w'}),t:`単語帳：${S.wb.m.replace('英単語 中学版','').replace('速読','速単')} ${t.wn}番`,m:5,ok:rn_()>=rq_(),n:`${Math.min(rn_(),rq_())}／${rq_()}本`});
   if(!t.ns||D_.some(e=>e.k==='sch'))out.push({g:'d',t:'今日、学校で習ったことの復習',m:5,ok:D_.some(e=>e.k==='sch'),go(){gohash('sch')}});
   const rq=t.rq.filter(i=>!T.has(i)),ml=Math.max(0,t.mk-mdn),md2=mdue();if(t.mk+t.rq.length)out.push({g:'d',t:`前にまちがえた問題 ${t.mk+t.rq.length}問`,m:t.mk+t.rq.length,ok:!(ml&&md2.length)&&!rq.length,go(){if(ml&&md2.length){MS={l:md2.slice(0,ml).map(x=>x.id),i:0,ok:0};gohash('miss')}else begin(rq.length?rq:t.rq,'前にまちがえた問題')}});
-  for(const x of (S.tx||[])){const c=txcalc(x);if(c.fin||c.over)continue;out.push({g:'d',t:`テキスト：${x.n}`,w:`今日はここだけ：p.${c.from}〜${c.to}`,n:`${c.per}ページ`,m:Math.min(30,c.per*5),ok:c.todayDone,go(){gohash('books')}})}
+  for(const x of (S.tx||[])){const c=txcalc(x);if(c.fin||c.over)continue;out.push({g:x.dl?'d':'u',t:`テキスト：${x.n}`,w:`今日はここだけ：p.${c.from}〜${c.to}`,n:`${c.per}ページ`,m:Math.min(30,c.per*5),ok:c.todayDone,go(){gohash('books')}})}
   if(rd)out.push({g:'d',t:`音読：${rd.t}`,m:5,ok:D_.filter(e=>e.k==='read').reduce((a,e)=>a+e.c,0)>=2,go(){ropen(rd.id)}});
   else out.push({g:'d',t:`声に出す：${kn(t.kt).t}`,m:5,ok:D_.some(e=>e.k==='kata'),go(){K.i=0;K.ok=0;$('kset').value=t.kt;gohash('kata')}});
   const us=S.u[u.id]||{};out.push({g:'u',t:`${u.s}「${u.t}」のテスト`,m:12,ok:us.d===day()&&(us.cl===day()||us.sm===day()),go(){utest(u)}});
@@ -1599,7 +1599,7 @@ function stg(){const P=$('stg');
       el('div',{className:'ul',style:'display:grid;gap:8px'},...av.filter(u=>u.s===SSJ).sort((a,b)=>b.g-a.g).map(u=>{const d=sdone(u);return el('button',{className:'b op',style:'text-align:left',onclick(){sbegin(sids(u),u.s+' '+u.t,{su:u.id})}},el('b',{textContent:u.t}),el('span',{className:'sm',textContent:`${SG[S.st][u.g-1]}　${d===u.q.length?'できた！':`できた ${d}／${u.q.length}`}`}))}))]
      :[el('p',{style:'margin:14px 0',textContent:'この学年の問題は、いま作っているところ。'})]),
     el('p',{className:'sm',style:'margin-top:18px',textContent:'問題は少しずつふやしていくよ。'}),
-    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 21:48'}));bkshow('stage')}
+    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 21:57'}));bkshow('stage')}
 function stend(){mxrec();const v=Object.values(R.res),n=v.length,ok=v.filter(x=>x===2).length,b=R;
   $('play').replaceChildren(el('h2',{textContent:'おつかれさま',style:'margin-top:20px'}),el('p',{style:'font-size:20px;margin:10px 0'},el('b',{textContent:`${n}問中 ${ok}問`,style:'font-size:34px;color:var(--pur)'}),' 一回でできた'),
     el('div',{style:'display:grid;gap:10px;margin-top:22px'},...(b.su?[el('button',{className:'b m go',textContent:'もう一度',onclick(){const u=SUN[S.st].find(x=>x.id===b.su);sbegin(sids(u),b.name,{su:u.id})}})]:[]),el('button',{className:'b go',textContent:'もどる',onclick:quit})))}
@@ -1680,7 +1680,7 @@ function ssetup(P){const ni=el('input',{value:S.snm||'',maxLength:20,autocomplet
     ...(S.st==='h'?[hgbox()]:[]),
     el('h3',{style:'margin-top:18px',textContent:'見やすさ'}),axbox(),el('h3',{style:'margin-top:18px',textContent:'色'}),thpick(),
     el('button',{type:'button',className:'b m go',style:'margin-top:18px',textContent:SSET?'もどる':'はじめる',onclick(){S.sg[S.st]=sgr();S.ssu[S.st]=1;save();SSET=0;HGF=null;stg();scrollTo(0,0)}}),
-    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 21:48'}))}
+    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 21:57'}))}
 const TH_={"budou": ["ぶどう", "#4b3589", "#bd1f57", "#f4f0fb"], "umi": ["うみ", "#0d6e8a", "#0a8574", "#ecf7f8"], "sora": ["そら", "#1f5fb5", "#1a66c2", "#eef4fc"], "wakaba": ["わかば", "#2e6b3c", "#2a7a3b", "#eff7ec"], "sakura": ["さくら", "#a3305f", "#b8336a", "#fcf0f4"], "mikan": ["みかん", "#a84300", "#b4470a", "#fff4ea"]};
 // 色の計算：好きな色1つから、読みやすい組み合わせを作る
 const hx=h=>{h=String(h||'').trim().replace(/^#?/,'#');return /^#[0-9a-f]{6}$/i.test(h)?h.toLowerCase():/^#[0-9a-f]{3}$/i.test(h)?'#'+h.slice(1).split('').map(c=>c+c).join('').toLowerCase():null};
@@ -1710,7 +1710,8 @@ function thpick(){const W=el('div',{className:'thw'}),re=()=>W.replaceWith(thpic
   W.append(tabs,body);return W}
 // ---- ふりがなの直し表（kuromoji の読みまちがいを直す） ----
 // FUFIX：文の中の形で直す [さがす形, 漢字の部分ごとの読み（null は辞書の読み）]
-const FUFIX=[[/([0-9０-９]+|[一二三四五六七八九十]+)月/g,m=>[[m.slice(0,-1),null],['月','がつ']]],[/四分位/g,()=>[['四分位','しぶんい']]],[/葉緑体/g,()=>[['葉緑体','ようりょくたい']]],[/電子殻/g,()=>[['電子殻','でんしかく']]],[/多角形/g,()=>[['多角形','たかくけい']]],
+const WDY={'月':'げつ','火':'か','水':'すい','木':'もく','金':'きん','土':'ど','日':'にち'};
+const FUFIX=[[/([0-9０-９]+|[一二三四五六七八九十]+)月/g,m=>[[m.slice(0,-1),null],['月','がつ']]],[/何月/g,()=>[['何','なん'],['月','がつ']]],[/何(?=[A-Za-zＡ-Ｚａ-ｚ%％°])/g,()=>[['何','なん']]],[/[（(][月火水木金土日][）)]/g,m=>[[m[0],null],[m[1],WDY[m[1]]],[m[2],null]]],[/四分位/g,()=>[['四分位','しぶんい']]],[/葉緑体/g,()=>[['葉緑体','ようりょくたい']]],[/電子殻/g,()=>[['電子殻','でんしかく']]],[/多角形/g,()=>[['多角形','たかくけい']]],
  [/辺/g,()=>[['辺','へん']]],[/値/g,()=>[['値','あたい']]],[/解(?=[かきくけこい])/g,()=>[['解','と']]],[/正し(?=[いくかけさ])/g,()=>[['正','ただ'],['し',null]]],[/日(?=なた|かげ|当たり)/g,()=>[['日','ひ']]],
  [/の間/g,()=>[['の',null],['間','あいだ']]],[/(その|この|あの|どの)語/g,m=>[[m.slice(0,-1),null],['語','ご']]],[/米(?=づくり|作り)/g,()=>[['米','こめ']]],[/申し(?=こ|込)/g,()=>[['申','もう'],['し',null]]],[/親(?=[ァ-ヶ])/g,()=>[['親','おや']]],
  [/打消/g,()=>[['打消','うちけし']]],[/目(?=もり)/g,()=>[['目','め']]],[/日付/g,()=>[['日付','ひづけ']]]];
@@ -1776,6 +1777,7 @@ function txbox(){const B=el('div',{className:'txb'},el('h3',{textContent:'テキ
       el('p',{className:'txn',textContent:txnote(x)}),
       ...(c.fin?[]:[el('form',{className:'row',style:'margin-top:6px',onsubmit(e){e.preventDefault();const v=+inp.value.normalize('NFKC').replace(/\D/g,'');if(!v||v<x.a-1||v>x.b){m.textContent=`p.${x.a}〜${x.b}の数字を入れてね。`;return}
         const from=(x.pd??x.a-1)+1;x.pd=v;x.ld=day();if(v>=from)S.l.push({id:uid(),k:'tx',d:day(),s:x.s||'',m:x.n,a:from,b:v});save();stgre()}},el('label',{className:'sm',style:'flex:1;display:grid;gap:4px'},'今日はどこまでやった？（ページ）',inp),el('button',{className:'b m',textContent:'記録'}))]),m,
+      ...(S.st==='j'?[el('label',{className:'sm',style:'display:flex;gap:8px;align-items:center;min-height:44px'},(()=>{const c=el('input',{type:'checkbox',checked:!!x.dl,onchange(){x.dl=this.checked?1:0;save()}});c.style.cssText='width:22px;height:22px';return c})(),'毎日やる（今日の「まずここだけ」に入れる）')]:[]),
       el('div',{className:'row'},el('button',{type:'button',className:'lk',textContent:'直す',onclick(){TXF={...x,ed:x};stgre()}}),el('button',{type:'button',className:'lk',textContent:'消す',onclick(){if(!confirm('「'+x.n+'」を消す？'))return;S.tx=S.tx.filter(y=>y!==x);save();stgre()}}))))}
   if(TXF){const f=TXF,t=(lab,k,ph,type,mode)=>{const i=el('input',{type:type||'text',value:f[k]??'',placeholder:ph,autocomplete:'off',maxLength:40,oninput(){f[k]=this.value}});if(mode)i.inputMode=mode;return el('label',{},lab,i)},e=el('p',{className:'sm',role:'status'});
     const dl=el('datalist',{id:'txsl'},...[...new Set([...(S.st==='e'?['算数','国語','理科','社会','英語']:['数学','英語','国語','理科','社会']),...S.tx.map(x=>x.s).filter(Boolean)])].map(v=>el('option',{value:v})));
