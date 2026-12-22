@@ -4,7 +4,7 @@ const TM = {
 m1:[1,1,3,3,3,3], m2:[1,1,2,3,3,2], m3:2.4, m4:3.4, m5:[2.4,2.7,2.4,3.7,2.7,3.4], m6:[3.4,3.7,3.7,3.7,3.4,3.7], m7:2.7, m8:[1,1.7,1.7,1,2,2.4],
 e1:1.7, e2:[3,2.7,3,2.7,3,3], e3:[2.4,2.4,2.4,3,2.4,2.4], e4:3.4, e5:[3.4,3.7,2.7,3.4,3.7,2.7], e6:[2,2,2,2,2,2.4], e7:[2,2,2,2,3,2.4],
 k1:[2,2,2,2.4,2,2], r1:[1.4,2.4,2.4,2,1,2.7], s1:[1.4,3.4,3.4,2,3.4,2],
-a1:1, a2:1.4, a3:1.7, b1:2, e8:[1,1.4,1.7,1.4,1,1], e9:[2.4,2,2,2,2.4,2], k2:[2,1,2,1,1,2], r2:[1.4,2,1.7,2,2.4,2], s2:[1,1.4,1,1.4,2,2],
+a1:1, a2:1.4, a3:1.7, b1:2, e8:[1,1.4,1.7,1.4,1,1], e10:1.4, e11:2, e9:[2.4,2,2,2,2.4,2], k2:[2,1,2,1,1,2], r2:[1.4,2,1.7,2,2.4,2], s2:[1,1.4,1,1.4,2,2],
 p1:[1,2,2.4,2,2.7,1.7,1], p2:[3.4,3.7,2.7,3.4,2], p3:[2.4,2.4,2.4,3.4,2.7,2,2.4]
 };
 
@@ -238,7 +238,13 @@ h7:{aim:'名詞を後ろから説明する練習。日本語は「走ってい�
 h8:{aim:'疑問文を文の中に入れる言い方と、「もしも」の言い方。どちらも、ふだんの文と順番や時の形が変わるところを練習する。',
  pt:[{h:'文の中の疑問文は「疑問詞＋主語＋動詞」',a:'[Where] [does he live?]',b:'[I don\'t know] [*where he lives.*]',why:'もう「聞く」文ではないので、ふつうの文の順にもどる。does がもっていた s は、動詞にもどる。',how:'疑問詞のあとは「だれが・どうする」。'},
   {h:'今とちがう「もしも」は過去形',a:'[I] [am not] [a bird.]',b:'[*If I were* a bird,] [I *could* fly.]',why:'事実から遠いことを、時を1つ前（過去形）にして表す。be は主語が何でも were。',how:'If 〜 were …, I would／could ….'}],
- pr:[['「彼がどこに住んでいるか知らない」',["I don't know where he lives.","I don't know where does he live.","I don't know where he live."],0,'where のあとは he lives。'],['「彼女がいつ来るか知っていますか」',['Do you know when she will come?','Do you know when will she come?','Do you know when she comes will?'],0,'when のあとは she will come。'],['「もし私が鳥なら、あなたのところへ飛んでいけるのに」',['If I were a bird, I could fly to you.','If I am a bird, I can fly to you.','If I was bird, I could fly you.'],0,'今とちがう話なので were と could。']]}
+ pr:[['「彼がどこに住んでいるか知らない」',["I don't know where he lives.","I don't know where does he live.","I don't know where he live."],0,'where のあとは he lives。'],['「彼女がいつ来るか知っていますか」',['Do you know when she will come?','Do you know when will she come?','Do you know when she comes will?'],0,'when のあとは she will come。'],['「もし私が鳥なら、あなたのところへ飛んでいけるのに」',['If I were a bird, I could fly to you.','If I am a bird, I can fly to you.','If I was bird, I could fly you.'],0,'今とちがう話なので were と could。']]},
+h9:{aim:'話しかけられたら、すぐに返す練習。会話は「短く答える＋ひとこと足す」で自然になる。',
+ pt:[{h:'まず短く答えて、ひとこと足す',a:'[A: How was your weekend?] [B: Good.]',b:'[B: *It was great.*] [*I went to the beach.*]',why:'1語だけだと会話が止まる。答えのあとにくわしい1文を足すと、相手が次の質問をしやすい。',how:'答えたら「何を・だれと・どうだった」を1つ足す。'},
+  {h:'決まった返し方をそのまま覚える',a:'[A: Thank you.]',b:"[B: *You're welcome.*]",why:'お礼、おわび、さそい、悪い知らせへの返事は、だいたい決まっている。考えずに出ると、聞き取りにも強くなる。',how:"Thank you → You're welcome／I'm sorry → That's OK／Let's 〜 → Sounds good／悪い知らせ → That's too bad"},
+  {h:'聞き返して、会話をつなぐ',a:'[A: I like soccer.] [B: Me too.]',b:'[B: Me too.] [*How about you? Which team do you like?*]',why:'聞き返すと、会話が1往復で終わらない。',how:'答えたら How about you? か、関係する質問を1つ。'}],
+ pr:[['A: How was the school trip?',["It was fun. We visited many old temples.","Yes, it was.","I'm fine, thank you."],0,'How was 〜? には感想＋ひとこと。'],['A: I\'m sorry I broke your pen.',["That's OK. I have another one.","You're welcome.","Sounds good."],0,'おわびには That\'s OK.。ひとこと足すとやさしくなる。'],['A: Let\'s play tennis tomorrow.',["Sounds good. What time?","You're welcome.","That's too bad."],0,'さそいには Sounds good. ＋聞き返し。']]}
+
 };
 if (typeof module !== 'undefined') module.exports = {TM, TERMS, UK, MT, KX};
 
@@ -359,4 +365,26 @@ GEN.e7[1]=()=>{const k=rd([0,1,2]);if(k===0){const x=rd(EXM);return X(`${x[0]}. 
 // 助動詞：意味ごとに合う場面
 const MD=[['「してはいけない」','must not',['run in the hall','use your phone in class','eat in the library','swim in this river']],['「しなくてよい」',"don't have to",['come early tomorrow','bring lunch tomorrow','wear your uniform today','finish it today']],['「しなければならない」','have to',['finish your homework today','get up early tomorrow','wear your uniform at school']],['「してもよい」','may',['use this computer','sit here','go home now']],['「したほうがよい」','should',['go to bed early','drink more water','see a doctor']]];
 GEN.e9[0]=()=>{const m=rd(MD),a=rd(m[2]);return X(`${m[0]}　You (　) ${a}.`,[m[1],...sh(MD.filter(x=>x!==m).map(x=>x[1])).slice(0,3)],`${m[0]}は ${m[1]}。`+(/must not|don't/.test(m[1])?"must not（禁止）と don't have to（しなくてよい）は、形がにているが意味はまったくちがう。":''))};
+// 会話の受け答え：場面ごとの自然な返事（正解が最初）
+const TALK=[
+['A: Thank you for the present.',["You're welcome. I'm glad you like it.","Yes, I do.","That's too bad.","See you."],'お礼への返事。'],
+['A: I passed the test!',["That's great! Congratulations!","That's too bad.","No, thank you.","Here you are."],'よい知らせには That\'s great! や Congratulations!。'],
+['A: I have a cold.',["Oh, that's too bad. Take care.","Sounds good.","Me too, thanks.","You're welcome."],'体調が悪い人には Take care.（お大事に）。'],
+['A: Can you help me carry these boxes?',["Sure. Where should I put them?","Yes, I can't.","No, thank you.","You're welcome."],'たのまれたら Sure. や Of course.。'],
+['A: Would you like some tea?',["Yes, please.","Yes, I would like.","No, I'm not.","Here you are."],'Would you like 〜? には Yes, please. ／ No, thank you.。'],
+['A: Here you are.',["Thank you.","You're welcome.","Yes, please.","Me too."],'物を渡されたら Thank you.。'],
+['A: Excuse me. Where is the station?',["Go straight and turn left at the bank.","It's ten o'clock.","I'm fine, thank you.","By bus."],'道をたずねられたら、行き方を答える。'],
+['A: How about going to the library after school?',["Sounds good. Let's go.","I'm fine.","It's mine.","Yes, I am."],'How about 〜ing? は「〜するのはどう？」。賛成なら Sounds good.。'],
+['A: I\'m sorry I\'m late.',["That's OK. We just started.","You're welcome.","Me too.","Sounds good."],'あやまられたら That\'s OK. や No problem.。'],
+['A: Do you mind if I open the window?',["No, not at all.","Yes, please open it.","You're welcome.","I'm sorry."],'Do you mind if 〜? は「〜してもかまわない？」。いいよ、は No, not at all.（気にしない）。'],
+['A: Shall we eat lunch together?',["Yes, let's.","Yes, we shall eat.","No, I don't.","Here you are."],'Shall we 〜? には Yes, let\'s. ／ No, let\'s not.。'],
+['A: I don\'t like math.',["Me neither. It's difficult.","Me too.","Yes, I do.","That's great."],'否定の文に「わたしも〜ない」は Me neither.。'],
+['A: Nice to meet you.',["Nice to meet you, too.","You're welcome.","Me neither.","See you later."],'初めて会ったときのあいさつには too をつけて返す。'],
+['A: Can I speak to Ken, please?（電話で）',["Sure. Just a moment, please.","Yes, I can speak.","This is a pen.","You're welcome."],'電話で取りつぐときは Just a moment.／Hold on, please.。'],
+['A: What\'s wrong? You look tired.',["I studied until late last night.","I'm fifteen.","It's sunny.","Sounds good."],'What\'s wrong? は「どうしたの？」。理由を答える。'],
+['A: Could you say that again?',["Sure. I said the bus leaves at five.","Yes, I could.","No, I'm not.","Here you are."],'もう一度言ってとたのまれたら、言い直す。'],
+['A: Have a nice weekend!',["Thanks. You too!","Me neither.","Yes, I have.","No problem."],'Have a nice 〜! には Thanks. You too!。'],
+['A: Which do you like better, cats or dogs?',["Dogs. They're friendly.","Yes, I do.","Both of them are cats.","I like better."],'Which 〜? には、どちらかを選んで答える。']];
+const TALK_GEN=()=>{const x=rd(TALK);return X(`${x[0]}　B: (　)`,[x[1][0],...sh(x[1].slice(1))],x[2])};
+GEN.e10={0:TALK_GEN,1:TALK_GEN,2:TALK_GEN,3:TALK_GEN};
 })();
