@@ -260,7 +260,7 @@ const EX={2027:{d:'2027-02-25',s:[['1/15〜','私立の一般入試（日程は�
 const PN='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' '),PD='3/3,3/16 3/4,3/12 3/4,3/15 3/3,3/15 3/4,3/12 3/7,3/17 3/3,3/15 2/25,3/11 2/24,3/12 2/16,3/3 2/25,3/5 2/16,3/2 2/21,3/1 2/16,2/26 2/25,3/8 3/9,3/18 3/9,3/17 2/18,3/3 3/3,3/11 3/9,3/18 3/3,3/12 3/3,3/12 2/24,3/8 3/9,3/16 3/3,3/11 2/18,3/5 3/10,3/18 3/11,3/18 2/24,3/8 3/10,3/18 3/4,3/15 3/3,3/12 3/9,3/17 2/24,3/8 3/9,3/16 3/3,3/13 3/9,3/18 3/4,3/18 3/3,3/12 3/9,3/18 3/2,3/10 2/16,3/4 3/4,3/12 3/3,3/12 3/3,3/17 3/3,3/12 3/3,3/17'.split(' ');
 const okC=c=>c&&Number.isInteger(c.ex)&&c.ex>2020&&c.ex<2100;if(!okC(S.c))S.c=null;
 const okH=l=>Array.isArray(l)?l.filter(x=>x&&typeof x.n==='string'&&x.n).slice(0,3).map(x=>({n:x.n.slice(0,60),o:+x.o||0,p:+x.p||0,h:x.h>=20&&x.h<=85?+x.h:0,...(x.a?{a:1}:{}),...(x.x?{x:1}:{}),...(typeof x.r==='string'&&x.r?{r:x.r.slice(0,9)}:{})})):[];
-const pref=()=>{const p=S.c?.p;return Number.isInteger(p)&&p>=1&&p<=47?p:8},ib=()=>pref()===8,nm=()=>typeof S.c?.nm==='string'?S.c.nm.slice(0,20):'',hs=()=>okH(S.c?.hs);
+const pref=()=>{const p=S.c?.p;return Number.isInteger(p)&&p>=1&&p<=47?p:8},ib=()=>pref()===8,nm=()=>(typeof S.c?.nm==='string'&&S.c.nm?S.c.nm:typeof S.snm==='string'?S.snm:'').slice(0,20),hs=()=>okH(S.c?.hs);
 const pdate=(p,e,i=0)=>{const [m,d]=PD[p-1].split(',')[i].split('/');return e+'-'+m.padStart(2,'0')+'-'+d.padStart(2,'0')},okD=(d,e)=>/^\d{4}-\d\d-\d\d$/.test(d||'')&&+d.slice(0,4)===e&&d.slice(5)<='03-31';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),pd=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8)),add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return iso(d)};
 const fy=()=>{const d=new Date();return d.getMonth()>=3?d.getFullYear():d.getFullYear()-1};
@@ -493,8 +493,8 @@ function line(e){
 const byDay=l=>[...new Set(l.map(e=>e.d))].sort().map(d=>[d,l.filter(e=>e.d===d)]);
 function report(){
   const l=open_();if(!l.length)return '';const ds=byDay(l),a=ds[0][0],b=ds.at(-1)[0];
-  let t=`【勉強の記録】${nm()?nm()+'・':''}${gname()}・目標${G()}点${hs().length?'・第一志望 '+hs()[0].n:''}\n${md(a)}${a===b?'':'〜'+md(b)}\n`;const ex=new Map;
-  const o=dist();if(o.s){t+=`\n■ ${o.H?o.H.n:'目標'}まで\n・点数 ${o.c.got}→目標${o.c.goal}（${gapT(-o.gap)}${o.c.n<5?'・'+o.c.n+'教科':''}）\n`+(o.hg!=null?`・偏差値 ${o.hv.h}→めやす${o.H.h}（${o.hg>0?'あと'+o.hg:o.hg===0?'ぴったり':'＋'+-o.hg}）\n`:'')+`・アドバイス：${o.msg}\n`+(o.w?`・自分の作戦：${o.w}\n`:'')}
+  let t=S.st&&S.st!=='j'?`【勉強の記録】${nm()?nm()+'・':''}${SG[S.st][sgr()-1]}\n${md(a)}${a===b?'':'〜'+md(b)}\n`:`【勉強の記録】${nm()?nm()+'・':''}${gname()}・目標${G()}点${hs().length?'・第一志望 '+hs()[0].n:''}\n${md(a)}${a===b?'':'〜'+md(b)}\n`;const ex=new Map;
+  const o=S.st&&S.st!=='j'?{}:dist();if(o.s){t+=`\n■ ${o.H?o.H.n:'目標'}まで\n・点数 ${o.c.got}→目標${o.c.goal}（${gapT(-o.gap)}${o.c.n<5?'・'+o.c.n+'教科':''}）\n`+(o.hg!=null?`・偏差値 ${o.hv.h}→めやす${o.H.h}（${o.hg>0?'あと'+o.hg:o.hg===0?'ぴったり':'＋'+-o.hg}）\n`:'')+`・アドバイス：${o.msg}\n`+(o.w?`・自分の作戦：${o.w}\n`:'')}
   for(const [d,es] of ds){t+=`\n■ ${md(d)}\n`;for(const e of es){t+='・'+line(e)+'\n';if(e.x)t+='　ひとこと：'+e.x.replace(/\s+/g,' ')+'\n';if(e.th)t+='　どこまで考えた：'+e.th+'\n';
     if(e.k==='drill')for(const i in e.r)if(Q[i]){if(Q[i].q[0]==='e'){if(S.a[i])ex.set(i,e.r[i])}if(e.r[i]<2)t+=`　△ ${(s=>s.length>38?s.slice(0,38)+"…":s)(plain(Q[i].q[1]))}\n`}}}
   if($('wa').checked&&ex.size){t+='\n■ 説明問題の答え（見てください）\n';[...ex].forEach(([i],n)=>{t+=`${n+1}. ${plain(Q[i].q[1])}\n→ ${S.a[i]}\n\n`})}
@@ -1225,7 +1225,7 @@ function tqact(){const memo=el('input',{type:'text',maxLength:80,autocomplete:'o
     el('button',{type:'button',className:'b go',textContent:'まちがえた問題に保存',onclick(){const u=TQ.u&&un(TQ.u);S.m.push({id:uid(),s:u?.s||'数学',q:'',ph:TQ.ph,k:'a',L:[],a:ans.value.trim(),w:[],n:0,st:0,d:day(1),c:day()});save();m.textContent='保存したよ。明日の「まちがい直し」に出るよ。'}})]),
     el('label',{},'先生に聞きたいこと',memo),
     el('label',{},'どこまで考えた？',th),nb,
-    el('button',{type:'button',className:'b go',textContent:'先生に聞く（送るリストに入れる）',onclick(){const v=th.value.trim().replace(/\s+/g,' ');if(!v&&!none){m.textContent='1行だけ書いてみよう。わからなければ「全然わからない」をえらんでね。';th.focus();return}const u=S.st==='j'&&TQ.u&&un(TQ.u);S.l.push({id:uid(),k:'tq',d:day(),s:u?.s||TQ.s||'',m:u?.t||'',x:memo.value.trim(),th:none?'全然わからない':v,ph:[TQ.ph]});save();gohash('log')}}),m,
+    el('button',{type:'button',className:'b go',textContent:'先生に聞く（送るリストに入れる）',onclick(){const v=th.value.trim().replace(/\s+/g,' ');if(S.st!=='j'&&!TQ.s){m.textContent='教科をえらんでね。';document.querySelector('#tqb .seg')?.scrollIntoView({block:'center',behavior:'smooth'});return}if(S.st==='j'&&!TQ.u){m.textContent='単元をえらんでね（上の「この問題の単元」）。';document.querySelector('#tqb .tql select')?.focus();return}if(!v&&!none){m.textContent='1行だけ書いてみよう。わからなければ「全然わからない」をえらんでね。';th.focus();return}const u=S.st==='j'&&TQ.u&&un(TQ.u);S.l.push({id:uid(),k:'tq',d:day(),s:u?.s||TQ.s||'',m:u?.t||'',x:memo.value.trim(),th:none?'全然わからない':v,ph:[TQ.ph]});save();gohash('log')}}),m,
     el('button',{type:'button',className:'b',style:'margin-top:6px',textContent:'ほかの問題をとる',onclick(){TQ=null;tqv();scrollTo(0,0)}}))}
 function tqplay(f){R={ids:[],i:0,name:'',res:{},re:[],pre:1};$('home').hidden=true;$('play').hidden=false;foc();f()}
 function tqback(){R=null;$('play').hidden=true;$('home').hidden=false;tqv();scrollTo(0,0)}
@@ -1582,7 +1582,9 @@ function stg(){const P=$('stg');
   const L=SUN[S.st],g=sgr(),av=L.filter(u=>u.g<=g),sjs=[...new Set(av.map(u=>u.s))];if(!sjs.includes(SSJ))SSJ=sjs[0]||'';
   const wrong=av.flatMap(sids).filter(i=>S.q[i]&&S.q[i].l<2&&due(i)),N=nmx(),pool=shuf(av.flatMap(sids).filter(i=>!got(i)));
   const seg=(l,cur,f)=>el('div',{className:'seg',style:'margin:10px 0;flex-wrap:wrap'},...l.map((t,i)=>prs(el('button',{type:'button',textContent:t,onclick(){f(i,t)}}),cur===i||cur===t)));
+  const ni=el('input',{value:S.snm||'',maxLength:20,autocomplete:'off',placeholder:'ニックネームでもOK',style:'flex:1;min-height:48px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px',onchange(){S.snm=this.value.trim().slice(0,20);save();stg()}});ni.setAttribute('aria-label','名前');
   P.replaceChildren(el('h2',{textContent:STG[S.st][0]+'のドリル'}),
+    el('label',{style:'display:flex;gap:8px;align-items:center;margin:8px 0;font-weight:700'},'名前',ni),...(S.snm?[]:[el('p',{className:'sm',textContent:'名前を入れると、先生に送るときに、だれからかわかるよ。'})]),
     el('div',{className:'tqa',style:'margin:10px 0 6px'},tqlab('写真で先生に聞く','m go'),el('p',{className:'sm',style:'margin-top:6px',textContent:'自分のテキストやプリントの問題を写真にとって、「どこまで考えた？」を書いて送るよ。'})),
     seg(SG[S.st],g-1,i=>{S.sg[S.st]=i+1;save();stg()}),
     el('div',{style:'display:grid;gap:10px;margin:14px 0'},
