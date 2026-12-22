@@ -351,7 +351,7 @@ function steps(){const t=tdy(),u=un(t.un),D_=S.l.filter(e=>e.d===day()),T=done_(
   if(rd)out.push({g:'d',t:`音読：${rd.t}`,m:5,ok:D_.filter(e=>e.k==='read').reduce((a,e)=>a+e.c,0)>=2,go(){ropen(rd.id)}});
   else out.push({g:'d',t:`声に出す：${kn(t.kt).t}`,m:5,ok:D_.some(e=>e.k==='kata'),go(){K.i=0;K.ok=0;$('kset').value=t.kt;gohash('kata')}});
   const us=S.u[u.id]||{};out.push({g:'u',t:`${u.s}「${u.t}」のテスト`,m:12,ok:us.d===day()&&(us.cl===day()||us.sm===day()),go(){utest(u)}});
-  out.push({g:'u',t:'いろいろ10問',m:10,ok:!!t.mx,go(){begin(pick(10),'いろいろ10問',{mx:1})}});
+  {const N=nmx();out.push({g:'u',t:`いろいろ${N}問`,m:N,ok:!!t.mx,go(){const N=nmx();begin(pick(N),`いろいろ${N}問`,{mx:1,ad:1,t0:Date.now()})}})}
   if(t.ch)out.push({g:'u',t:`${exn()}にチャレンジ：${t.ch}`,m:50,ok:tests().some(e=>e.d===day()&&e.y==='過去問'),go(){chs1=t.ch;gohash('chal')}});
   const bk=tbk(u,t),bs=bk&&(bk.s==='5教科'?(bkkind(bk)==='n'?'':u.s):bk.s);const dn_=D_.filter(e=>e.k==='text').at(-1);if(!t.ch)out.push({g:'u',id:'p',t:dn_?dn_.m+(dn_.p1?` p.${dn_.p1}${dn_.p2&&dn_.p2!==dn_.p1?'〜'+dn_.p2:''}`:''):bk?bkl(bk,u):t.fp?t.fp[1]:book(u.s)||`${u.s}のワーク・教科書`,w:bk&&t.fp?'今週の作戦：'+t.fp[1]:bk||t.fp?'':`「${u.t}」の所`,m:pmin(t.z),ok:D_.some(e=>e.k==='text'),p:{s:bk?bs||u.s:t.fp?SU.find(s=>t.fp[1].includes(s))||u.s:u.s,t:bk?bk.n:t.fp?t.fp[1]:u.t,k:t.fp?.[0],b:bk}});
   return out}
@@ -410,7 +410,7 @@ function today(){
   $('mt').innerHTML=`<circle cx="172" cy="44" r="17" fill="#ff93b5"/><path d="M-10 150L52 62Q62 46 72 62L136 150Z" fill="#7561b8"/><path d="M42 76L52 62Q62 46 72 62L82 76L72 84L63 75L53 85Z" fill="#fff"/><text x="62" y="38" text-anchor="middle" fill="#e4dafc" font-size="14" font-weight="700">${univ()?"その先 東大・京大":"その先 高校"}</text><path d="M0 150Q60 118 120 138T250 128T400 140V214H0Z" fill="#6650a8"/><path d="M0 206Q70 190 120 150T196 78Q206 66 216 76T248 92Q262 88 284 62T312 40Q318 34 326 41Q350 66 366 104T400 150V214H0Z" fill="#8f7ad0"/><path d="M318 37Q324 37 326 41Q350 66 366 104T400 150V214H300Q330 150 318 37Z" fill="#7763bb"/><path d="M0 214V204Q90 194 190 206T400 196V214Z" fill="#33235f"/><path d="M${pts.map(q=>q[0]+' '+q[1]).join('L')}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M318 38V10l24 8-24 8" fill="#bd1f57" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#fff"/>`+(i<pts.length-1?`<text x="${q[0]+(i?-8:-4)}" y="${q[1]-12}" text-anchor="${i?'end':'start'}" fill="#fff" font-size="14" font-weight="700" stroke="#4b3589" stroke-width="4" paint-order="stroke">${q[2]}</text>`:`<text x="308" y="22" text-anchor="end" fill="#fff" font-size="15" font-weight="900">${q[2]}</text>`)).join('')}<circle cx="${mx}" cy="${my}" r="9" fill="#bd1f57" stroke="#fff" stroke-width="3"/><text x="${mx+14}" y="${my+12}" fill="#fff" font-size="14" font-weight="700" stroke="#4b3589" stroke-width="4" paint-order="stroke">いま</text>`;
   const sp=steps(),nx=sp.find(s=>!s.ok),na=sp.find(s=>!s.ok&&s.go),dn=sp.filter(s=>s.ok).length,D=new Date();$('dt').textContent=`${D.getMonth()+1}月${D.getDate()}日（${'日月火水木金土'[D.getDay()]}）${nm()?'　'+nm()+'さん':''}`;
   const dd=sp.filter(s=>s.g==='d'),ddn=dd.filter(s=>s.ok).length,dall=ddn===dd.length;$('pgi').style.width=(dall?1:ddn/dd.length)*100+'%';$('pgt').textContent=dn===sp.length?'ぜんぶできた！':dall?'今日の分はクリア！':`今日の分 ${ddn}／${dd.length}`;$('amh').textContent=`1日のテキストの時間（目標${G()}点に合わせて）`;
-  $('start').hidden=!na&&dn<sp.length;$('start').textContent=na?(dall&&na.g==='u'?'できたら続ける':dn?'つづきから':'はじめる'):'先生に送る';$('mr').hidden=!!na;$('mr').onclick=more10;$('start').onclick=()=>na?na.go():gohash('log');
+  $('start').hidden=!na&&dn<sp.length;$('start').textContent=na?(dall&&na.g==='u'?'できたら続ける':dn?'つづきから':'はじめる'):'先生に送る';$('mr').hidden=!!na;$('mr').textContent=`もう${nmx()}問やる`;$('mr').onclick=more10;$('start').onclick=()=>na?na.go():gohash('log');
   const B_=(t,f,m)=>el('button',{type:'button',className:'b'+(m?' m':''),textContent:t,onclick:f}),xb=s=>s.id==='w'?[B_('読んだ',()=>{aput(S.wb.m,S.td.wn+'番',null);today()},1)]:[B_('写真で記録',()=>{$v('s').value=s.p.s;$('lf').dataset.s=1;if(s.p.b&&!$v('m').value)$v('m').value=s.p.b.n;if(s.p.k)S.t[s.p.k]=1;save();logpic()},1),...(s.id==='p'?[tqlab('問題の解き方を見る')]:[]),...(S.bo.length||s.p.k?[]:[B_('テキストを登録',()=>gohash('books'))])];
   $('stp').replaceChildren(...[['d','まずここだけ（毎日）'],['u',dall?'できたら、もう少し':'できたら（今の単元）']].flatMap(([g,t])=>[el('li',{className:'gh'+(g==='u'?' opt':'')},el('h2',{textContent:t}),el('em',{textContent:(g==='u'?'＋':'')+sp.filter(s=>s.g===g).reduce((a,s)=>a+s.m,0)+'分'})),...sp.filter(s=>s.g===g).map(s=>{const c={className:'st '+(s.ok?'ok':s===nx?'nw':'')};if(s.go)Object.assign(c,{type:'button',onclick(){s.go()}});return el('li',{},el(s.go?'button':'div',c,el('i',{textContent:s.ok?'✓':''}),el('span',{},el('b',{textContent:s.t}),s.w&&!s.ok?el('span',{className:'sm',style:'display:block',textContent:s.w}):''),el('em',{textContent:s.ok?'':s.n||s.m+'分'})),...(s.id&&!s.ok?[el('div',{className:'row pb'},...xb(s))]:[]),...(s.id==='p'&&!s.ok&&S.bo.length?[bkc()]:[]))})]));
   // 今日の振り返り：まちがえた単元のポイントと、テキストの場所
@@ -637,9 +637,9 @@ cub:()=>sv(310,200,`<path d="M30 60H200V180H30ZM200 60L270 25V145L200 180M30 60L
 box:()=>{const X=v=>40+v*24,r=(y,n,a)=>`<path d="M${X(a[0])} ${y}H${X(a[1])}M${X(a[3])} ${y}H${X(a[4])}M${X(a[0])} ${y-8}v16M${X(a[4])} ${y-8}v16"/><rect x="${X(a[1])}" y="${y-14}" width="${X(a[3])-X(a[1])}" height="28" fill="var(--tint)"/><path d="M${X(a[2])} ${y-14}v28" stroke="var(--ume)" stroke-width="3"/>${tx(2,y+5,n)}`;return sv(310,150,r(30,'A組',[1,3,5,8,10])+r(80,'B組',[2,6,7,9,10])+`<path d="M40 112H290"/>`+[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M${X(i)} 108v8"/>`+tx(X(i)-(i>9?8:4),132,i)).join('')+tx(250,148,'（冊）'))}};
 // ---- 出題 ----
 let MS=null,MF=null,NT=null,RC=null,R=null,cv='today';
-function begin(ids,name,o){R={ids:[...ids],i:0,name,res:{},re:[],...o};$('home').hidden=true;$('play').hidden=false;foc();ask()}
+function begin(ids,name,o){R={ids:[...ids],i:0,name,res:{},re:[],n0:ids.length,...o};$('home').hidden=true;$('play').hidden=false;foc();ask()}
 const foc=()=>document.body.classList.toggle('foc',!!R||!!RS||!!MS);
-function quit(){R=null;$('play').hidden=true;$('home').hidden=false;gohash(cv==='sch'?'today':cv)}
+function quit(){mxrec();R=null;$('play').hidden=true;$('home').hidden=false;gohash(cv==='sch'?'today':cv)}
 const mcan=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/\^\(?(\d)\)?/g,'^$1').replace(/×/g,'*').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d)\s*[,;]?\s+(?=[a-z]=)/g,'$1,').replace(/;/g,',');
 const sup=s=>String(s).replace(/²/g,'^2').replace(/³/g,'^3'),norm=s=>sup(s).normalize('NFKC').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[−ー－–—]/g,'-').replace(/[、，]/g,',').replace(/[。．.!?？！]+$/,'').replace(/ルート/g,'√').replace(/パイ/g,'π').trim();
 const same=(a,b)=>{let x=mcan(norm(a)),y=mcan(norm(b));if(/[a-z]{2}/.test(y))return x.replace(/[.,?!]/g,'').replace(/\s+/g,' ')===y.replace(/\s+/g,' ');x=x.replace(/\s/g,'');y=y.replace(/\s/g,'');if(x===y)return true;
@@ -694,12 +694,12 @@ function explain(P,act,id,q,fin){
       el('div',{className:'row',style:'margin-top:14px'},el('button',{className:'b m',textContent:'次へ',onclick(){const n=bx.filter(x=>x[0].checked).length,ok=n===bx.length?2:n?1:0;mark(id,ok);R.res[id]??=ok;R.i++;ask()}}),el('button',{className:'b',textContent:'先生に見てもらう（コピー）',onclick(){cp(`【添削おねがいします】\n問題：${plain(q[1])}\n自分の答え：\n${ta.value||'（書けなかった）'}`,m)}})),m);
     act.replaceChildren(hint,r);r.scrollIntoView({block:'start'})}
 }
-function end(){if(R.ut)return uend();if(R.mx&&S.td){S.td.mx=1;save()}
+function end(){if(R.ut)return uend();mxrec();if(R.mx&&S.td){S.td.mx=1;save()}
   const v=Object.values(R.res),n=v.length,ok=v.filter(x=>x===2).length,m=el('span',{className:'sm'}),weak=Object.keys(R.res).filter(i=>R.res[i]<2);
   $('play').replaceChildren(el('h2',{textContent:'おつかれさま',style:'margin-top:20px'}),el('p',{style:'font-size:20px;margin:10px 0'},el('b',{textContent:`${n}問中 ${ok}問`,style:'font-size:34px;color:var(--pur)'}),' 一回でできた'),
     
     ...(weak.length?[el('details',{className:'dt'},el('summary',{textContent:'明日もう一度出る問題'}),el('ul',{className:'steps'},...weak.map(i=>el('li',{innerHTML:Q[i].u.t+'：'+F(Q[i].q[1])}))))]:[]),
-    el('div',{style:'display:grid;gap:10px;margin-top:22px'},...(R.sch?[el('button',{className:'b m go',textContent:'先生に送る',onclick(){R=null;$('play').hidden=true;$('home').hidden=false;gohash('log')}})]:[]),nextb(),el('button',{className:'b go',textContent:'もう10問やる',onclick:more10}),el('button',{className:'b go',textContent:'もどる',onclick:quit})),m)}
+    el('div',{style:'display:grid;gap:10px;margin-top:22px'},...(R.sch?[el('button',{className:'b m go',textContent:'先生に送る',onclick(){R=null;$('play').hidden=true;$('home').hidden=false;gohash('log')}})]:[]),nextb(),el('button',{className:'b go',textContent:`もう${nmx()}問やる`,onclick:more10}),el('p',{className:'sm',textContent:nmx_().why}),el('button',{className:'b go',textContent:'もどる',onclick:quit})),m)}
 const sy=window.speechSynthesis;
 // ---- 読む ----
 let RS=null,rtm=0;const FE=['スラスラ','まあまあ','つっかえた'],RZ=[['ふつう',20],['大きい',24],['とても大きい',30]];
@@ -1055,7 +1055,7 @@ async function wkget(ts){ts=[...new Set(ts)].filter(t=>t&&!(t in WK)).slice(0,50
 // 読んでいる所に出てきた物の写真
 function photo(ps){const b=el('div',{className:'sc_',hidden:true}),put=()=>{const x=ps.find(x=>WK[x[1]]);if(!x||b.firstChild)return;const w=WK[x[1]];b.append(el('img',{alt:x[0],src:w.s,onload(){b.hidden=false}}),el('span',{textContent:x[0]}),el('a',{href:'https://en.wikipedia.org/wiki/File:'+encodeURIComponent(w.f),target:'_blank',rel:'noopener',textContent:'写真：Wikipedia'}))};put();if(!b.firstChild)wkget(ps.map(x=>x[1])).then(put);return b}
 // いろいろな単元から、その場で作る10問
-const more10=()=>{const U=shuf(UNITS.filter(u=>!u.px&&!u.nx&&GEN[u.id]&&allow(u).length)),ids=[];for(let i=0;ids.length<10&&i<60;i++){const g=gq_(U[i%U.length],-1);if(g&&!ids.some(x=>Q[x].q[1]===Q[g].q[1]))ids.push(g)}begin(ids,'もう10問')};
+const more10=()=>{if(R?.ad)mxrec();const N=nmx(),U=shuf(UNITS.filter(u=>!u.px&&!u.nx&&GEN[u.id]&&allow(u).length)),ids=[];for(let i=0;ids.length<N&&i<60;i++){const g=gq_(U[i%U.length],-1);if(g&&!ids.some(x=>Q[x].q[1]===Q[g].q[1]))ids.push(g)}begin(ids,`もう${N}問`,{ad:1,t0:Date.now()})};
 // ---- もっと ----
 function more(){$('mnl').replaceChildren(...[['books','持っているテキスト',S.bo.length?S.bo.length+'冊':''],['miss','まちがい直し',mdue().length?mdue().length+'問':''],['note','計算ノート',''],['drill','教科ごとの練習',''],['chal',exn()+'にチャレンジ',''],['test','テストの記録',''],['road','目標と達成度',''],['plan','設定',''],['teach','先生用',''],['form','公式の読みかえ（学校の書き方）',''],['about','このアプリについて（記録の扱い）','']].map(([k,t,w])=>el('li',{},el('a',{href:'#'+k},t,el('span',{className:'sm',textContent:w})))))}
 // ---- 学校で習ったことの復習 ----
@@ -1268,6 +1268,20 @@ function fmv(){const B=$('fm-l');S.fm??={};B.replaceChildren();
         el('p',{},el('span',{className:'fml',textContent:'教科書'}),' '+f[4]),
         el('p',{className:'sm',textContent:f[5]}),
         el('label',{className:'sm',style:'display:block;margin-top:6px'},'学校（ノート・先生）の書き方',ta)))}}}
+// ---- いろいろ問題の数：ふだん5問。正解数・解いた数・アプリにいた時間で3〜8問に自動で変える ----
+function nmx_(){S.mxh??=[];S.at??={};const h=S.mxh.slice(-3),td=S.at[day()]||0;let n=5,why='ふだんは5問';
+  if(h.length){const a=h.reduce((x,e)=>x+e.a,0),ok=h.reduce((x,e)=>x+e.ok,0),pl=h.reduce((x,e)=>x+e.n,0),sec=h.reduce((x,e)=>x+e.s,0)/Math.max(1,a),r=a?ok/a:0,done=a>=pl;
+    n=h.at(-1).n||5;
+    if(done&&r>=.8&&sec<90){n++;why='最近よく正解しているので1問ふやしたよ'}
+    else if(h.at(-1).a<h.at(-1).n*.6){n--;why='最後までいかない日があったので1問へらしたよ'}
+    else if(r<.5){n--;why='むずかしめだったので1問へらしたよ'}
+    else why='最近のようすに合わせた数'}
+  if(td>=45*60&&n>4){n=4;why='今日はもうたくさん勉強したので少なめ'}
+  const m=Math.max(3,Math.min(8,n));if(m!==n)why='最近のようすに合わせた数';return{n:m,why}}
+function nmx(){return nmx_().n}
+function mxrec(){if(!R?.ad||R.adr)return;R.adr=1;S.mxh??=[];const n0=R.n0||R.ids.length,ids=R.ids.slice(0,Math.min(R.i,n0)),ok=ids.filter(i=>R.res[i]===2).length;
+  S.mxh.push({d:day(),n:n0,a:ids.length,ok,s:Math.round((Date.now()-R.t0)/1000)});S.mxh=S.mxh.slice(-20);save()}
+setInterval(()=>{if(document.hidden)return;S.at??={};const d=day();S.at[d]=(S.at[d]||0)+30;for(const k of Object.keys(S.at))if(k<day(-14))delete S.at[k];save()},30000);
 const V={plan:cfg,today,read,log,test,drill:units,more,sch,books,chal,teach,miss,note:nlist,kata(){$('kx').replaceChildren();kd()},road(){today();road()},real:reals,next,tq:tqv,about:()=>{},form:fmv};
 const TB={plan:'more',miss:'more',note:'more',read:'more',kata:'more',real:'more',test:'log',next:'more',drill:'more',road:'more',books:'more',teach:'more',chal:'more',sch:'today'},SB={log:[['log','勉強'],['test','テスト']]};
 function route(){if(R){R=null;$('play').hidden=true;$('home').hidden=false}const h=location.hash.slice(1),v=h==='teach'||h.startsWith('t=')&&tin(h.slice(2))?'teach':!S.c?'plan':V[h]&&!(h==='next'&&!univ())?h:'today',tb=TB[v]||v;cv=v;document.querySelector('nav').hidden=!S.c;if(v!=='plan')pc=null;if(v!=='kata'){krel();K.p=0}if(NT)nclose();if(v!=='read'){RC=null;rcoff()}if(v!=='miss'){MS=null;MF=null}if(v!=='read'&&RS){RS.halt?.();rstop();RS=null}
