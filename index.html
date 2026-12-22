@@ -38,7 +38,7 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 </style>
 <main id="home"><div class="w" id="sub" hidden></div>
 <style>
-.ops{display:grid;gap:10px;margin:10px 0 26px}.op{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;text-align:left;padding:12px 16px}.op b{font-size:18px}.op[aria-pressed=true]{border-color:var(--pur);background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--pur)}.op2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ops{display:grid;gap:10px;margin:10px 0 26px}.op{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;text-align:left;padding:12px 16px}.op b{font-size:18px}.tqa .b[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}.op[aria-pressed=true]{border-color:var(--pur);background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--pur)}.op2{grid-template-columns:repeat(3,minmax(0,1fr))}
 .now h3{color:var(--ume)}
 .hl{list-style:none;margin:10px 0;padding:0}.hl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.hl .hh{grid-column:1/-1;font-size:15px;color:var(--sub)}.hl .hh input{width:5.5em;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 10px;font-size:16px}.hl em{font-style:normal;font-weight:700;color:var(--ume);font-size:14px}.hl button,.sl button{border:0;background:none;color:var(--pur)}.hl button{text-decoration:underline;padding:0 6px}
 .sr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:8px}.sr input{border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:16px;min-height:48px}.sl{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow-y:auto}.sl button{width:100%;text-align:left;border-bottom:1px solid var(--line);padding:10px 4px;color:var(--ink);font-size:16px}
@@ -495,7 +495,7 @@ function report(){
   const l=open_();if(!l.length)return '';const ds=byDay(l),a=ds[0][0],b=ds.at(-1)[0];
   let t=`【勉強の記録】${nm()?nm()+'・':''}${gname()}・目標${G()}点${hs().length?'・第一志望 '+hs()[0].n:''}\n${md(a)}${a===b?'':'〜'+md(b)}\n`;const ex=new Map;
   const o=dist();if(o.s){t+=`\n■ ${o.H?o.H.n:'目標'}まで\n・点数 ${o.c.got}→目標${o.c.goal}（${gapT(-o.gap)}${o.c.n<5?'・'+o.c.n+'教科':''}）\n`+(o.hg!=null?`・偏差値 ${o.hv.h}→めやす${o.H.h}（${o.hg>0?'あと'+o.hg:o.hg===0?'ぴったり':'＋'+-o.hg}）\n`:'')+`・アドバイス：${o.msg}\n`+(o.w?`・自分の作戦：${o.w}\n`:'')}
-  for(const [d,es] of ds){t+=`\n■ ${md(d)}\n`;for(const e of es){t+='・'+line(e)+'\n';if(e.x)t+='　ひとこと：'+e.x.replace(/\s+/g,' ')+'\n';
+  for(const [d,es] of ds){t+=`\n■ ${md(d)}\n`;for(const e of es){t+='・'+line(e)+'\n';if(e.x)t+='　ひとこと：'+e.x.replace(/\s+/g,' ')+'\n';if(e.th)t+='　どこまで考えた：'+e.th+'\n';
     if(e.k==='drill')for(const i in e.r)if(Q[i]){if(Q[i].q[0]==='e'){if(S.a[i])ex.set(i,e.r[i])}if(e.r[i]<2)t+=`　△ ${(s=>s.length>38?s.slice(0,38)+"…":s)(plain(Q[i].q[1]))}\n`}}}
   if($('wa').checked&&ex.size){t+='\n■ 説明問題の答え（見てください）\n';[...ex].forEach(([i],n)=>{t+=`${n+1}. ${plain(Q[i].q[1])}\n→ ${S.a[i]}\n\n`})}
   return t.trim()+'\n\n▼先生用：くわしい分析\n'+turl()}
@@ -515,7 +515,7 @@ function item(e){
   if(e.k==='test')row.append(el('button',{textContent:'まちがいを保存',onclick(){MB={t:e.id,it:S.mbd||[]};gohash('miss')}}),el('button',{textContent:'直す',onclick(){tedit(e)}}));
   if(e.sent)row.append(el('button',{textContent:'もう一度送る',onclick(){delete e.sent;S.ps=S.ps.filter(i=>!phs(e).includes(i));save();redo()}}));
   row.append(el('button',{textContent:'消す',onclick(){const i=S.l.indexOf(e);S.l.splice(i,1);if(edit===e.id)clr();if(te===e.id)tclr();save();redo();note().replaceChildren('1件消したよ。',el('button',{className:'b',textContent:'もとにもどす',onclick(){S.l.splice(i,0,e);save();note().textContent='もどしたよ。';redo()}}));note().scrollIntoView({block:'center'})}}));
-  return el('li',{},el('span',{textContent:line(e)+(e.x?'　'+e.x:'')}),el('span',{className:'tag'+(e.sent?' ok':''),textContent:e.sent?'送った':'まだ'}),...(phs(e).length?[el('div',{className:'pho'},...phs(e).map(i=>thumb(i,phs(e))))]:[]),row)}
+  return el('li',{},el('span',{textContent:line(e)+(e.x?'　'+e.x:'')+(e.th?'　どこまで考えた：'+e.th:'')}),el('span',{className:'tag'+(e.sent?' ok':''),textContent:e.sent?'送った':'まだ'}),...(phs(e).length?[el('div',{className:'pho'},...phs(e).map(i=>thumb(i,phs(e))))]:[]),row)}
 $('lf').onsubmit=ev=>{ev.preventDefault();const num=i=>{const s=$v(i).value.normalize('NFKC').replace(/[^0-9]/g,'');return s?+s:undefined},E=(m,i)=>{$('l-e').textContent=m;if($v(i).closest('details'))$('l-mo').open=true;$v(i).focus()};
   const o={d:$v('d').value||day(),s:$v('s').value,m:$v('m').value.trim(),p1:num('p1'),p2:num('p2'),ok:num('ok'),n:num('n'),r:+$v('r').value,t:num('t'),x:$v('x').value.trim()};
   const ph=[...S.pf.l];if(!o.m){if(ph.length)o.m='写真の記録';else return E('教材の名前を書くか、写真をつけよう。','m')}if(o.d>day())return E('やった日が未来になっているよ。','d');if(o.p2&&!o.p1)return E('最初のページも書こう。','p1');if(o.p2&&o.p2<o.p1)return E('ページの順番を確かめよう。','p2');if(o.ok!=null&&!o.n)return E('解いた問題数も書こう。','n');if(o.ok>o.n)return E('「できた」が「解いた」より多くなっているよ。','ok');
@@ -1213,12 +1213,14 @@ function tqv(){const B=$('tqb');if(!TQ){const rec=S.tq.slice(-6).reverse();
     ...(ms.length?[el('h3',{className:'tqh',textContent:'③ 解き方の手順'}),...ms.map(m=>el('div',{className:'tqm'},el('b',{textContent:m.t}),el('p',{className:'sm',textContent:'使うとき：'+m.when}),el('p',{className:'sm',textContent:'例：'+m.ex[0].q}),el('ol',{},...m.ex[0].st.map(s=>el('li',{innerHTML:F(s[0].replace('□',s[1][0]))}))),el('button',{type:'button',className:'b',textContent:'この手順を練習する',onclick(){tqplay(()=>mtp(m,tqback,u.s+' '+u.t))}})))]:[]),
     el('h3',{className:'tqh',textContent:(ms.length?'④':'③')+' 似た問題で練習'}),el('div',{style:'display:grid;gap:10px'},el('button',{type:'button',className:'b go',textContent:`「${u.t}」の問題を5問`,onclick(){const ids=shuf(allow(u).filter(i=>Q[i].q[0]!=='e')).slice(0,5);if(ids.length)begin(ids,u.s+' '+u.t)}}),...visbtn(u)),
     tqact())}
-function tqact(){const memo=el('input',{type:'text',maxLength:80,autocomplete:'off',placeholder:'例：(2)の式の立て方がわからない'}),ans=el('input',{type:'text',maxLength:60,autocomplete:'off',placeholder:'テキストの答え（あとでもOK）'}),m=el('p',{className:'sm',role:'status'});memo.setAttribute('aria-label','先生に聞きたいこと');ans.setAttribute('aria-label','テキストの答え');
+function tqact(){const memo=el('input',{type:'text',maxLength:80,autocomplete:'off',placeholder:'例：(2)の式の立て方がわからない'}),ans=el('input',{type:'text',maxLength:60,autocomplete:'off',placeholder:'テキストの答え（あとでもOK）'}),m=el('p',{className:'sm',role:'status'});memo.setAttribute('aria-label','先生に聞きたいこと');let none=false;const th=el('textarea',{maxLength:200,rows:2,placeholder:'例：式は 2x＋3＝11 まで書けた。そのあとがわからない',style:'width:100%;font-size:16px;min-height:64px;margin-top:4px;box-sizing:border-box',oninput(){if(this.value.trim()&&none){none=false;nb.setAttribute('aria-pressed','false')}m.textContent=''}});
+  const nb=el('button',{type:'button',className:'b',style:'margin:6px 0 10px',textContent:'全然わからない',onclick(){none=!none;this.setAttribute('aria-pressed',none);if(none){th.value='';m.textContent=''}}});nb.setAttribute('aria-pressed','false');ans.setAttribute('aria-label','テキストの答え');
   return el('div',{className:'tqa'},el('h3',{className:'tqh',textContent:'このあと'}),
     el('label',{},'答え（まちがえた問題に保存するとき）',ans),
     el('button',{type:'button',className:'b go',textContent:'まちがえた問題に保存',onclick(){const u=TQ.u&&un(TQ.u);S.m.push({id:uid(),s:u?.s||'数学',q:'',ph:TQ.ph,k:'a',L:[],a:ans.value.trim(),w:[],n:0,st:0,d:day(1),c:day()});save();m.textContent='保存したよ。明日の「まちがい直し」に出るよ。'}}),
     el('label',{},'先生に聞きたいこと',memo),
-    el('button',{type:'button',className:'b go',textContent:'先生に聞く（送るリストに入れる）',onclick(){const u=TQ.u&&un(TQ.u);S.l.push({id:uid(),k:'tq',d:day(),s:u?.s||'',m:u?.t||'',x:memo.value.trim(),ph:[TQ.ph]});save();gohash('log')}}),m,
+    el('label',{},'どこまで考えた？',th),nb,
+    el('button',{type:'button',className:'b go',textContent:'先生に聞く（送るリストに入れる）',onclick(){const v=th.value.trim().replace(/\s+/g,' ');if(!v&&!none){m.textContent='1行だけ書いてみよう。わからなければ「全然わからない」をえらんでね。';th.focus();return}const u=TQ.u&&un(TQ.u);S.l.push({id:uid(),k:'tq',d:day(),s:u?.s||'',m:u?.t||'',x:memo.value.trim(),th:none?'全然わからない':v,ph:[TQ.ph]});save();gohash('log')}}),m,
     el('button',{type:'button',className:'b',style:'margin-top:6px',textContent:'ほかの問題をとる',onclick(){TQ=null;tqv();scrollTo(0,0)}}))}
 function tqplay(f){R={ids:[],i:0,name:'',res:{},re:[],pre:1};$('home').hidden=true;$('play').hidden=false;foc();f()}
 function tqback(){R=null;$('play').hidden=true;$('home').hidden=false;tqv();scrollTo(0,0)}
