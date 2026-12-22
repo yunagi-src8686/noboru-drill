@@ -22,7 +22,7 @@ const TERMS = [
 {s:'数学',w:'移項',m:'＝の反対側に項をうつすこと。うつすと＋と−が入れかわる。',ex:'5x−3＝2x＋9 → 5x−2x＝9＋3。',d:'項をうつしても、符号はそのままにすること。'},
 {s:'数学',w:'連立方程式',m:'2つの方程式を、同時に成り立たせる x と y の組を求めるもの。',ex:'x＋y＝5、x−y＝1 なら x＝3、y＝2。',d:'1つの方程式に、xとyが両方入っているもの全部のこと。'},
 {s:'数学',w:'二次方程式',m:'x² が入った方程式。答えはふつう2つある。',ex:'x²＝9 の解は x＝3、−3。',d:'方程式を2回とく問題のこと。'},
-{s:'数学',w:'解の公式',m:'ax²＋bx＋c＝0 の解を出す公式。x＝{−b±√(b²−4ac)}/2a。',ex:'x²−6x＋4＝0 は、a＝1、b＝−6、c＝4 を入れて x＝3±√5。',d:'どんな方程式でも、xに1を入れて確かめる方法のこと。'},
+{s:'数学',w:'解の公式',m:'ax²＋bx＋c＝0 の解を出す公式。x＝{−b±√(b²−4ac)/2a}。',ex:'x²−6x＋4＝0 は、a＝1、b＝−6、c＝4 を入れて x＝3±√5。',d:'どんな方程式でも、xに1を入れて確かめる方法のこと。'},
 {s:'数学',w:'項',m:'＋や−で区切られた、1つ1つのまとまり。',ex:'3x−2y＋5 の項は 3x、−2y、5。',d:'式の中の、数字だけの部分のこと。'},
 {s:'数学',w:'係数',m:'文字の前についている数。',ex:'−4x の係数は −4。',d:'文字の右上についている小さい数のこと。'},
 {s:'数学',w:'同類項',m:'文字の部分が同じ項。たしたりひいたりして、まとめられる。',ex:'3x と −5x は同類項で、まとめると −2x。',d:'係数が同じ項のこと。'},
@@ -53,7 +53,7 @@ const TERMS = [
 {s:'数学',w:'母線',m:'円すいの、頂点から底面の円周までの、ななめの線。',ex:'半径6、母線10の円すいの高さは √(100−36)＝8。',d:'円すいの頂点から、底面の中心までのまっすぐな高さのこと。'},
 {s:'数学',w:'ねじれの位置',m:'空間で、平行でもなく交わりもしない2本の直線の関係。',ex:'立方体の、向きがちがってはなれている2辺。',d:'交わっているが、直角ではない2直線のこと。'},
 {s:'数学',w:'垂直二等分線',m:'線分の真ん中を通り、その線分と直角に交わる直線。上の点は、両はしから同じ距離。',ex:'3点から等しい距離の点は、2本の垂直二等分線の交点。',d:'線分を3つに等しく分ける線のこと。'},
-{s:'数学',w:'確率',m:'あることが起こりやすさを数で表したもの。あてはまる場合の数 ÷ 全部の場合の数。',ex:'さいころで偶数が出る確率は 3/6＝1/2。',d:'何回かやって、実際に起きた回数のこと。'},
+{s:'数学',w:'確率',m:'あることの起こりやすさを数で表したもの。あてはまる場合の数 ÷ 全部の場合の数。',ex:'さいころで偶数が出る確率は 3/6＝1/2。',d:'何回かやって、実際に起きた回数のこと。'},
 {s:'数学',w:'中央値',m:'データを小さい順に並べたときの、真ん中の値。個数が偶数なら真ん中2つの平均。',ex:'3、5、8、9 の中央値は (5＋8)÷2＝6.5。',d:'いちばん多く出てくる値のこと。'},
 {s:'数学',w:'平均値',m:'全部たして、個数でわった値。',ex:'2、4、9 の平均値は 15÷3＝5。',d:'小さい順に並べたときの、真ん中の値のこと。'},
 {s:'数学',w:'四分位数',m:'データを小さい順に並べて4等分する区切りの値。第1・第2（中央値）・第3四分位数。',ex:'前半の中央値が第1四分位数、後半の中央値が第3四分位数。',d:'データを4個ずつに分けたときの、4番目の値のこと。'},
@@ -61,7 +61,7 @@ const TERMS = [
 {s:'数学',w:'箱ひげ図',m:'最小値・第1四分位数・中央値・第3四分位数・最大値の5つを、箱とひげで表した図。',ex:'箱の中の線が中央値。箱の長さが四分位範囲。',d:'1つ1つのデータの数を、棒の高さで表したグラフのこと。'},
 // ---- 英語 ----
 {s:'英語',w:'主語',m:'文の中で「〜は」「〜が」にあたる語。ふつう文のいちばん前。',ex:'My sister plays soccer. の My sister。',d:'文の中で「〜を」にあたる語のこと。'},
-{s:'英語',w:'動詞',m:'「する」「ある・いる」を表す語。英語の文には必ず1つ入る。',ex:'play、go、is、have など。',d:'「大きい」「きれいな」など、ようすを表す語のこと。'},
+{s:'英語',w:'動詞',m:'「する」「ある・いる」を表す語。英語の文には必ず入る。',ex:'play、go、is、have など。',d:'「大きい」「きれいな」など、ようすを表す語のこと。'},
 {s:'英語',w:'原形',m:'動詞の、何もついていないもとの形。',ex:'plays・played の原形は play。is・was の原形は be。',d:'動詞の過去の形のこと。'},
 {s:'英語',w:'三人称単数',a:['三単現'],m:'I と you 以外の、1人・1つの主語（he、she、it、Kenなど）。現在の文で、動詞に s がつく。',ex:'She plays tennis.',d:'主語が3人以上のときのこと。'},
 {s:'英語',w:'過去形',m:'「〜した」を表す動詞の形。ed をつけるか、形が変わる。',ex:'play → played、go → went。',d:'「〜している」を表す ing の形のこと。'},
@@ -293,7 +293,7 @@ GEN.e7[1]=()=>{const k=rd([0,1,2]);if(k===0){const x=rd(OP);return X(`${x[0]}. (
   const x=rd([['I have two reasons','I like reading'],['There are two good points','I can talk with many people'],['I have two ideas','we can clean the park']]);return X(`${x[0]}. (　), ${x[1]}. Second, ….`,['First','However','For example','But'],'理由をいくつか並べるときは First, Second で始める。')};
 const CAU=[['I like summer','I can swim','because'],['I was tired','I went to bed early','so'],['I like dogs','my sister doesn’t','but'],['I stayed home','it was raining','because'],['It was cold','I wore a coat','so'],['I wanted to go','I was busy','but'],['I study English every day','I want to go abroad','because'],['The bus was late','I was late for school','so'],['He is young','he is very strong','but'],['I like math','it is interesting','because'],['It was hot','we went to the pool','so'],['I called him','he didn’t answer','but'],['She was happy','she won the game','because'],['I lost my key','I couldn’t open the door','so'],['This book is old','it is still popular','but'],['I got up early','I wanted to see the sunrise','because'],['It was my birthday','my friends gave me a cake','so']];
 GEN.e7[3]=()=>{const x=rd(CAU);return X(`${x[0]}${x[2]==='because'?'':','} (　) ${x[1]}.`,[x[2],...['because','so','but','if'].filter(y=>y!==x[2])],x[2]==='because'?'後ろが「理由」なので because。':x[2]==='so'?'後ろが「その結果」なので so。':'前と反対のことなので but。')};
-const CND=[['「もし明日雨なら、家にいます」','it rains tomorrow, we will stay home','If'],['「もしひまなら、手伝ってくれる？」','you are free, can you help me?','If'],['「家に帰ったとき、母は料理をしていた」','I came home, my mother was cooking','When'],['「子どものころ、京都に住んでいた」','I was a child, I lived in Kyoto','When'],['「駅に着いたら、電話してね」','you get to the station, call me','When'],['「つかれていたので、早くねた」','I was tired, I went to bed early','Because'],['「もし時間があれば、その本を読みたい」','I have time, I want to read the book','If'],['「若いころ、父はサッカーをしていた」','my father was young, he played soccer','When'],['「雨だったので、試合は中止になった」','it was rainy, the game was stopped','Because'],['「もし道に迷ったら、地図を見て」','you get lost, look at the map','If'],['「宿題が終わったら、テレビを見ていいよ」','you finish your homework, you can watch TV','When']];
+const CND=[['「もし明日雨なら、家にいます」','it rains tomorrow, we will stay home','If'],['「もしひまなら、手伝ってくれる？」','you are free, can you help me?','If'],['「家に帰ったとき、母は料理をしていた」','I came home, my mother was cooking','When'],['「子どものころ、京都に住んでいた」','I was a child, I lived in Kyoto','When'],['「駅に着いたら、電話してね」','you get to the station, call me','When'],['「つかれていたので、早くねた」','I was tired, I went to bed early','Because'],['「もし時間があれば、その本を読みたい」','I have time, I want to read the book','If'],['「若いころ、父はサッカーをしていた」','my father was young, he played soccer','When'],['「雨だったので、試合は中止になった」','it rained, the game was canceled','Because'],['「もし道に迷ったら、地図を見て」','you get lost, look at the map','If'],['「宿題が終わったら、テレビを見ていいよ」','you finish your homework, you can watch TV','When']];
 GEN.e9[1]=()=>{const x=rd(CND);return X(`${x[0]}　(　) ${x[1]}${x[1].endsWith('?')?'':'.'}`,[x[2],...['If','When','Because','But'].filter(y=>y!==x[2])],'if は「もし〜なら」、when は「〜のとき」、because は「〜なので」。')};
 const WH=[['It’s mine.','bag is this?','Whose'],['It’s on the desk.','is my book?','Where'],['At seven.','do you get up?','What time'],['By bus.','do you go to school?','How'],['My uncle.','is that man?','Who'],['Last Sunday.','did you go there?','When'],['Because I was sick.','were you absent yesterday?','Why'],['Three.','brothers do you have?','How many'],['It’s Monday.','day is it today?','What'],['Blue.','color do you like?','What'],['For two hours.','did you study?','How long'],['It’s 500 yen.','is this pen?','How much']];
 GEN.e8[1]=()=>{const x=rd(WH);return X(`A: (　) ${x[1]}　B: ${x[0]}`,[x[2],...sh([...new Set(WH.map(y=>y[2]))].filter(y=>y!==x[2])).slice(0,3)],'答えの文から、何を聞いているかを考える。')};
