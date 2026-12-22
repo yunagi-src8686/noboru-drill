@@ -1571,20 +1571,20 @@ EUN.push(
 
 const STG={e:['小学生',''],j:['中学生','高校入試までの5教科。志望校・県の過去問・入試まであと何日も使えるよ。'],h:['高校生','']};
 const SUN={e:EUN,h:HUN};for(const u of [...EUN,...HUN])u.q.forEach((q,i)=>Q[u.id+'-'+i]={id:u.id+'-'+i,u,q,i,stg:1});
-const SG={e:['小1','小2','小3','小4','小5','小6'],h:['高1','高2','高3']};let SSJ='';
+const SG={e:['小1','小2','小3','小4','小5','小6'],h:['高1','高2','高3','高卒・再受験']};let SSJ='';
 function sgr(){S.sg??={};return S.sg[S.st]||(S.st==='e'?4:1)}
 function sbegin(ids,name,o){if(!ids.length)return;begin(ids,name,{stg:1,tk:Object.fromEntries(ids.map(i=>[i,1])),...o})}
 function sids(u){return u.q.map((_,i)=>u.id+'-'+i)}
 function sdone(u){return sids(u).filter(got).length}
 function stg(){const P=$('stg');
   if(S.st==='j'||!S.st){P.replaceChildren(el('h2',{textContent:'どの学校？'}),el('p',{className:'sm',style:'margin:6px 0 18px',textContent:'あとで変えられるよ。'}),
-    el('div',{style:'display:grid;gap:12px'},...['e','j','h'].map(k=>el('button',{type:'button',className:'b op',style:'text-align:left;min-height:72px',onclick(){S.st=k;save();if(k==='j'&&S.c)gohash('today');route()}},el('b',{textContent:STG[k][0]}),el('span',{className:'sm',textContent:k==='j'?'中1〜中3・高校入試':k==='e'?'小1〜小6':'高1〜高3'})))));return}
+    el('div',{style:'display:grid;gap:12px'},...['e','j','h'].map(k=>el('button',{type:'button',className:'b op',style:'text-align:left;min-height:72px',onclick(){S.st=k;save();if(k==='j'&&S.c)gohash('today');route()}},el('b',{textContent:STG[k][0]}),el('span',{className:'sm',textContent:k==='j'?'中1〜中3・高校入試':k==='e'?'小1〜小6':'高1〜高3・高卒（再受験）'})))));return}
   S.ssu??={};if(!S.ssu[S.st]||SSET)return ssetup(P);
   const L=SUN[S.st],g=sgr(),av=L.filter(u=>u.g<=g),sjs=[...new Set(av.map(u=>u.s))];if(!sjs.includes(SSJ))SSJ=sjs[0]||'';
   const wrong=av.flatMap(sids).filter(i=>S.q[i]&&S.q[i].l<2&&due(i)),N=nmx(),pool=shuf(av.flatMap(sids).filter(i=>!got(i)));
   const seg=(l,cur,f)=>el('div',{className:'seg',style:'margin:10px 0;flex-wrap:wrap'},...l.map((t,i)=>prs(el('button',{type:'button',textContent:t,onclick(){f(i,t)}}),cur===i||cur===t)));
   const ni=el('input',{value:S.snm||'',maxLength:20,autocomplete:'off',placeholder:'ニックネームでもOK',style:'flex:1;min-height:48px;font-size:17px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px',onchange(){S.snm=this.value.trim().slice(0,20);save();stg()}});ni.setAttribute('aria-label','名前');
-  P.replaceChildren(el('h2',{textContent:STG[S.st][0]+'のドリル'}),
+  P.replaceChildren(el('h2',{textContent:(S.st==='h'&&sgr()===4?'高卒・再受験':STG[S.st][0])+'のドリル'}),
     el('div',{style:'display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 8px'},el('span',{className:'sm',textContent:(S.snm||'名前なし')+'・'+SG[S.st][sgr()-1]}),el('button',{type:'button',className:'b',style:'min-height:40px',textContent:S.st==='h'?'学年・目標の設定':'名前・学年の設定',onclick(){SSET=1;stg();scrollTo(0,0)}})),
     ...(S.st==='h'?[hgbox()]:[]),...(S.st==='h'?(()=>{const g=(S.hg||[]).filter(g=>g.k==='ken'&&hdays(g.d)>0).sort((a,b)=>a.d<b.d?-1:1)[0],k=g&&know(g);return k?[el('div',{className:'knw'},el('b',{textContent:`${g.n}まで あと${hdays(g.d)}日`}),el('div',{},`いまは「${k.t}」（〜${md(k.db)}）`),el('div',{className:'sm',textContent:`${k.m}。1日${g.mn||30}分`}))]:[]})():[]),
     el('div',{className:'tqa',style:'margin:10px 0 6px'},tqlab('写真で先生に聞く','m go'),el('p',{className:'sm',style:'margin-top:6px',textContent:'自分のテキストやプリントの問題を写真にとって、「どこまで考えた？」を書いて送るよ。'})),
@@ -1600,7 +1600,7 @@ function stg(){const P=$('stg');
 function stend(){mxrec();const v=Object.values(R.res),n=v.length,ok=v.filter(x=>x===2).length,b=R;
   $('play').replaceChildren(el('h2',{textContent:'おつかれさま',style:'margin-top:20px'}),el('p',{style:'font-size:20px;margin:10px 0'},el('b',{textContent:`${n}問中 ${ok}問`,style:'font-size:34px;color:var(--pur)'}),' 一回でできた'),
     el('div',{style:'display:grid;gap:10px;margin-top:22px'},...(b.su?[el('button',{className:'b m go',textContent:'もう一度',onclick(){const u=SUN[S.st].find(x=>x.id===b.su);sbegin(sids(u),b.name,{su:u.id})}})]:[]),el('button',{className:'b go',textContent:'もどる',onclick:quit})))}
-function stbtn(){$('p-th')?.replaceChildren(thpick());$('p-st').replaceChildren(...['e','j','h'].map(k=>{const b=el('button',{type:'button',className:'b op',onclick(){if(k==='j')return;S.st=k;save();gohash('stage');route()}},el('b',{textContent:STG[k][0].replace('生','')}),el('span',{className:'sm',textContent:k==='j'?'中1〜中3':k==='e'?'小1〜小6':'高1〜高3'}));b.setAttribute('aria-pressed',k==='j');return b}))}
+function stbtn(){$('p-th')?.replaceChildren(thpick());$('p-st').replaceChildren(...['e','j','h'].map(k=>{const b=el('button',{type:'button',className:'b op',onclick(){if(k==='j')return;S.st=k;save();gohash('stage');route()}},el('b',{textContent:STG[k][0].replace('生','')}),el('span',{className:'sm',textContent:k==='j'?'中1〜中3':k==='e'?'小1〜小6':'高1〜高3・高卒（再受験）'}));b.setAttribute('aria-pressed',k==='j');return b}))}
 
 // ---- 高校生の目標（大学受験・定期テスト・検定・評定・その他） ----
 const HGK=[['univ','大学受験','志望校（例：茨城大学 工学部）','めやす（例：共通テスト 75%）'],['term','定期テスト','テスト名（例：2学期 期末）','めやす（例：数学 80点、学年10位）'],['ken','検定・資格','名前（例：英検）','めやす（例：2級 合格）'],['hyo','評定（推薦）','名前（例：学校推薦）','めやす（例：評定平均 4.3）'],['etc','その他','目標の名前','めやす']];
@@ -1673,7 +1673,7 @@ function ssetup(P){const ni=el('input',{value:S.snm||'',maxLength:20,autocomplet
   S.sg??={};const g=sgr();
   P.replaceChildren(el('h2',{textContent:'学年と目標をえらぼう'}),el('p',{className:'sm',style:'margin:6px 0 16px',textContent:'あとで変えられるよ。'}),
     el('h3',{textContent:'名前'}),ni,el('p',{className:'sm',style:'margin:4px 0 18px',textContent:'先生に送るとき、だれからかわかるように。'}),
-    el('h3',{textContent:'今の学年'}),el('div',{className:'ops',style:`display:grid;grid-template-columns:repeat(${S.st==='h'?3:3},1fr);gap:8px;margin:8px 0 18px`},...SG[S.st].map((t,i)=>{const b=el('button',{type:'button',className:'b op',onclick(){S.sg[S.st]=i+1;save();stg()}},el('b',{textContent:t}));b.setAttribute('aria-pressed',g===i+1);return b})),
+    el('h3',{textContent:'今の学年'}),el('div',{className:'ops',style:`display:grid;grid-template-columns:repeat(${S.st==='h'?2:3},1fr);gap:8px;margin:8px 0 18px`},...SG[S.st].map((t,i)=>{const b=el('button',{type:'button',className:'b op',onclick(){S.sg[S.st]=i+1;save();stg()}},el('b',{textContent:t}));b.setAttribute('aria-pressed',g===i+1);return b})),
     ...(S.st==='h'?[hgbox()]:[]),
     el('h3',{style:'margin-top:18px',textContent:'色'}),thpick(),
     el('button',{type:'button',className:'b m go',style:'margin-top:18px',textContent:SSET?'もどる':'はじめる',onclick(){S.sg[S.st]=sgr();S.ssu[S.st]=1;save();SSET=0;HGF=null;stg();scrollTo(0,0)}}),
