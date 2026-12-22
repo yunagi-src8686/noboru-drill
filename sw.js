@@ -1,5 +1,5 @@
 // つながるときは新しい版、つながらないときは保存した版を使う
-const C='noboru-67d7b450',F=['./','questions.js','read.js','points.js','vis.js','learn.js','schools.json','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='noboru-10dd3929',F=['./','questions.js','read.js','points.js','vis.js','learn.js','schools.json','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('noboru-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||!(u.origin===location.origin||/(^|[.])fonts[.](googleapis|gstatic)[.]com$/.test(u.hostname)))return;
