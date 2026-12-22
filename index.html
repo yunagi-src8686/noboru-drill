@@ -45,7 +45,7 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 </style>
 <section id="v-plan" hidden><div class="w panel"><h2>学年と目標をえらぼう</h2><p class="sm" style="margin:6px 0 20px">あとで変えられるよ。</p>
 <h3>名前</h3><input id="p-nm" autocomplete="off" maxlength="20" placeholder="ニックネームでもOK" aria-label="名前" style="width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:10px"><p class="sm" style="margin:4px 0 26px"></p>
-<p class="sm" style="margin:0 0 10px">アプリの版：12/22 21:38</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
+<p class="sm" style="margin:0 0 10px">アプリの版：12/22 21:48</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
 <h3>志望校（3校まで）</h3><ol id="p-h" class="hl"></ol><p class="sm" id="p-hn" hidden>偏差値のめやすは、塾や模試の資料を見て入れてね。自分の模試の数字にも直せるよ。</p>
 <div id="p-s"><div class="sr"><select id="p-sp" aria-label="学校をさがす都道府県"></select><input id="p-q" autocomplete="off" placeholder="学校名でさがす（例：第一）" aria-label="学校名でさがす"></div><ul id="p-r" class="sl"></ul><p class="sm" id="p-rn" role="status"></p></div>
 <h3 style="margin-top:28px">5教科で、とりたい点</h3><div class="ops" id="p-t"></div><h3>高校のあと</h3><div class="ops" id="p-u"></div><h3>進み方</h3><div class="ops" id="p-a"></div>
@@ -103,7 +103,7 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 <div class="fu"><label for="l-ok">できた問題数 ／ 解いた問題数</label><div class="pr"><input id="l-ok" inputmode="numeric" aria-label="できた問題数" placeholder="9"><span>／</span><input id="l-n" inputmode="numeric" aria-label="解いた問題数" placeholder="12"></div></div>
 <label>何回目？<select id="l-r"><option value="1">1回目</option><option value="2">2回目</option><option value="3">3回目</option><option value="4">4回目以上</option></select></label><label>時間（分）<input id="l-t" inputmode="numeric" placeholder="40"></label><label class="fu">ひとこと<textarea id="l-x" rows="1" placeholder="p.26の(3)"></textarea></label></div></details>
 <div class="fu row"><button class="b m" id="l-go">記録する</button><button type="button" class="b" id="l-no" hidden>直すのをやめる</button><span class="sm" id="l-e" role="status"></span></div></form>
-<h3 style="margin-top:34px">これまでの記録</h3><div id="logs"></div><p class="sm" style="margin-top:24px">写真に名前や顔が写らないようにね。送った写真は60日で消えるよ。</p><details style="margin-top:14px"><summary style="min-height:44px;cursor:pointer">記録の引っこし・バックアップ</summary><p class="sm">ブラウザの記録は、長く開かなかったりスマホを変えたりすると消えることがあるよ。月に1回コピーして、LINEなどに残しておこう。新しい端末では、下にはって「もどす」を押す。写真は移らないので、先に先生へ送っておこう。</p><div class="row" style="margin:10px 0"><button class="b" id="bk">記録をコピー</button><button class="b" id="rs">もどす</button></div><textarea id="bkt" class="b" style="width:100%;min-height:90px;font-size:16px" aria-label="記録のデータ" placeholder="コピーした記録をここにはる"></textarea><p class="sm" id="bkm"></p></details></div></section>
+<h3 style="margin-top:34px">これまでの記録</h3><div id="logs"></div><p class="sm" style="margin-top:24px">写真に名前や顔が写らないようにね。送った写真は60日で消えるよ。</p><details style="margin-top:14px"><summary style="min-height:44px;cursor:pointer">記録の引っこし・バックアップ</summary><p class="sm">ブラウザの記録は、長く開かなかったりスマホを変えたりすると消えることがあるよ。月に1回コピーして、LINEなどに残しておこう。新しい端末では、下にはって「もどす」を押す。<b>写真と録音は移りません。</b>必要なものは、先に先生へ送っておこう。</p><div class="row" style="margin:10px 0"><button class="b" id="bk">記録をコピー</button><button class="b" id="rs">もどす</button></div><textarea id="bkt" class="b" style="width:100%;min-height:90px;font-size:16px" aria-label="記録のデータ" placeholder="コピーした記録をここにはる"></textarea><p class="sm" id="bkm"></p></details></div></section>
 <style>
 .dc{background:var(--tint);border-radius:12px;padding:16px 18px;margin:18px 0}.dc h3{font-size:19px}.dc ul{list-style:none;margin:8px 0;padding:0}.dc li{display:grid;grid-template-columns:minmax(3.2em,auto) minmax(0,1fr) auto;gap:8px 14px;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 0}.dc li>a{display:flex;align-items:center;min-height:32px}.dc strong{font-size:19px;color:var(--ume);white-space:nowrap}.dc .me{margin-top:8px;font-weight:700;color:var(--pur)}
 .vh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;opacity:0;padding:0!important;margin:0!important;border:0!important}.phl{cursor:pointer;margin-top:6px;display:inline-flex!important}.phl:focus-within{outline:3px solid var(--ume);outline-offset:2px}.pho:not(:empty){margin-top:10px}.pho{display:flex;flex-wrap:wrap;gap:10px}.pho span{position:relative;display:block}.pho button{border:0;padding:0;background:none}.pho img{display:block;width:84px;height:84px;object-fit:cover;border-radius:8px;background:var(--tint)}.pho .rm{position:absolute;right:-8px;top:-8px;width:32px;height:32px;min-height:0;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;line-height:1}.lg .pho{grid-column:1/-1;margin-top:6px}
@@ -350,6 +350,7 @@ function steps(){const t=tdy(),u=un(t.un),D_=S.l.filter(e=>e.d===day()),T=done_(
   out.push({g:'d',...(MIC?{go(){gohash('read')}}:{id:'w'}),t:`単語帳：${S.wb.m.replace('英単語 中学版','').replace('速読','速単')} ${t.wn}番`,m:5,ok:rn_()>=rq_(),n:`${Math.min(rn_(),rq_())}／${rq_()}本`});
   if(!t.ns||D_.some(e=>e.k==='sch'))out.push({g:'d',t:'今日、学校で習ったことの復習',m:5,ok:D_.some(e=>e.k==='sch'),go(){gohash('sch')}});
   const rq=t.rq.filter(i=>!T.has(i)),ml=Math.max(0,t.mk-mdn),md2=mdue();if(t.mk+t.rq.length)out.push({g:'d',t:`前にまちがえた問題 ${t.mk+t.rq.length}問`,m:t.mk+t.rq.length,ok:!(ml&&md2.length)&&!rq.length,go(){if(ml&&md2.length){MS={l:md2.slice(0,ml).map(x=>x.id),i:0,ok:0};gohash('miss')}else begin(rq.length?rq:t.rq,'前にまちがえた問題')}});
+  for(const x of (S.tx||[])){const c=txcalc(x);if(c.fin||c.over)continue;out.push({g:'d',t:`テキスト：${x.n}`,w:`今日はここだけ：p.${c.from}〜${c.to}`,n:`${c.per}ページ`,m:Math.min(30,c.per*5),ok:c.todayDone,go(){gohash('books')}})}
   if(rd)out.push({g:'d',t:`音読：${rd.t}`,m:5,ok:D_.filter(e=>e.k==='read').reduce((a,e)=>a+e.c,0)>=2,go(){ropen(rd.id)}});
   else out.push({g:'d',t:`声に出す：${kn(t.kt).t}`,m:5,ok:D_.some(e=>e.k==='kata'),go(){K.i=0;K.ok=0;$('kset').value=t.kt;gohash('kata')}});
   const us=S.u[u.id]||{};out.push({g:'u',t:`${u.s}「${u.t}」のテスト`,m:12,ok:us.d===day()&&(us.cl===day()||us.sm===day()),go(){utest(u)}});
@@ -1598,7 +1599,7 @@ function stg(){const P=$('stg');
       el('div',{className:'ul',style:'display:grid;gap:8px'},...av.filter(u=>u.s===SSJ).sort((a,b)=>b.g-a.g).map(u=>{const d=sdone(u);return el('button',{className:'b op',style:'text-align:left',onclick(){sbegin(sids(u),u.s+' '+u.t,{su:u.id})}},el('b',{textContent:u.t}),el('span',{className:'sm',textContent:`${SG[S.st][u.g-1]}　${d===u.q.length?'できた！':`できた ${d}／${u.q.length}`}`}))}))]
      :[el('p',{style:'margin:14px 0',textContent:'この学年の問題は、いま作っているところ。'})]),
     el('p',{className:'sm',style:'margin-top:18px',textContent:'問題は少しずつふやしていくよ。'}),
-    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 21:38'}));bkshow('stage')}
+    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 21:48'}));bkshow('stage')}
 function stend(){mxrec();const v=Object.values(R.res),n=v.length,ok=v.filter(x=>x===2).length,b=R;
   $('play').replaceChildren(el('h2',{textContent:'おつかれさま',style:'margin-top:20px'}),el('p',{style:'font-size:20px;margin:10px 0'},el('b',{textContent:`${n}問中 ${ok}問`,style:'font-size:34px;color:var(--pur)'}),' 一回でできた'),
     el('div',{style:'display:grid;gap:10px;margin-top:22px'},...(b.su?[el('button',{className:'b m go',textContent:'もう一度',onclick(){const u=SUN[S.st].find(x=>x.id===b.su);sbegin(sids(u),b.name,{su:u.id})}})]:[]),el('button',{className:'b go',textContent:'もどる',onclick:quit})))}
@@ -1679,7 +1680,7 @@ function ssetup(P){const ni=el('input',{value:S.snm||'',maxLength:20,autocomplet
     ...(S.st==='h'?[hgbox()]:[]),
     el('h3',{style:'margin-top:18px',textContent:'見やすさ'}),axbox(),el('h3',{style:'margin-top:18px',textContent:'色'}),thpick(),
     el('button',{type:'button',className:'b m go',style:'margin-top:18px',textContent:SSET?'もどる':'はじめる',onclick(){S.sg[S.st]=sgr();S.ssu[S.st]=1;save();SSET=0;HGF=null;stg();scrollTo(0,0)}}),
-    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 21:38'}))}
+    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 21:48'}))}
 const TH_={"budou": ["ぶどう", "#4b3589", "#bd1f57", "#f4f0fb"], "umi": ["うみ", "#0d6e8a", "#0a8574", "#ecf7f8"], "sora": ["そら", "#1f5fb5", "#1a66c2", "#eef4fc"], "wakaba": ["わかば", "#2e6b3c", "#2a7a3b", "#eff7ec"], "sakura": ["さくら", "#a3305f", "#b8336a", "#fcf0f4"], "mikan": ["みかん", "#a84300", "#b4470a", "#fff4ea"]};
 // 色の計算：好きな色1つから、読みやすい組み合わせを作る
 const hx=h=>{h=String(h||'').trim().replace(/^#?/,'#');return /^#[0-9a-f]{6}$/i.test(h)?h.toLowerCase():/^#[0-9a-f]{3}$/i.test(h)?'#'+h.slice(1).split('').map(c=>c+c).join('').toLowerCase():null};
@@ -1707,6 +1708,17 @@ function thpick(){const W=el('div',{className:'thw'}),re=()=>W.replaceWith(thpic
     const pv=()=>{const c=hx(tx.value);if(!c){m.textContent='#と6けたの英数字で書いてね（例：#0d6e8a）';sw.replaceChildren();return}const o=thc(c);m.textContent=con(c,'#ffffff')<4.5?'明るい色なので、文字が読みやすいように少し濃くして使うよ。':'';sw.replaceChildren(el('div',{className:'thv'},...[['見出し・帯',o['--band']],['ボタン',o['--btn']],['うすい背景',o['--hl']]].map(([t,v])=>{const d=el('span',{textContent:t+' '+v});d.style.cssText=`background:${v};color:${con(v,'#ffffff')>=4.5?'#fff':'#111'};padding:6px 8px;border-radius:6px;font-size:13px`;return d})))};
     body=el('div',{},el('div',{style:'display:flex;gap:8px;align-items:center'},ci,tx),sw,m,el('div',{className:'row',style:'margin-top:8px'},el('button',{type:'button',className:'b m',textContent:'この色にする',onclick(){const c=hx(tx.value);if(!c){pv();return}pick('custom',c)}}),el('button',{type:'button',className:'b',textContent:'おまかせ',onclick(){const c=tox([0,0,0].map(()=>Math.random()*200+20));tx.value=ci.value=c;pv()}})));setTimeout(pv,0)}
   W.append(tabs,body);return W}
+// ---- ふりがなの直し表（kuromoji の読みまちがいを直す） ----
+// FUFIX：文の中の形で直す [さがす形, 漢字の部分ごとの読み（null は辞書の読み）]
+const FUFIX=[[/([0-9０-９]+|[一二三四五六七八九十]+)月/g,m=>[[m.slice(0,-1),null],['月','がつ']]],[/四分位/g,()=>[['四分位','しぶんい']]],[/葉緑体/g,()=>[['葉緑体','ようりょくたい']]],[/電子殻/g,()=>[['電子殻','でんしかく']]],[/多角形/g,()=>[['多角形','たかくけい']]],
+ [/辺/g,()=>[['辺','へん']]],[/値/g,()=>[['値','あたい']]],[/解(?=[かきくけこい])/g,()=>[['解','と']]],[/正し(?=[いくかけさ])/g,()=>[['正','ただ'],['し',null]]],[/日(?=なた|かげ|当たり)/g,()=>[['日','ひ']]],
+ [/の間/g,()=>[['の',null],['間','あいだ']]],[/(その|この|あの|どの)語/g,m=>[[m.slice(0,-1),null],['語','ご']]],[/米(?=づくり|作り)/g,()=>[['米','こめ']]],[/申し(?=こ|込)/g,()=>[['申','もう'],['し',null]]],[/親(?=[ァ-ヶ])/g,()=>[['親','おや']]],
+ [/打消/g,()=>[['打消','うちけし']]],[/目(?=もり)/g,()=>[['目','め']]],[/日付/g,()=>[['日付','ひづけ']]]];
+// TOKFIX：辞書で切った言葉ごとに直す（言葉：読み）。関数なら、辞書の読みを見て決める
+const TOKFIX={'行':'ぎょう','何分':'なんぷん','角形':'かくけい','球':'きゅう','高山':'こうざん','詞':'し','文目':'ぶんめ','並べて':'ならべて','序':'じょ','色':'いろ','下':'した','所':'ところ','先':'さき',
+ '金星':'きんせい','図形':'ずけい','日本':'にほん','日本国':'にほんこく','未':'み','負':'ふ','令':'れい','泰':'やす','木の下':'きのした',
+ '語':'ご','問':'もん','正':r=>r==='タダシ'?'せい':null,'間':r=>r==='マ'?'あいだ':null,'後':r=>r==='ノチ'?'あと':null};
+const tokfix=(sf,rd)=>{const f=TOKFIX[sf];if(f==null)return rd;if(typeof f==='function')return f(rd)??rd;return f};
 // ---- 見やすさ：ふりがな・読み上げ・文字の大きさ・シンプル表示 ----
 S.ax??={};
 const AXFS={m:1,l:1.15,xl:1.3};
@@ -1717,8 +1729,15 @@ function rubyOf(sf,rd){if(!rd||!KJ.test(sf))return document.createTextNode(sf);c
   let a=0,b=0;while(a<sf.length&&!KJ.test(sf[a])&&sf[a]===h[a])a++;while(b<sf.length-a&&!KJ.test(sf[sf.length-1-b])&&sf[sf.length-1-b]===h[h.length-1-b])b++;
   const core=sf.slice(a,sf.length-b),rc=h.slice(a,h.length-b),f=document.createDocumentFragment();if(a)f.append(sf.slice(0,a));const r=document.createElement('ruby');r.append(core);const t=document.createElement('rt');t.textContent=rc;r.append(t);f.append(r);if(b)f.append(sf.slice(sf.length-b));return f}
 const FUSKIP='ruby,rt,script,style,textarea,input,select,option,svg,pre,nav,.en,[lang=en],.nofu,code,#pt';
-function fuwalk(root){if(!KT||!S.ax.fu)return;const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),l=[];let n;while(n=W.nextNode()){if(!KJ.test(n.nodeValue))continue;const p=n.parentElement;if(!p||p.closest(FUSKIP))continue;l.push(n)}
-  for(const n of l){const f=document.createDocumentFragment();for(const t of KT.tokenize(n.nodeValue))f.append(rubyOf(t.surface_form,t.reading));const sp=document.createElement('span');sp.className='fu';sp.append(f);n.replaceWith(sp)}}
+function rubyFix(base,rd){if(rd==null)return null;const r=document.createElement('ruby');r.append(base);const t=document.createElement('rt');t.textContent=rd;r.append(t);return r}
+function fuseg(txt){const f=document.createDocumentFragment();if(!txt)return f;const hits=[];for(const[re,fn]of FUFIX){re.lastIndex=0;let m;while(m=re.exec(txt)){const a=m.index,b=a+m[0].length;if(!hits.some(h=>a<h.b&&b>h.a))hits.push({a,b,parts:fn(m[0])})}}hits.sort((x,y)=>x.a-y.a);let i=0;
+  const tok=s=>{for(const t of KT.tokenize(s))f.append(rubyOf(t.surface_form,tokfix(t.surface_form,t.reading)))};
+  for(const h of hits){if(h.a>i)tok(txt.slice(i,h.a));for(const[base,rd]of h.parts){if(rd==null){if(KJ.test(base))tok(base);else f.append(base)}else f.append(rubyFix(base,rd))}i=h.b}if(i<txt.length)tok(txt.slice(i));return f}
+// 漢字の読みを聞く問題では、問題文と選択肢にふりがなを出さない
+const RDQ=/(読み|よみ)(方|かた)?(は|を|が|として)?[はを]?[？?]|読みがな|よみがな|何と読む|なんと読む|書き下し|読み方|漢字で書|漢字は[？?]|漢字1字|部首|画数/;
+function fuhide(p){const pl=p.closest('#play');if(!pl)return false;const q=pl.querySelector('.qq');if(!q)return false;if(!RDQ.test(q.textContent))return false;return !!p.closest('.qq,.ch,#play .tkc,#play p.sm')}
+function fuwalk(root){if(!KT||!S.ax.fu)return;const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),l=[];let n;while(n=W.nextNode()){if(!KJ.test(n.nodeValue))continue;const p=n.parentElement;if(!p||p.closest(FUSKIP)||fuhide(p))continue;l.push(n)}
+  for(const n of l){const sp=document.createElement('span');sp.className='fu';sp.append(fuseg(n.nodeValue));n.replaceWith(sp)}}
 function fuflush(){FUT=0;const l=[...FUQ];FUQ.clear();for(const r of l)if(r.isConnected)fuwalk(r)}
 const AXO=new MutationObserver(ms=>{if(!S.ax.fu&&!S.ax.tts&&!S.ax.sp)return;for(const m of ms)for(const a of m.addedNodes){const r=a.nodeType===3?a.parentElement:a;if(r&&r.nodeType===1&&!r.closest('rt'))FUQ.add(r)}if(!FUT)FUT=setTimeout(()=>{const l=[...FUQ];fuflush();if(S.ax.tts)l.forEach(ttsadd);if(S.ax.sp)spmark()},40)});
 AXO.observe(document.body,{childList:true,subtree:true,characterData:false});
