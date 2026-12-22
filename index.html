@@ -639,12 +639,12 @@ let MS=null,MF=null,NT=null,RC=null,R=null,cv='today';
 function begin(ids,name,o){R={ids:[...ids],i:0,name,res:{},re:[],...o};$('home').hidden=true;$('play').hidden=false;foc();ask()}
 const foc=()=>document.body.classList.toggle('foc',!!R||!!RS||!!MS);
 function quit(){R=null;$('play').hidden=true;$('home').hidden=false;gohash(cv==='sch'?'today':cv)}
-const mcan=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/\^(\d)/g,'$1').replace(/×/g,'*').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d)\s*[,;]?\s+(?=[a-z]=)/g,'$1,').replace(/;/g,',');
-const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[−ー－–—]/g,'-').replace(/[、，]/g,',').replace(/[。．.!?？！]+$/,'').replace(/ルート/g,'√').replace(/パイ/g,'π').trim();
+const mcan=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/\^\(?(\d)\)?/g,'^$1').replace(/×/g,'*').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d)\s*[,;]?\s+(?=[a-z]=)/g,'$1,').replace(/;/g,',');
+const sup=s=>String(s).replace(/²/g,'^2').replace(/³/g,'^3'),norm=s=>sup(s).normalize('NFKC').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[−ー－–—]/g,'-').replace(/[、，]/g,',').replace(/[。．.!?？！]+$/,'').replace(/ルート/g,'√').replace(/パイ/g,'π').trim();
 const same=(a,b)=>{let x=mcan(norm(a)),y=mcan(norm(b));if(/[a-z]{2}/.test(y))return x.replace(/[.,?!]/g,'').replace(/\s+/g,' ')===y.replace(/\s+/g,' ');x=x.replace(/\s/g,'');y=y.replace(/\s/g,'');if(x===y)return true;
   const sp=t=>t.replace(/^\(|\)$/g,'').split(','),A=sp(x),B=sp(y);if(A.length>1&&A.length===B.length&&B.every(t=>/^[a-z]=/.test(t))&&[...A].sort().join()===[...B].sort().join())return true;
   if(!y.includes('=')&&/^[a-z]=/.test(x))x=x.slice(2);else if(/^[a-z]=[^,=]+$/.test(y)&&!x.includes('='))y=y.slice(2);const N=/^[-+]?\d+(\.\d+)?(\/\d+)?$/;
-  if(N.test(y)){x=x.replace(/^([-+]?[\d.\/]+)(cm|mm|km|m|g|kg|度|°|個|人|円|時間|分|秒|%|倍|通り|本|冊|回|点|年|日|w|v|a|pa|ω|n)?[²³]?$/,'$1');if(x===y)return true;const v=t=>{const[p,q]=t.split('/');return q?+p/+q:+p};if(N.test(x))return Math.abs(v(x)-v(y))<1e-9}
+  if(N.test(y)){x=x.replace(/^([-+]?[\d.\/]+)(cm|mm|km|m|g|kg|度|°|個|人|円|時間|分|秒|%|倍|通り|本|冊|回|点|年|日|w|v|a|pa|ω|n)?(\^[23])?$/,'$1');if(x===y)return true;const v=t=>{const[p,q]=t.split('/');return q?+p/+q:+p};if(N.test(x))return Math.abs(v(x)-v(y))<1e-9}
   return x===y};
 const words=s=>(s.match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g)||[]).length;
 function ask(){if(!R||R.i>=R.ids.length)return ask0();const k_=R.ids[R.i],x=Q[k_];R.tk??={};const tl=R.tk[k_]?[]:tfind(x.q[1],x.u.s).filter(tdue).slice(0,2);if(!tl.length)return ask0();R.tk[k_]=1;
@@ -653,7 +653,7 @@ function ask0(){
   const P=$('play');scrollTo(0,0);if(NT?.half)nclose();if(R.i>=R.ids.length)return end();
   const {id,u,q}=Q[R.ids[R.i]],k=q[0],fig=k==='c'?q[5]:k==='f'?q[4]:q[5];
   const bar=el('i');bar.style.width=R.i/R.ids.length*100+'%';
-  P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:quit}),el('div',{className:'g'},bar),el('button',{className:'b',textContent:'計算',onclick(){nopen(null,1)}}),el('span',{className:'sm',textContent:`${R.i+1}/${R.ids.length}`})),
+  P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:quit}),el('div',{className:'g'},bar),...(u.s==='数学'||u.s==='理科'?[el('button',{className:'b',textContent:'計算',onclick(){nopen(null,1)}})]:[]),el('span',{className:'sm',textContent:`${R.i+1}/${R.ids.length}`})),
     el('p',{},el('span',{className:'lv',textContent:{c:'えらぶ',f:'短く答える',e:'説明する'}[k]}),el('span',{className:'sm',textContent:'　'+u.s+' '+u.t})));
   if(u.p){const d=el('details',{className:'psg',open:true});d.innerHTML='<summary>英文</summary>'+u.p;P.append(d)}
   P.append(el('p',{className:'qq',innerHTML:F(q[1])}),...tchips(q[1],u.s));if(fig)P.append(el('div',{innerHTML:FIG[fig]()}));
@@ -939,7 +939,7 @@ function mplay(){
   if(NT?.half)nclose();const out=()=>{MS=null;miss();scrollTo(0,0)};
   if(!x){P.replaceChildren(el('h2',{textContent:'おつかれさま',style:'margin-top:20px'}),el('p',{style:'font-size:20px;margin:10px 0'},el('b',{textContent:`${MS.l.length}問中 ${MS.ok}問`,style:'font-size:34px;color:var(--pur)'}),' できた'),el('div',{style:'display:grid;gap:10px;margin-top:22px'},nextb(),el('button',{className:'b go',textContent:'もどる',onclick:out})));return}
   const bar=el('i'),act=el('div'),vis=el('div');bar.style.width=MS.i/MS.l.length*100+'%';
-  P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:out}),el('div',{className:'g'},bar),el('button',{className:'b',textContent:'計算',onclick(){nopen(null,1)}}),el('span',{className:'sm',textContent:`${MS.i+1}/${MS.l.length}`})),vis,act);
+  P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:out}),el('div',{className:'g'},bar),...(x.s==='数学'||x.s==='理科'?[el('button',{className:'b',textContent:'計算',onclick(){nopen(null,1)}})]:[]),el('span',{className:'sm',textContent:`${MS.i+1}/${MS.l.length}`})),vis,act);
   if(x.q)vis.append(el('p',{className:'qq',textContent:x.q}));if(x.ph)pget(x.ph).then(p=>{vis.prepend(p?el('img',{className:'mph',src:p.u,alt:'問題の写真'}):el('p',{className:'sm',textContent:'写真はこの端末にないよ。'}))});
   const nx=()=>{MS.i++;mplay();scrollTo(0,0)},fin=(ok,t)=>{mdone(x,ok);act.replaceChildren(el('div',{className:'res'},el('strong',{className:ok?'good':'bad',textContent:ok?'正解！':'おしい。明日もう一度'}),...(t?[el('p',{textContent:t})]:[]),el('button',{className:'b m',style:'margin-top:12px',textContent:'次へ',onclick:nx})));act.scrollIntoView({block:'nearest'})};
   if(x.k==='c'){const H=holes(x.L),res=[],box=el('div',{className:'cal'});vis.append(box);const go=k=>{box.replaceChildren(calv(x.L,H,k,res));if(k>=H.length)return fin(res.every(Boolean));const{me,o}=opts(H[k].t,H[k].bin);act.replaceChildren(ain(me,ok=>{res[k]=ok;go(k+1)},'− / .',()=>el('div',{className:'ch4'},...o.map(t=>el('button',{type:'button',textContent:sh(t),onclick(){res[k]=t===me;go(k+1)}})))))};go(0);return}
@@ -949,7 +949,7 @@ function mplay(){
   act.append(ain(x.a,(ok,v)=>{if(ok)return fin(true,'答え：'+x.a);act.replaceChildren(el('div',{className:'res'},el('strong',{className:'bad',textContent:'おしい'}),el('p',{textContent:'きみの答え：'+v}),el('p',{style:'font-size:20px;font-weight:700',textContent:'答え：'+x.a}),el('div',{className:'tw'},el('button',{className:'b m',textContent:'次へ',onclick(){mdone(x,false);nx()}}),el('button',{className:'b',textContent:'書き方がちがうだけ',onclick(){mdone(x,true);nx()}}))));act.scrollIntoView({block:'nearest'})},ks,o?()=>el('div',{className:'ch'},...o.map(t=>el('button',{type:'button',textContent:t,onclick(){fin(t===me,'答え：'+me)}}))):null))}
 // ---- 答えを自分で書く。数字は値でくらべる ----
 const anum=s=>{s=s.replace(/^[a-z]+=/,'');if(!/^[+\-]?\d+(\.\d+)?(\/\d+)?$/.test(s))return null;const[p,q]=s.split('/');return q?+p/+q:+p},
-  anz=s=>mcan(nz(s).toLowerCase()).replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s　]/g,'').replace(/[。．.、,]+$/,'').replace(/×/g,'*'),
+  anz=s=>mcan(nz(sup(s)).toLowerCase()).replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s　]/g,'').replace(/[。．.、,]+$/,'').replace(/×/g,'*'),
   aeq=(v,a)=>a.split(/[／|]|\sor\s/).some(c=>c.trim()&&same(v,c.trim()));
 function ain(ans,cb,ks,oc){const i=el('input',{type:'text',autocomplete:'off',autocapitalize:'off',spellcheck:false,placeholder:'答えを書く'}),w=el('div',{className:'aw'}),go=()=>{const v=i.value.trim();if(!v){i.focus();return}i.blur();cb(ans==null?null:aeq(v,ans),v)};
   i.setAttribute('aria-label','答え');if(ks&&ans!=null&&anum(anz(ans))!=null)i.inputMode='decimal';i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}};
