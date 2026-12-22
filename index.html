@@ -647,6 +647,7 @@ const same=(a,b)=>{let x=mcan(norm(a)),y=mcan(norm(b));if(/[a-z]{2}/.test(y))ret
   const sp=t=>t.replace(/^\(|\)$/g,'').split(','),A=sp(x),B=sp(y);if(A.length>1&&A.length===B.length&&B.every(t=>/^[a-z]=/.test(t))&&[...A].sort().join()===[...B].sort().join())return true;
   if(!y.includes('=')&&/^[a-z]=/.test(x))x=x.slice(2);else if(/^[a-z]=[^,=]+$/.test(y)&&!x.includes('='))y=y.slice(2);const N=/^[-+]?\d+(\.\d+)?(\/\d+)?$/;
   if(N.test(y)){x=x.replace(/^([-+]?[\d.\/]+)(cm|mm|km|m|g|kg|度|°|個|人|円|時間|分|秒|%|倍|通り|本|冊|回|点|年|日|w|v|a|pa|ω|n)?(\^[23])?$/,'$1');if(x===y)return true;const v=t=>{const[p,q]=t.split('/');return q?+p/+q:+p};if(N.test(x))return Math.abs(v(x)-v(y))<1e-9}
+  if(x!==y&&/[π√]/.test(y)){const z=x.replace(/(cm|mm|km|m|g|kg|度|°)(\^[23])?$/,'');if(z===y)return true}
   return x===y};
 const words=s=>(s.match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g)||[]).length;
 function ask(){if(!R||R.i>=R.ids.length)return ask0();const k_=R.ids[R.i],x=Q[k_];R.tk??={};const tl=R.tk[k_]?[]:tfind(x.q[1],x.u.s).filter(tdue).slice(0,2);if(!tl.length)return ask0();R.tk[k_]=1;
@@ -657,7 +658,7 @@ function ask0(){
   const bar=el('i');bar.style.width=R.i/R.ids.length*100+'%';
   P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:quit}),el('div',{className:'g'},bar),...(u.s==='数学'||u.s==='理科'||u.s==='算数'?[el('button',{className:'b',textContent:'計算',onclick(){nopen(null,1)}})]:[]),el('span',{className:'sm',textContent:`${R.i+1}/${R.ids.length}`})),
     el('p',{},el('span',{className:'lv',textContent:{c:'えらぶ',f:'短く答える',e:'説明する'}[k]}),el('span',{className:'sm',textContent:'　'+u.s+' '+u.t})));
-  if(u.p){const d=el('details',{className:'psg',open:true});d.innerHTML='<summary>英文</summary>'+u.p;P.append(d)}
+  if(u.p){const d=el('details',{className:'psg',open:true});d.innerHTML='<summary>'+(u.pl||'英文')+'</summary>'+u.p;P.append(d)}
   P.append(el('p',{className:'qq',innerHTML:F(q[1])}),...(/^[EH]\d/.test(u.id)?[]:tchips(q[1],u.s)));if(fig)P.append(el('div',{innerHTML:FIG[fig]()}));
   const act=el('div',{id:'act'});
   const fin=(ok,body)=>{mark(id,ok);R.res[id]??=ok;if(ok<2&&!R.ut&&!R.re.includes(id)&&k!=='e'){R.re.push(id);R.ids.push(id)}after(act,ok,body)};
@@ -1201,9 +1202,12 @@ function tqv(){const B=$('tqb');if(!TQ){const rec=S.tq.slice(-6).reverse();
     el('p',{className:'sm',textContent:'写真と読み取った文字は、このスマホの中だけに残るよ。アプリが外に送ることはないよ。'}),
     tqlab('問題の写真をとる・えらぶ','m go'),el('p',{className:'sm',id:'tq-m',role:'status',textContent:TQM}),
     ...(rec.length?[el('h3',{style:'margin-top:20px',textContent:'最近とった問題'}),el('div',{className:'pho'},...rec.map(r=>{const s=thumb(r.ph,[r.ph]);s.querySelector('button').onclick=()=>{TQ={...r};tqv();scrollTo(0,0)};return s}))]:[]))}
+  if(S.st!=='j'){const sj=S.st==='e'?['算数','国語','理科','社会','英語','その他']:['数学','英語','国語','理科','社会','その他'];
+    return B.replaceChildren(el('h2',{textContent:'先生に聞く'}),el('div',{className:'pho tqp'},thumb(TQ.ph,[TQ.ph])),el('p',{style:'margin:12px 0 4px;font-weight:700',textContent:'教科'}),
+      el('div',{className:'seg',style:'flex-wrap:wrap;margin-bottom:8px'},...sj.map(x=>prs(el('button',{type:'button',textContent:x,onclick(){TQ.s=x;const r=S.tq.find(y=>y.id===TQ.id);if(r)r.s=x;save();tqv()}}),TQ.s===x))),tqact())}
   const us=UNITS.filter(u=>!u.nx&&!u.px),u=TQ.u&&un(TQ.u),sel=el('select',{},el('option',{value:'',textContent:'単元をえらぶ'}),...SU.map(s=>el('optgroup',{label:s},...us.filter(x=>x.s===s).map(x=>el('option',{value:x.id,textContent:x.t})))));
   sel.value=TQ.u||'';sel.setAttribute('aria-label','この問題の単元');sel.onchange=function(){TQ.u=this.value;const r=S.tq.find(x=>x.id===TQ.id);if(r)r.u=TQ.u;save();tqv()};
-  const top=[el('h2',{textContent:'この問題の解き方'}),el('div',{className:'pho tqp'},thumb(TQ.ph,[TQ.ph])),el('label',{className:'tql'},TQ.g?.length&&!TQ.ok?'この問題は、たぶんこの単元：':'この問題の単元：',sel),
+  const top=[el('h2',{textContent:'この問題の解き方'}),el('div',{className:'pho tqp'},thumb(TQ.ph,[TQ.ph])),tqask(),el('label',{className:'tql'},TQ.g?.length&&!TQ.ok?'この問題は、たぶんこの単元：':'この問題の単元：',sel),
     ...(TQ.g?.length>1&&!TQ.ok?[el('div',{className:'tkc'},el('span',{className:'sm',textContent:'ほかの候補：'}),...TQ.g.slice(1,4).map(id=>el('button',{type:'button',textContent:un(id).s+' '+un(id).t,onclick(){TQ.u=id;TQ.ok=1;const r=S.tq.find(x=>x.id===TQ.id);if(r)r.u=id;save();tqv()}})))]:[])];
   if(!u)return B.replaceChildren(...top,el('p',{className:'sm',textContent:'単元をえらぶと、言葉・ポイント・解き方が出るよ。'}),tqact());
   const tl=[...new Map([...tfind(TQ.t,u.s),...(UK[u.id]||[]).map(w=>TW.get(w)).filter(Boolean)].map(t=>[t.w,t])).values()].slice(0,6),ms=mof(u),out=el('div',{className:'tkm',hidden:true});
@@ -1213,14 +1217,15 @@ function tqv(){const B=$('tqb');if(!TQ){const rec=S.tq.slice(-6).reverse();
     ...(ms.length?[el('h3',{className:'tqh',textContent:'③ 解き方の手順'}),...ms.map(m=>el('div',{className:'tqm'},el('b',{textContent:m.t}),el('p',{className:'sm',textContent:'使うとき：'+m.when}),el('p',{className:'sm',textContent:'例：'+m.ex[0].q}),el('ol',{},...m.ex[0].st.map(s=>el('li',{innerHTML:F(s[0].replace('□',s[1][0]))}))),el('button',{type:'button',className:'b',textContent:'この手順を練習する',onclick(){tqplay(()=>mtp(m,tqback,u.s+' '+u.t))}})))]:[]),
     el('h3',{className:'tqh',textContent:(ms.length?'④':'③')+' 似た問題で練習'}),el('div',{style:'display:grid;gap:10px'},el('button',{type:'button',className:'b go',textContent:`「${u.t}」の問題を5問`,onclick(){const ids=shuf(allow(u).filter(i=>Q[i].q[0]!=='e')).slice(0,5);if(ids.length)begin(ids,u.s+' '+u.t)}}),...visbtn(u)),
     tqact())}
-function tqact(){const memo=el('input',{type:'text',maxLength:80,autocomplete:'off',placeholder:'例：(2)の式の立て方がわからない'}),ans=el('input',{type:'text',maxLength:60,autocomplete:'off',placeholder:'テキストの答え（あとでもOK）'}),m=el('p',{className:'sm',role:'status'});memo.setAttribute('aria-label','先生に聞きたいこと');let none=false;const th=el('textarea',{maxLength:200,rows:2,placeholder:'例：式は 2x＋3＝11 まで書けた。そのあとがわからない',style:'width:100%;font-size:16px;min-height:64px;margin-top:4px;box-sizing:border-box',oninput(){if(this.value.trim()&&none){none=false;nb.setAttribute('aria-pressed','false')}m.textContent=''}});
+function tqask(){return el('button',{type:'button',className:'b m go',style:'margin:10px 0',textContent:'先生に聞く',onclick(){const t=$('tq-th');if(!t)return;t.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>t.focus({preventScroll:true}),350)}})}
+function tqact(){const memo=el('input',{type:'text',maxLength:80,autocomplete:'off',placeholder:'例：(2)の式の立て方がわからない'}),ans=el('input',{type:'text',maxLength:60,autocomplete:'off',placeholder:'テキストの答え（あとでもOK）'}),m=el('p',{className:'sm',role:'status'});memo.setAttribute('aria-label','先生に聞きたいこと');let none=false;const th=el('textarea',{id:'tq-th',maxLength:200,rows:2,placeholder:'例：式は 2x＋3＝11 まで書けた。そのあとがわからない',style:'width:100%;font-size:16px;min-height:64px;margin-top:4px;box-sizing:border-box',oninput(){if(this.value.trim()&&none){none=false;nb.setAttribute('aria-pressed','false')}m.textContent=''}});
   const nb=el('button',{type:'button',className:'b',style:'margin:6px 0 10px',textContent:'全然わからない',onclick(){none=!none;this.setAttribute('aria-pressed',none);if(none){th.value='';m.textContent=''}}});nb.setAttribute('aria-pressed','false');ans.setAttribute('aria-label','テキストの答え');
   return el('div',{className:'tqa'},el('h3',{className:'tqh',textContent:'このあと'}),
-    el('label',{},'答え（まちがえた問題に保存するとき）',ans),
-    el('button',{type:'button',className:'b go',textContent:'まちがえた問題に保存',onclick(){const u=TQ.u&&un(TQ.u);S.m.push({id:uid(),s:u?.s||'数学',q:'',ph:TQ.ph,k:'a',L:[],a:ans.value.trim(),w:[],n:0,st:0,d:day(1),c:day()});save();m.textContent='保存したよ。明日の「まちがい直し」に出るよ。'}}),
+    ...(S.st!=='j'?[]:[el('label',{},'答え（まちがえた問題に保存するとき）',ans),
+    el('button',{type:'button',className:'b go',textContent:'まちがえた問題に保存',onclick(){const u=TQ.u&&un(TQ.u);S.m.push({id:uid(),s:u?.s||'数学',q:'',ph:TQ.ph,k:'a',L:[],a:ans.value.trim(),w:[],n:0,st:0,d:day(1),c:day()});save();m.textContent='保存したよ。明日の「まちがい直し」に出るよ。'}})]),
     el('label',{},'先生に聞きたいこと',memo),
     el('label',{},'どこまで考えた？',th),nb,
-    el('button',{type:'button',className:'b go',textContent:'先生に聞く（送るリストに入れる）',onclick(){const v=th.value.trim().replace(/\s+/g,' ');if(!v&&!none){m.textContent='1行だけ書いてみよう。わからなければ「全然わからない」をえらんでね。';th.focus();return}const u=TQ.u&&un(TQ.u);S.l.push({id:uid(),k:'tq',d:day(),s:u?.s||'',m:u?.t||'',x:memo.value.trim(),th:none?'全然わからない':v,ph:[TQ.ph]});save();gohash('log')}}),m,
+    el('button',{type:'button',className:'b go',textContent:'先生に聞く（送るリストに入れる）',onclick(){const v=th.value.trim().replace(/\s+/g,' ');if(!v&&!none){m.textContent='1行だけ書いてみよう。わからなければ「全然わからない」をえらんでね。';th.focus();return}const u=S.st==='j'&&TQ.u&&un(TQ.u);S.l.push({id:uid(),k:'tq',d:day(),s:u?.s||TQ.s||'',m:u?.t||'',x:memo.value.trim(),th:none?'全然わからない':v,ph:[TQ.ph]});save();gohash('log')}}),m,
     el('button',{type:'button',className:'b',style:'margin-top:6px',textContent:'ほかの問題をとる',onclick(){TQ=null;tqv();scrollTo(0,0)}}))}
 function tqplay(f){R={ids:[],i:0,name:'',res:{},re:[],pre:1};$('home').hidden=true;$('play').hidden=false;foc();f()}
 function tqback(){R=null;$('play').hidden=true;$('home').hidden=false;tqv();scrollTo(0,0)}
@@ -1499,6 +1504,69 @@ const HUN=[
 ['c','日本が国際連盟を脱退するきっかけになったできごとは？',['満州事変','日露戦争','真珠湾攻撃','ポツダム宣言'],0,'リットン調査団の報告をもとにした勧告に反発して、1933 年に脱退した。'],
 ['c','1945 年に設立された国際機関は？',['国際連合','国際連盟','EU','WTO'],0,'国際連盟は 1920 年。'],
 ['c','1951 年に結ばれ、翌年に発効して日本が独立を回復した条約は？',['サンフランシスコ平和条約','ポーツマス条約','日米修好通商条約','下関条約'],0,'同じ日に日米安全保障条約も結ばれた。']]}];
+// ---- 小学「読み取り」：文章・表・グラフ・お知らせ・文章題を読む（オリジナル） ----
+(()=>{const bar=(l,mx,st)=>{const W=320,H=210,x0=40,y0=180,h=150,bw=40,gap=(W-x0-10)/l.length;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ぼうグラフ" style="width:100%;max-width:360px;background:#fff;border-radius:8px">`;
+  for(let v=0;v<=mx;v+=st){const y=y0-v/mx*h;s+=`<line x1="${x0}" x2="${W-6}" y1="${y}" y2="${y}" stroke="${v%(st*2)?'#e4e0ec':'#c9c3d6'}"/>`;if(v%(st*2)===0)s+=`<text x="${x0-6}" y="${y+4}" font-size="11" text-anchor="end" fill="#555">${v}</text>`}
+  l.forEach(([t,v],i)=>{const x=x0+gap*i+(gap-bw)/2,y=y0-v/mx*h;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${y0-y}" rx="3" fill="#5b3c99"/><text x="${x+bw/2}" y="${y0+16}" font-size="12" text-anchor="middle" fill="#333">${t}</text>`});
+  return s+`<text x="${x0-6}" y="16" font-size="11" text-anchor="end" fill="#555">（冊）</text></svg>`};
+const tb=r=>'<table style="border-collapse:collapse;width:100%;background:#fff;font-size:15px">'+r.map((c,i)=>'<tr>'+c.map(x=>`<${i?'td':'th'} style="border:1px solid #c9c3d6;padding:6px 8px;text-align:center">${x}</${i?'td':'th'}>`).join('')+'</tr>').join('')+'</table>';
+EUN.push(
+{id:'E2y',s:'読み取り',g:2,t:'お話を読む（つり）',pl:'お話',p:'<p>ゆうたくんは、日曜日の朝、おじいさんと川へつりに行きました。家を出たのは七時です。</p><p>川に着くと、おじいさんは「大きい魚は、岩のかげにいるんだよ」と教えてくれました。ゆうたくんは、岩のかげにえさを投げました。</p><p>しばらくすると、糸がぐっと引っぱられました。つれたのは、手のひらくらいの魚でした。ゆうたくんが「小さいね」と言うと、おじいさんは「はじめての一ぴきだ。いちばん大事な魚だよ」とわらいました。</p>',q:[
+['c','つりに行ったのは、いつ？',['日曜日の朝','土曜日の朝','日曜日の夕方','月曜日の朝'],0,'さいしょの文に「日曜日の朝」とある。'],
+['c','だれと行った？',['おじいさん','おばあさん','お父さん','友だち'],0,''],
+['f','家を出たのは何時？（数字だけ）',['7','7時','七時'],'「家を出たのは七時です」。'],
+['c','おじいさんは、大きい魚はどこにいると教えた？',['岩のかげ','川のまん中','水の上','木の下'],0,'「 」の中のことばを読もう。'],
+['c','つれた魚の大きさは？',['手のひらくらい','うでくらい','ゆびくらい','ゆうたくんくらい'],0,''],
+['c','おじいさんが「いちばん大事な魚だよ」と言ったのは、なぜ？',['ゆうたくんが、はじめてつった魚だから','いちばん大きい魚だから','おいしい魚だから','めずらしい魚だから'],0,'すぐ前の「はじめての一ぴきだ」がわけ。']]},
+{id:'E3y',s:'読み取り',g:3,t:'説明文を読む（ダンゴムシ）',pl:'説明文',p:'<p>ダンゴムシは、石の下や落ち葉の下など、しめった所にすんでいます。かわいた所が苦手なのは、体の水分がにげやすいからです。</p><p>ダンゴムシにさわると、体をくるりと丸めます。これは、てきから身を守るためです。丸くなると、かたいせなかだけが外に出て、やわらかいおなかを守ることができます。</p><p>また、ダンゴムシは落ち葉を食べて、ふんをします。そのふんは、土のえいようになります。ダンゴムシは、森の土をゆたかにする手伝いをしているのです。</p>',q:[
+['c','ダンゴムシがすんでいるのは？',['石の下や落ち葉の下などの、しめった所','日当たりのよい、かわいた所','水の中','木の上'],0,''],
+['c','かわいた所が苦手なのは、なぜ？',['体の水分がにげやすいから','光がまぶしいから','食べ物がないから','てきが多いから'],0,'「〜からです」が、わけを表す。'],
+['c','体を丸めるのは、何のため？',['てきから身を守るため','ねむるため','ころがって進むため','食べ物をさがすため'],0,'「〜ためです」が、目的を表す。'],
+['c','丸くなると、どこを守れる？',['やわらかいおなか','かたいせなか','あし','しょっかく'],0,''],
+['c','ダンゴムシのふんは、どうなる？',['土のえいようになる','ほかの虫が食べる','雨で流される','かたい石になる'],0,''],
+['c','筆者がいちばん伝えたいことは？',['ダンゴムシは、森の土をゆたかにする手伝いをしている','ダンゴムシは、さわると丸くなる','ダンゴムシは、石の下にすんでいる','ダンゴムシは、かわいた所が好き'],0,'さいごの「〜のです」の文に、まとめが書かれている。']]},
+{id:'E3h',s:'読み取り',g:3,t:'表を読む（市民プール）',pl:'料金表',p:'<p><b>市民プール 料金</b></p>'+tb([['','平日','土・日・祝日'],['おとな','400円','500円'],['中学生','200円','250円'],['小学生','100円','150円'],['小学生より下','無料','無料']])+'<p>時間：9:00〜17:00（入場は16:30まで）<br>休み：月曜日（月曜日が祝日のときは、次の日）</p>',q:[
+['c','土曜日に、小学生が1人で入ると？',['150円','100円','250円','無料'],0,'「小学生」の行と「土・日・祝日」の列が交わる所。'],
+['f','平日に、おとな1人と小学生2人で入ると、何円？（数字だけ）',['600','600円'],'400 ＋ 100 × 2 ＝ 600。'],
+['c','5さいの弟の料金は？',['無料','100円','150円','50円'],0,'「小学生より下」の行。'],
+['c','16時45分に行くと？',['入れない','入れる','おとなだけ入れる','土日なら入れる'],0,'入場は16:30まで。'],
+['c','月曜日が祝日のとき、休みは？',['火曜日','月曜日','日曜日','休みはない'],0,'（ ）の中の、ただし書きを読もう。'],
+['f','おとなの料金は、平日と土日で何円ちがう？（数字だけ）',['100','100円'],'500 − 400 ＝ 100。']]},
+{id:'E4g',s:'読み取り',g:4,t:'グラフを読む（図書室の本）',pl:'グラフ',p:'<p><b>図書室で借りられた本の数</b></p>'+bar([['4月',30],['5月',45],['6月',60],['7月',25]],60,5)+'<p class="sm">7月は、20日から夏休み。</p>',q:[
+['c','グラフの1目もりは、何冊？',['5冊','1冊','10冊','2冊'],0,'0から10までに、目もりが2つ。'],
+['c','いちばん多く借りられたのは何月？',['6月','4月','5月','7月'],0,'いちばん高いぼう。'],
+['f','6月は何冊？（数字だけ）',['60','60冊'],''],
+['f','5月は7月より何冊多い？（数字だけ）',['20','20冊'],'45 − 25 ＝ 20。'],
+['f','4月から7月までの合計は何冊？（数字だけ）',['160','160冊'],'30 ＋ 45 ＋ 60 ＋ 25 ＝ 160。'],
+['c','7月が少ないわけとして、考えられることは？',['夏休みに入って、図書室を使う日が少なかったから','本がなくなったから','6月に借りすぎたから','図書室が新しくなったから'],0,'グラフの下の、ただし書きがヒント。']]},
+{id:'E5o',s:'読み取り',g:5,t:'お知らせを読む（料理教室）',pl:'お知らせ',p:'<p><b>子ども料理教室 〜カレーを作ろう〜</b></p><p>日時：8月6日（土）10時〜12時<br>場所：さくら公民館 2階 調理室<br>対象：小学3年生〜6年生（3年生は、おうちの人といっしょに参加）<br>定員：16人（申しこみが多いときは、くじびき）<br>参加費：1人300円（当日はらう）<br>持ち物：エプロン、三角きん、手ふきタオル<br>申しこみ：7月25日（月）までに、公民館に電話</p>',q:[
+['c','この教室で作るのは？',['カレー','ハンバーグ','おにぎり','ケーキ'],0,''],
+['c','2年生の妹は参加できる？',['できない','できる','おうちの人といっしょならできる','くじに当たればできる'],0,'対象は3年生から。'],
+['c','3年生は、どうやって参加する？',['おうちの人といっしょに参加する','一人で参加する','参加できない','見学だけする'],0,'（ ）の中を読もう。'],
+['c','申しこみが16人より多いときは？',['くじびきで決める','早く申しこんだ順','高学年から順に','全員参加できる'],0,''],
+['c','持ち物に入っていないのは？',['包丁','エプロン','三角きん','手ふきタオル'],0,''],
+['c','申しこみの方法は？',['7月25日までに、公民館に電話する','8月6日に、公民館に行く','8月6日までに、電話する','学校で申しこむ'],0,'日にちと方法の両方を確かめよう。']]},
+{id:'E3m',s:'読み取り',g:3,t:'算数の文章題を読む（人数）',pl:'問題文',p:'<p>公園で、子どもが 12 人 遊んでいました。そこへ 5 人 来ました。そのあと、3 人 帰りました。ベンチには、おとなが 4 人 すわっていました。</p><p><b>公園で遊んでいる子どもは、何人になりましたか。</b></p>',q:[
+['c','きかれていることは？',['今、遊んでいる子どもの人数','おとなの人数','帰った子どもの人数','公園にいる全員の人数'],0,'さいごの「〜何人になりましたか」を先に読む。'],
+['c','この問題で使わない数は？',['4（おとなの人数）','12','5','3'],0,'きかれているのは子どもだけ。'],
+['c','「来ました」は、何算になる？',['たし算','ひき算','かけ算','わり算'],0,'人数がふえる。'],
+['c','「帰りました」は、何算になる？',['ひき算','たし算','かけ算','わり算'],0,'人数がへる。'],
+['c','正しい式は？',['12 ＋ 5 − 3','12 ＋ 5 ＋ 3 ＋ 4','12 − 5 ＋ 3','12 ＋ 5 − 3 ＋ 4'],0,'お話の順に、ふえたら＋、へったら−。'],
+['f','答えは何人？（数字だけ）',['14','14人'],'12 ＋ 5 − 3 ＝ 14。']]},
+{id:'E5m',s:'読み取り',g:5,t:'算数の文章題を読む（割合）',pl:'問題文',p:'<p>ゆいさんの学校の5年生は 120 人です。そのうち 75％ の人が、夏休みに図書館を利用しました。図書館を利用した人のうち、1/3 の人は、10 さつ以上の本を読みました。</p><p><b>(1) 図書館を利用した5年生は何人ですか。</b><br><b>(2) 10 さつ以上読んだ人は何人ですか。</b></p>',q:[
+['c','(1) の「もとにする量」は？',['5年生全体の 120 人','図書館を利用した人','10 さつ','1/3'],0,'「〜のうち 75％」の「〜」が、もとにする量。'],
+['c','75％ を小数で表すと？',['0.75','7.5','75','0.075'],0,'1％ ＝ 0.01。'],
+['f','(1) の答えは何人？（数字だけ）',['90','90人'],'120 × 0.75 ＝ 90。'],
+['c','(2) の「もとにする量」は？',['図書館を利用した人','5年生全体','10 さつ以上読んだ人','ゆいさん'],0,'「利用した人のうち 1/3」。もとにする量が (1) とかわる。'],
+['c','(2) を求める式は？',['90 × 1/3','120 × 1/3','90 ÷ 1/3','120 × 0.75 × 10'],0,'(1) の答えを使う。'],
+['f','(2) の答えは何人？（数字だけ）',['30','30人'],'90 × 1/3 ＝ 30。']]},
+{id:'E6d',s:'読み取り',g:6,t:'道案内を読む（文から地図をえがく）',pl:'道案内',p:'<p>駅を出て、北へ 200 m 進むと、信号のある交差点があります。</p><p>交差点を東へ曲がって 150 m 進むと、右側に図書館があります。図書館の向かいは公園です。</p><p>交差点を西へ曲がって 100 m 進むと、左側にパン屋があります。</p><p class="sm">ヒント：紙に、上が北の地図をかきながら読もう。</p>',q:[
+['f','駅から図書館までの道のりは何 m？（数字だけ）',['350','350m'],'200 ＋ 150 ＝ 350。'],
+['c','図書館は、東西の通りの北側・南側のどちら？',['南側','北側'],0,'東へ進むとき、右手は南。'],
+['c','公園は、通りの北側・南側のどちら？',['北側','南側'],0,'図書館の向かいなので、反対の北側。'],
+['c','パン屋は、交差点から見てどの方向？',['西','東','北','南'],0,''],
+['c','パン屋は、通りの北側・南側のどちら？',['南側','北側'],0,'西へ進むとき、左手は南。'],
+['f','駅から、交差点を通ってパン屋までの道のりは何 m？（数字だけ）',['300','300m'],'200 ＋ 100 ＝ 300。']]})})();
 // ---- 最初に小学・中学・高校をえらぶ。今は中学だけ中身がある ----
 
 const STG={e:['小学生',''],j:['中学生','高校入試までの5教科。志望校・県の過去問・入試まであと何日も使えるよ。'],h:['高校生','']};
@@ -1515,6 +1583,7 @@ function stg(){const P=$('stg');
   const wrong=av.flatMap(sids).filter(i=>S.q[i]&&S.q[i].l<2&&due(i)),N=nmx(),pool=shuf(av.flatMap(sids).filter(i=>!got(i)));
   const seg=(l,cur,f)=>el('div',{className:'seg',style:'margin:10px 0;flex-wrap:wrap'},...l.map((t,i)=>prs(el('button',{type:'button',textContent:t,onclick(){f(i,t)}}),cur===i||cur===t)));
   P.replaceChildren(el('h2',{textContent:STG[S.st][0]+'のドリル'}),
+    el('div',{className:'tqa',style:'margin:10px 0 6px'},tqlab('写真で先生に聞く','m go'),el('p',{className:'sm',style:'margin-top:6px',textContent:'自分のテキストやプリントの問題を写真にとって、「どこまで考えた？」を書いて送るよ。'})),
     seg(SG[S.st],g-1,i=>{S.sg[S.st]=i+1;save();stg()}),
     el('div',{style:'display:grid;gap:10px;margin:14px 0'},
       el('button',{className:'b m go',textContent:`いろいろ${N}問`,disabled:!av.length,onclick(){const ids=(pool.length>=N?pool:shuf(av.flatMap(sids))).slice(0,N);sbegin(ids,`いろいろ${N}問`,{ad:1,t0:Date.now()})}}),
@@ -1530,7 +1599,7 @@ function stend(){mxrec();const v=Object.values(R.res),n=v.length,ok=v.filter(x=>
 function stbtn(){$('p-st').replaceChildren(...['e','j','h'].map(k=>{const b=el('button',{type:'button',className:'b op',onclick(){if(k==='j')return;S.st=k;save();gohash('stage');route()}},el('b',{textContent:STG[k][0].replace('生','')}),el('span',{className:'sm',textContent:k==='j'?'中1〜中3':k==='e'?'小1〜小6':'高1〜高3'}));b.setAttribute('aria-pressed',k==='j');return b}))}
 const V={plan:cfg,today,read,log,test,drill:units,more,sch,books,chal,teach,miss,note:nlist,kata(){$('kx').replaceChildren();kd()},road(){today();road()},real:reals,next,tq:tqv,about:()=>{},form:fmv,stage:stg};
 const TB={plan:'more',miss:'more',note:'more',read:'more',kata:'more',real:'more',test:'log',next:'more',drill:'more',road:'more',books:'more',teach:'more',chal:'more',sch:'today'},SB={log:[['log','勉強'],['test','テスト']]};
-function route(){if(R){R=null;$('play').hidden=true;$('home').hidden=false}const h=location.hash.slice(1),v=h==='teach'||h.startsWith('t=')&&tin(h.slice(2))?'teach':S.st!=='j'?'stage':!S.c?'plan':V[h]&&!(h==='next'&&!univ())?h:'today',tb=TB[v]||v;cv=v;document.querySelector('nav').hidden=!S.c||S.st!=='j';if(v!=='plan')pc=null;if(v!=='kata'){krel();K.p=0}if(NT)nclose();if(v!=='read'){RC=null;rcoff()}if(v!=='miss'){MS=null;MF=null}if(v!=='read'&&RS){RS.halt?.();rstop();RS=null}
+function route(){if(R){R=null;$('play').hidden=true;$('home').hidden=false}const h=location.hash.slice(1),v=h==='teach'||h.startsWith('t=')&&tin(h.slice(2))?'teach':S.st!=='j'?(S.st&&['tq','log','about'].includes(h)?h:'stage'):!S.c?'plan':V[h]&&!(h==='next'&&!univ())?h:'today',tb=TB[v]||v;cv=v;document.querySelector('nav').hidden=S.st==='j'?!S.c:!S.st;{const mo=document.querySelector('nav a[href="#more"]');if(mo)mo.hidden=S.st!=='j';const o=$('l-s')?.options[0];if(o){o.text=o.value=S.st==='e'?'算数':'数学'}}if(v!=='plan')pc=null;if(v!=='kata'){krel();K.p=0}if(NT)nclose();if(v!=='read'){RC=null;rcoff()}if(v!=='miss'){MS=null;MF=null}if(v!=='read'&&RS){RS.halt?.();rstop();RS=null}
   for(const k in V)$('v-'+k).hidden=k!==v;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tb?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const s=$('sub'),sb=v!=='plan'&&SB[tb]?.filter(x=>x[0]!=='next'||univ());s.hidden=true;if(sb?.length>1){s.hidden=false;s.replaceChildren(el('div',{className:'seg'},...sb.map(([k,t])=>{const a=el('a',{href:'#'+k,textContent:t});if(k===v)a.setAttribute('aria-current','page');return a})))}else if(v==='next'){s.hidden=false;s.replaceChildren(el('a',{href:'#road',className:'back',textContent:'‹ 目標にもどる'}))}else if((tb==='more'&&v!=='more'||v==='sch')&&S.c&&!RS&&!MS){s.hidden=false;s.replaceChildren(el('a',{href:v==='sch'?'#today':'#more',className:'back',textContent:'‹ もどる'}))}
   foc();V[v]();bdg();scrollTo(0,0)}
