@@ -632,7 +632,7 @@ const same=(a,b)=>{let x=mcan(norm(a)),y=mcan(norm(b));if(/[a-z]{2}/.test(y))ret
   if(N.test(y)){x=x.replace(/^([-+]?[\d.\/]+)(cm|mm|km|m|g|kg|度|°|個|人|円|時間|分|秒|%|倍|通り|本|冊|回|点|年|日|w|v|a|pa|ω|n)?[²³]?$/,'$1');if(x===y)return true;const v=t=>{const[p,q]=t.split('/');return q?+p/+q:+p};if(N.test(x))return Math.abs(v(x)-v(y))<1e-9}
   return x===y};
 const words=s=>(s.match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g)||[]).length;
-function ask(){if(!R||R.i>=R.ids.length)return ask0();const k_=R.ids[R.i],x=Q[k_];R.tk??={};const tl=R.tk[k_]?[]:tfind(x.q[1],x.u.s).filter(t=>!tknown(t)).slice(0,2);if(!tl.length)return ask0();R.tk[k_]=1;
+function ask(){if(!R||R.i>=R.ids.length)return ask0();const k_=R.ids[R.i],x=Q[k_];R.tk??={};const tl=R.tk[k_]?[]:tfind(x.q[1],x.u.s).filter(tdue).slice(0,2);if(!tl.length)return ask0();R.tk[k_]=1;
   const P=$('play');scrollTo(0,0);P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:quit}),el('span',{className:'sm',textContent:`${R.i+1}/${R.ids.length}`})),el('p',{className:'sm',style:'margin-top:10px',textContent:'この問題に出てくる言葉を、先に確かめよう'}),el('p',{className:'qq',innerHTML:F(x.q[1])}),tchk(tl,ask0))}
 function ask0(){
   const P=$('play');scrollTo(0,0);if(NT?.half)nclose();if(R.i>=R.ids.length)return end();
@@ -1083,14 +1083,14 @@ function qtm(id){const[u,i]=id.split('-'),t=TM[u];return t==null?lv(id):Array.is
 function capT(){if(passed()||inFinal())return 9;const g=Math.max(1,grade());if(g>3)return 9;const m=new Date().getMonth()+1,o=m>=4&&m<=7?0:m>=8?.4:.7,c=crs();return c<0?g-1+.7:c>0?g+1.7:g+o}
 function rgm(){const g=Math.max(1,grade()),c=crs(),fin=inFinal()||passed();return el('div',{className:'rgm'},el('span',{className:'sm',textContent:fin?'入試の前なので、全部の範囲から出るよ':c>0?'予習モード：まだ習っていない所も出るよ':c<0?'もどるモード：前の学年から出るよ':'今の時期までに習う所から出るよ'}),...(fin?[]:[el('button',{type:'button',className:'b'+(c>0?' on':''),textContent:c>0?'予習モードをやめる':'予習モードにする',onclick(){S.c.a=c>0?0:1;save();route()}})]))}
 // ---- 言葉の確認 ----
-S.tk??={};S.mt??={};S.kx??={};
+S.tk??={};S.tkd??={};S.mt??={};S.kx??={};
 const TW=new Map(TERMS.map(t=>[t.w,t])),tin_=(s,t)=>[t.w,...(t.a||[])].some(w=>s.includes(w)),
-  tfind=(s,sj)=>{const p=plain(s||'');return TERMS.filter(t=>t.s===sj&&tin_(p,t))},tknown=t=>(S.tk[t.w]||0)>=2;
+  tfind=(s,sj)=>{const p=plain(s||'');return TERMS.filter(t=>t.s===sj&&tin_(p,t))},tknown=t=>(S.tk[t.w]||0)>=2,tdue=t=>!tknown(t)&&S.tkd[t.w]!==day();
 // 1つずつ「正しい説明はどっち？」→ 意味と例。まちがえた言葉は最後にもう一度
 function tchk(list,done){const box=el('div',{className:'tkx'}),q=[...list];let n=0;
   const nx=()=>{const t=q.shift();if(!t)return done();n++;const o=shuf([[t.m,1],[t.d,0]]);
     box.replaceChildren(el('div',{className:'tkh'},el('span',{className:'sm',textContent:`言葉の確認　あと${q.length+1}つ`}),el('button',{type:'button',className:'lk',textContent:'とばす',onclick:done})),el('h3',{className:'tkw',textContent:t.w}),el('p',{style:'font-weight:700',textContent:'正しい説明はどっち？'}),
-      el('div',{className:'ch'},...o.map(([s,k])=>el('button',{type:'button',textContent:s,onclick(){S.tk[t.w]=k?(S.tk[t.w]||0)+1:0;save();if(!k)q.push(t);
+      el('div',{className:'ch'},...o.map(([s,k])=>el('button',{type:'button',textContent:s,onclick(){if(k){if(S.tkd[t.w]!==day())S.tk[t.w]=(S.tk[t.w]||0)+1;S.tkd[t.w]=day()}else S.tk[t.w]=0;save();if(!k)q.push(t);
         box.replaceChildren(el('h3',{className:'tkw',textContent:t.w}),el('div',{className:'res'},el('strong',{className:k?'good':'bad',textContent:k?'そのとおり':'ここで覚えよう（あとでもう一度出るよ）'}),el('p',{innerHTML:F(t.m)}),el('p',{className:'sm',innerHTML:'例：'+F(t.ex)}),el('button',{type:'button',className:'b m',style:'margin-top:12px',textContent:'次へ',onclick:nx})));box.scrollIntoView({block:'nearest'})}}))))};
   nx();return box}
 // 問題や解説に出てくる言葉。おすと意味が出る
@@ -1111,13 +1111,13 @@ function mtp(m,done,label){const P=$('play');let e=0,s=0;
     P.replaceChildren(...body)};
   draw()}
 // 単元テストの前に：まだの言葉と解き方を先に
-function pre(u,go){const tl=(UK[u.id]||[]).map(w=>TW.get(w)).filter(t=>t&&!tknown(t)).sort((a,b)=>(S.tk[a.w]||0)-(S.tk[b.w]||0)).slice(0,3),ml=mof(u).filter(m=>!S.mt[m.id]).slice(0,1);if(!tl.length&&!ml.length)return go();
+function pre(u,go){const tl=(UK[u.id]||[]).map(w=>TW.get(w)).filter(t=>t&&tdue(t)).sort((a,b)=>(S.tk[a.w]||0)-(S.tk[b.w]||0)).slice(0,3),ml=mof(u).filter(m=>!S.mt[m.id]).slice(0,1);if(!tl.length&&!ml.length)return go();
   R={ids:[],i:0,name:'',res:{},re:[],pre:1};$('home').hidden=true;$('play').hidden=false;foc();const P=$('play');scrollTo(0,0);
   const run=()=>{const steps=[...(tl.length?[d=>{P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:quit}),el('span',{className:'sm',textContent:u.s+' '+u.t})),el('h2',{style:'margin-top:12px',textContent:'まず、言葉の確認'}),tchk(tl,d))}]:[]),...ml.map(m=>d=>mtp(m,d,u.s+' '+u.t))];
     const nx=()=>{const f=steps.shift();if(f)f(nx);else go()};nx()};
   P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:quit})),el('h2',{style:'margin-top:16px',textContent:'テストの前に'}),el('p',{style:'font-size:18px;margin:10px 0',textContent:u.s+'「'+u.t+'」'}),
     el('ol',{className:'steps'},...(tl.length?[el('li',{textContent:`言葉の確認（${tl.length}つ）`})]:[]),...ml.map(m=>el('li',{textContent:'解き方の練習：'+m.t})),el('li',{textContent:'単元テスト'})),
-    el('p',{className:'sm',textContent:'意味があいまいなまま解くと、解説を読んでも納得しにくいよ。言葉は1回3つまで。2回正解すると、もう出ないよ。'}),el('button',{className:'b m go',style:'margin-top:16px',textContent:'はじめる',onclick:run}),el('button',{className:'b go',style:'margin-top:10px',textContent:'とばしてテストへ',onclick:go}))}
+    el('p',{className:'sm',textContent:'意味があいまいなまま解くと、解説を読んでも納得しにくいよ。言葉は1回3つまで。正解した言葉は、別の日にもう一度だけ出るよ。'}),el('button',{className:'b m go',style:'margin-top:16px',textContent:'はじめる',onclick:run}),el('button',{className:'b go',style:'margin-top:10px',textContent:'とばしてテストへ',onclick:go}))}
 // ---- 型トレの「ねらい → ルール → 練習 → 本番3周」 ----
 const chk_=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*([^*]+)\*/g,'<mark>$1</mark>').replace(/\[([^\]]*)\]/g,'<span class="chk">$1</span>');
 function kl(){const k=kset(),x=KX[k.id],L=K.L,B=$('kl');$('kmain').hidden=true;B.hidden=false;
