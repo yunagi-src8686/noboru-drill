@@ -43,9 +43,9 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 .hl{list-style:none;margin:10px 0;padding:0}.hl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.hl .hh{grid-column:1/-1;font-size:15px;color:var(--sub)}.hl .hh input{width:5.5em;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 10px;font-size:16px}.hl em{font-style:normal;font-weight:700;color:var(--ume);font-size:14px}.hl button,.sl button{border:0;background:none;color:var(--pur)}.hl button{text-decoration:underline;padding:0 6px}
 .sr{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:8px}.sr input{border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:16px;min-height:48px}.sl{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow-y:auto}.sl button{width:100%;text-align:left;border-bottom:1px solid var(--line);padding:10px 4px;color:var(--ink);font-size:16px}
 </style>
-<section id="v-plan" hidden><div class="w panel"><h2>学年と目標をえらぼう</h2><p class="sm" style="margin:6px 0 20px">あとで変えられるよ。<button type="button" class="b" style="margin-left:6px;min-height:40px" id="p-st">小学・中学・高校をえらびなおす</button></p>
+<section id="v-plan" hidden><div class="w panel"><h2>学年と目標をえらぼう</h2><p class="sm" style="margin:6px 0 20px">あとで変えられるよ。</p>
 <h3>名前</h3><input id="p-nm" autocomplete="off" maxlength="20" placeholder="ニックネームでもOK" aria-label="名前" style="width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:10px"><p class="sm" style="margin:4px 0 26px"></p>
-<h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
+<h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
 <h3>志望校（3校まで）</h3><ol id="p-h" class="hl"></ol><p class="sm" id="p-hn" hidden>偏差値のめやすは、塾や模試の資料を見て入れてね。自分の模試の数字にも直せるよ。</p>
 <div id="p-s"><div class="sr"><select id="p-sp" aria-label="学校をさがす都道府県"></select><input id="p-q" autocomplete="off" placeholder="学校名でさがす（例：第一）" aria-label="学校名でさがす"></div><ul id="p-r" class="sl"></ul><p class="sm" id="p-rn" role="status"></p></div>
 <h3 style="margin-top:28px">5教科で、とりたい点</h3><div class="ops" id="p-t"></div><h3>高校のあと</h3><div class="ops" id="p-u"></div><h3>進み方</h3><div class="ops" id="p-a"></div>
@@ -862,7 +862,7 @@ function srch(){
 $('p-nm').oninput=function(){pc.nm=this.value};$('p-q').oninput=function(){pc.q=this.value;srch()};$('p-q').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
 $('p-sp').onchange=function(){pc.sp=+this.value;srch()};$('p-p').onchange=function(){pc.p=pc.sp=+this.value;cfg()};
 $('p-d').onchange=function(){pc.d=this.value};$('p-dx').onclick=()=>{pc.d='';cfg()};
-function cfg(){
+function cfg(){stbtn();
   pc??={nm:nm(),p:pref(),hs:hs(),sp:pref(),q:'',d:own()?S.c.d:'',g:S.c?Math.min(3,Math.max(1,grade())):null,t:S.c?G():null,u:S.c?.u??null,a:S.c?.a??0};const keep=S.c&&!PRE[G()]?G():null;
   const grp=(id,key,l)=>$(id).replaceChildren(...l.map(([v,t,n])=>{const b=el('button',{type:'button',className:'b op',onclick(){pc[key]=v;cfg()}},el('b',{textContent:t}),n?el('span',{className:'sm',textContent:n}):'');b.setAttribute('aria-pressed',pc[key]===v);return b}));
   grp('p-g','g',[1,2,3].map(g=>[g,'中'+g,`${fy()+4-g}年2月に受験`]));
@@ -1284,14 +1284,14 @@ function mxrec(){if(!R?.ad||R.adr)return;R.adr=1;S.mxh??=[];const n0=R.n0||R.ids
   S.mxh.push({d:day(),n:n0,a:ids.length,ok,s:Math.round((Date.now()-R.t0)/1000)});S.mxh=S.mxh.slice(-20);save()}
 setInterval(()=>{if(document.hidden)return;S.at??={};const d=day();S.at[d]=(S.at[d]||0)+30;for(const k of Object.keys(S.at))if(k<day(-14))delete S.at[k];save()},30000);
 // ---- 最初に小学・中学・高校をえらぶ。今は中学だけ中身がある ----
-if(S.c&&!S.st){S.st='j';save()}
+
 const STG={e:['小学生','小学生向けの問題を、いま作っているところ。'],j:['中学生','高校入試までの5教科。志望校・県の過去問・入試まであと何日も使えるよ。'],h:['高校生','定期テストと大学入試に向けた問題を、いま作っているところ。']};
 function stg(){const P=$('stg');
   if(S.st&&S.st!=='j'){const x=STG[S.st];P.replaceChildren(el('h2',{textContent:x[0]+'のドリルは準備中'}),el('p',{style:'margin:12px 0;line-height:1.8',textContent:x[1]+'できたら、この画面から始められるよ。'}),
     el('div',{style:'display:grid;gap:10px;margin-top:20px'},el('button',{className:'b m go',textContent:'中学生のドリルを使う',onclick(){S.st='j';save();route()}}),el('button',{className:'b go',textContent:'えらびなおす',onclick(){S.st=null;save();route()}})));return}
   P.replaceChildren(el('h2',{textContent:'どの学校？'}),el('p',{className:'sm',style:'margin:6px 0 18px',textContent:'あとで「設定」から変えられるよ。'}),
-    el('div',{style:'display:grid;gap:12px'},...['e','j','h'].map(k=>el('button',{type:'button',className:'b op',style:'text-align:left;min-height:72px',onclick(){S.st=k;save();route()}},el('b',{textContent:STG[k][0]+(k==='j'?'':'（準備中）')}),el('span',{className:'sm',textContent:k==='j'?'中1〜中3・高校入試':k==='e'?'小1〜小6':'高1〜高3'})))))}
-$('p-st').onclick=()=>{S.st=null;save();route()};
+    el('div',{style:'display:grid;gap:12px'},...['e','j','h'].map(k=>el('button',{type:'button',className:'b op',style:'text-align:left;min-height:72px',onclick(){S.st=k;save();if(k==='j'&&S.c)gohash('today');route()}},el('b',{textContent:STG[k][0]+(k==='j'?'':'（準備中）')}),el('span',{className:'sm',textContent:k==='j'?'中1〜中3・高校入試':k==='e'?'小1〜小6':'高1〜高3'})))))}
+function stbtn(){$('p-st').replaceChildren(...['e','j','h'].map(k=>{const b=el('button',{type:'button',className:'b op',onclick(){if(k==='j')return;S.st=k;save();route()}},el('b',{textContent:STG[k][0].replace('生','')}),el('span',{className:'sm',textContent:k==='j'?'中1〜中3':'準備中'}));b.setAttribute('aria-pressed',k==='j');return b}))}
 const V={plan:cfg,today,read,log,test,drill:units,more,sch,books,chal,teach,miss,note:nlist,kata(){$('kx').replaceChildren();kd()},road(){today();road()},real:reals,next,tq:tqv,about:()=>{},form:fmv,stage:stg};
 const TB={plan:'more',miss:'more',note:'more',read:'more',kata:'more',real:'more',test:'log',next:'more',drill:'more',road:'more',books:'more',teach:'more',chal:'more',sch:'today'},SB={log:[['log','勉強'],['test','テスト']]};
 function route(){if(R){R=null;$('play').hidden=true;$('home').hidden=false}const h=location.hash.slice(1),v=h==='teach'||h.startsWith('t=')&&tin(h.slice(2))?'teach':S.st!=='j'?'stage':!S.c?'plan':V[h]&&!(h==='next'&&!univ())?h:'today',tb=TB[v]||v;cv=v;document.querySelector('nav').hidden=!S.c||S.st!=='j';if(v!=='plan')pc=null;if(v!=='kata'){krel();K.p=0}if(NT)nclose();if(v!=='read'){RC=null;rcoff()}if(v!=='miss'){MS=null;MF=null}if(v!=='read'&&RS){RS.halt?.();rstop();RS=null}
