@@ -45,7 +45,7 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 </style>
 <section id="v-plan" hidden><div class="w panel"><h2>学年と目標をえらぼう</h2><p class="sm" style="margin:6px 0 20px">あとで変えられるよ。</p>
 <h3>名前</h3><input id="p-nm" autocomplete="off" maxlength="20" placeholder="ニックネームでもOK" aria-label="名前" style="width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:10px"><p class="sm" style="margin:4px 0 26px"></p>
-<p class="sm" style="margin:0 0 10px">アプリの版：12/24 01:39</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
+<p class="sm" style="margin:0 0 10px">アプリの版：12/24 02:14</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
 <h3>志望校（3校まで）</h3><ol id="p-h" class="hl"></ol><p class="sm" id="p-hn" hidden>偏差値のめやすは、塾や模試の資料を見て入れてね。自分の模試の数字にも直せるよ。</p>
 <div id="p-s"><div class="sr"><select id="p-sp" aria-label="学校をさがす都道府県"></select><input id="p-q" autocomplete="off" placeholder="学校名でさがす（例：第一）" aria-label="学校名でさがす"></div><ul id="p-r" class="sl"></ul><p class="sm" id="p-rn" role="status"></p></div>
 <h3 style="margin-top:28px">5教科で、とりたい点</h3><div class="ops" id="p-t"></div><h3>高校のあと</h3><div class="ops" id="p-u"></div><h3>進み方</h3><div class="ops" id="p-a"></div>
@@ -161,8 +161,11 @@ body.hf #play{padding-bottom:60vh}
 <section id="v-more" hidden><div class="w panel"><h2>もっと</h2><ul class="mn" id="mnl"></ul></div></section>
 <section id="v-about" hidden><div class="w panel ab"><h2>このアプリについて</h2>
 <h3>記録はこのスマホの中だけ</h3>
-<p>名前・勉強やテストの記録・写真・録音・計算ノートは、このスマホのブラウザの中だけに残ります。アプリが外に送ることはありません。</p>
-<p>先生に届くのは、自分で「先生に送る」を押して、LINEなどで送ったときだけです。</p>
+<p>名前・勉強やテストの記録・写真・録音・計算ノートは、このスマホのブラウザの中だけに残ります。先生への自動送信をオンにしたとき以外、アプリが外に送ることはありません。</p>
+<p>先生に届くのは、自分で「先生に送る」を押して、LINEなどで送ったときです。</p>
+<h3>先生への自動送信（オンにしたときだけ）</h3>
+<p>先生から届いたリンクを開き、「はい、送る」を押したときだけ始まります。毎日、アプリを閉じたときと、開いている間の5分ごとに、名前（ニックネーム）、日付、「今日やること」のできた数、解いた問題の数と正解の数、アプリを使った時間、その日の記録の文（何をやったか・メモ）を送ります。写真・録音・計算ノート・書いた答えの文は送りません。</p>
+<p>送り先は、先生が用意したGoogleのしくみ（Google Apps Script）を通って、先生のNotionの表です。届いた記録は、先生のNotionに残ります。「もっと」→「設定」の「自動送信を止める」で、いつでも止められます。</p>
 <h3>外につながるとき</h3>
 <ul><li>アプリを開いたとき：アプリを置いているGitHubと、文字の書体のGoogle Fonts</li>
 <li>英語の「写真」を押したとき：Wikipedia（調べる英単語が届きます）</li>
@@ -185,6 +188,7 @@ body.hf #play{padding-bottom:60vh}
 <li>問題と解説は確認していますが、まちがいがある場合があります。成績の向上や合格を約束するものではありません。</li>
 <li>記録は端末の中だけに保存されます。機種変更やデータの消去で消えることがあるので、ときどきバックアップをしてください。写真と録音は、バックアップで移せません。</li>
 <li>記録・写真・声の扱いは、<a href="#about">このアプリについて（記録の扱い）</a>に書いています。先生に送った記録や写真は、送った相手のところに残ります。</li>
+<li>先生への自動送信は、先生から届いたリンクを開いて「はい、送る」を押したときだけ始まります。送る内容（名前・日付・できた数・解いた問題と正解の数・使った時間・その日の記録の文）と送り先（先生が用意したGoogleのしくみを通った、先生のNotion）は、<a href="#about">このアプリについて</a>に書いています。設定からいつでも止められます。</li>
 <li>テキストなどの写真は、自分の学習と先生への質問だけに使ってください。インターネットにのせたり、ほかの人に配ったりしないでください。人の顔や個人情報は写さないでください。</li>
 <li>アプリの問題や解説を、許可なく配ったり売ったりしないでください。</li>
 <li>アプリの内容やこの規約を変えたり、アプリを終わりにしたりすることがあります。大きな変更は、できるだけ前もってアプリの中でお知らせします。</li>
@@ -354,7 +358,7 @@ const BD=['数学','英語','国語','理科','社会'];
 const nowp=s=>{const i=SU.indexOf(s),t=tests().filter(e=>e.v[i]!=null).at(-1);if(t)return t.v[i]/t.f*100;let ok=1,n=2;UNITS.filter(u=>u.s===s&&!u.nx).forEach(u=>allow(u).forEach(i=>{const r=S.q[i];if(r){n++;ok+=r.l/2}}));return ok/n*100},gapp=s=>S.g[SU.indexOf(s)]-nowp(s);
 const cleared=u=>!!S.u[u.id]?.cl;
 // 次の単元：終わっていない単元を続ける（3回で一度はなれる）→ 目標との差が大きい教科、下の学年、学校で習っている所から
-function nextu(){const us=UNITS.filter(u=>!u.px&&(passed()&&univ()||!u.nx)&&allow(u).some(i=>Q[i].q[0]!=='e')),cu=us.find(u=>u.id===S.cu);if(cu&&!cleared(cu)&&(S.u[cu.id]?.tr||0)<3)return cu;
+function nextu(){let us=UNITS.filter(u=>!u.px&&(passed()&&univ()||!u.nx)&&allow(u).some(i=>Q[i].q[0]!=='e'));if(!us.length)us=UNITS.filter(u=>!u.nx);const cu=us.find(u=>u.id===S.cu);if(cu&&!cleared(cu)&&(S.u[cu.id]?.tr||0)<3)return cu;
   const sc=u=>{const x=S.u[u.id]||{},m=Math.min(...allow(u).map(lv));return gapp(u.s)+(cleared(u)?-200+Math.min(60,(pd(day())-pd(x.cl))/864e5):0)-m*8+(S.sc[u.s]===u.id?25:0)-(cu?.s===u.s?30:0)-(x.hold>day()?150:0)+(1-skp(u))*20};
   const u=[...us].sort((a,b)=>sc(b)-sc(a))[0];if(cu&&!cleared(cu)&&cu!==u)S.u[cu.id]={...S.u[cu.id],tr:0,hold:day(5)};S.cu=u.id;if(cleared(u))S.u[u.id]={...S.u[u.id],cl:0,tr:0};return u}
 function tdy(){const key=[day(),E(),cap(),pref(),'3'].join('|');if(S.td?.key!==key){const p_=plan(),w=new Date().getDay(),fi=inFinal()?tasks(nowW()).slice(-W()[nowW()][4].length).find(([k])=>!S.t[k]):null,rl=skills().find(x=>x.k==='英語の読解');
@@ -668,7 +672,7 @@ const same=(a,b)=>{let x=mcan(norm(a)),y=mcan(norm(b));if(/[a-z]{2}/.test(y))ret
   if(x!==y&&/[π√]/.test(y)){const z=x.replace(/(cm|mm|km|m|g|kg|度|°)(\^[23])?$/,'');if(z===y)return true}
   return x===y};
 const words=s=>(s.match(/[A-Za-z0-9]+(?:['’\-][A-Za-z0-9]+)*/g)||[]).length;
-function ask(){if(!R||R.i>=R.ids.length)return ask0();const k_=R.ids[R.i],x=Q[k_];R.tk??={};const tl=R.tk[k_]?[]:tfind(x.q[1],x.u.s).filter(tdue).slice(0,2);if(!tl.length)return ask0();R.tk[k_]=1;
+function ask(){if(!R||R.i>=R.ids.length)return ask0();const k_=R.ids[R.i],x=Q[k_];R.tk??={};const tl=R.tk[k_]||R.ntk?[]:tfind(x.q[1],x.u.s).filter(tdue).slice(0,2);if(!tl.length)return ask0();R.tk[k_]=1;
   const P=$('play');scrollTo(0,0);P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:quit}),el('span',{className:'sm',textContent:`${R.i+1}/${R.ids.length}`})),el('p',{className:'sm',style:'margin-top:10px',textContent:'この問題に出てくる言葉を、先に確かめよう'}),el('p',{className:'qq',innerHTML:F(x.q[1])}),tchk(tl,ask0))}
 function ask0(){
   const P=$('play');scrollTo(0,0);if(NT?.half)nclose();if(R.i>=R.ids.length)return end();
@@ -1075,7 +1079,7 @@ async function wkget(ts){ts=[...new Set(ts)].filter(t=>t&&!(t in WK)).slice(0,50
 // 読んでいる所に出てきた物の写真
 function photo(ps){const b=el('div',{className:'sc_',hidden:true}),put=()=>{const x=ps.find(x=>WK[x[1]]);if(!x||b.firstChild)return;const w=WK[x[1]];b.append(el('img',{alt:x[0],src:w.s,onload(){b.hidden=false}}),el('span',{textContent:x[0]}),el('a',{href:'https://en.wikipedia.org/wiki/File:'+encodeURIComponent(w.f),target:'_blank',rel:'noopener',textContent:'写真：Wikipedia'}))};put();if(!b.firstChild)wkget(ps.map(x=>x[1])).then(put);return b}
 // いろいろな単元から、その場で作る10問
-const more10=()=>{if(R?.ad)mxrec();const N=nmx(),U=shuf(UNITS.filter(u=>!u.px&&!u.nx&&GEN[u.id]&&allow(u).length)),ids=[];for(let i=0;ids.length<N&&i<60;i++){const g=gq_(U[i%U.length],-1);if(g&&!ids.some(x=>Q[x].q[1]===Q[g].q[1]))ids.push(g)}begin(ids,`もう${N}問`,{ad:1,t0:Date.now()})};
+const more10=()=>{if(R?.ad)mxrec();const N=nmx(),U=shuf(UNITS.filter(u=>!u.px&&!u.nx&&GEN[u.id]&&allow(u).length)),ids=[];for(let i=0;U.length&&ids.length<N&&i<60;i++){const g=gq_(U[i%U.length],-1);if(g&&!ids.some(x=>Q[x].q[1]===Q[g].q[1]))ids.push(g)}begin(ids.length?ids:pick(N),`もう${N}問`,{ad:1,t0:Date.now()})};
 // ---- もっと ----
 function more(){$('mnl').replaceChildren(...[['books','持っているテキスト',S.bo.length?S.bo.length+'冊':''],['miss','まちがい直し',mdue().length?mdue().length+'問':''],['note','計算ノート',''],['drill','教科ごとの練習',''],['chal',exn()+'にチャレンジ',''],['test','テストの記録',''],['road','目標と達成度',''],['plan','設定',''],['teach','先生用',''],['form','公式の読みかえ（学校の書き方）',''],['about','このアプリについて（記録の扱い）',''],['terms','利用規約','']].map(([k,t,w])=>el('li',{},el('a',{href:'#'+k},t,el('span',{className:'sm',textContent:w})))))}
 // ---- 学校で習ったことの復習 ----
@@ -1083,7 +1087,7 @@ let scs='数学';function sch(){const g=Math.min(3,Math.max(1,grade())),l=UNITS.
   $('sc-u').replaceChildren(...l.map(u=>el('li',{},el('button',{type:'button',onclick(){const se=scE(u.t);S.l.push(se);S.sc[scs]=u.id;save();const a=gq(u,g).filter(i=>Q[i].q[0]!=='e').sort((x,y)=>(S.q[x]?.l===2)-(S.q[y]?.l===2)).slice(0,2),x=gq_(u,-1);begin([...a,...(x?[x]:[])],'学校の復習 '+u.s+' '+u.t,{sch:se.id})}},el('b',{textContent:u.t}),el('span',{className:'sm',style:'grid-column:auto',textContent:'3問'})))))}
 $('sc-f').onsubmit=e=>{e.preventDefault();const m=$('sc-t').value.trim();if(!m){$('sc-e').textContent='ひとことだけ書こう。';return}S.l.push(scE(m));$('sc-t').value='';save();$('sc-e').replaceChildren('記録したよ。',el('a',{href:'#log',textContent:'先生に送る'}),'　',el('a',{href:'#today',textContent:'今日の学習内容へ'}))};$('sc-n').onclick=()=>{tdy().ns=1;save();gohash('today')};
 // ---- 持っているテキスト。目次の写真から、単元のページをさがす ----
-let BE=null;function books(){$('bo-l').hidden=!!BE;$('bo-tx').replaceChildren(txbox());$('bo-f').hidden=!BE;$('wb-m').value=S.wb.m;$('wb-n').value=S.wb.n;$('wb-q').value=rq_();if(BE)return bform();$('bo-u').replaceChildren(...S.bo.map(b=>el('li',{},el('a',{href:'#books',onclick(e){e.preventDefault();BE=structuredClone(b);BE.ocr=b.oc||'';books();scrollTo(0,0)}},b.n,el('span',{className:'sm',textContent:b.s+(bkkind(b)==='n'?'・順番に進める'+(bnx(b)?`（次は p.${bnx(b)}）`:''):Object.keys(b.p).length?`・${Object.keys(b.p).length}単元`:'')})))))}
+let BE=null;function books(){$('bo-l').hidden=!!BE;$('bo-tx').replaceChildren(txbox());$('bo-f').hidden=!BE;$('wb-m').value=S.wb.m;$('wb-n').value=S.wb.n;$('wb-q').value=rq_();if(BE)return bform();$('bo-u').replaceChildren(...S.bo.map(b=>el('li',{},el('a',{href:'#books',onclick(e){e.preventDefault();BE=structuredClone(b);BE.ocr=b.oc||'';books();scrollTo(0,0)}},b.n,el('span',{className:'sm',textContent:b.s+(bkkind(b)==='n'?'・順番に進める'+(bnx(b)?`（次は p.${bnx(b)}）`:''):Object.keys(b.p||{}).length?`・${Object.keys(b.p||{}).length}単元`:'')})))))}
 const bus=()=>UNITS.filter(u=>!u.nx&&!u.px&&($('bo-s').value==='5教科'||u.s===$('bo-s').value));
 function bform(){$('bo-h').textContent=BE.id?'テキストを直す':'テキストを追加';$('bo-d').hidden=!BE.id;$('bo-n').value=BE.n||'';$('bo-s').value=BE.s||'数学';BE.k??=BE.id?bkkind(BE):'u';$('bo-k').value=BE.k;$('bo-tp').value=BE.tp||'';setTimeout(bvis);$('bo-e').textContent='';$('bo-m').textContent='単元のページが自動で入るよ。';bgrid()}
 function bgrid0(){$('bo-g').replaceChildren(...bus().map(u=>{const i=el('input',{inputMode:'numeric',value:BE.p[u.id]||'',placeholder:'ページ',onchange(){const n=+this.value.normalize('NFKC').replace(/\D/g,'');if(n)BE.p[u.id]=n;else delete BE.p[u.id];this.value=n||''}});i.setAttribute('aria-label',u.t+'のページ');return el('div',{className:'bkr'},el('span',{textContent:($('bo-s').value==='5教科'?u.s+' ':'')+u.t}),i)}))}
@@ -1102,7 +1106,7 @@ let TS=null;function tin(s){try{const o=u64(s);if(o?.v!==1||!Array.isArray(o.s))
 function teach(){const T=$('tch'),all=Object.values(S.tc||{}).map(l=>l.at(-1)).filter(Boolean),o=TS||all.sort((a,b)=>a.d<b.d?1:-1)[0];if(!o){T.replaceChildren(el('h2',{textContent:'先生用'}),el('p',{style:'margin-top:10px',textContent:'生徒からLINEで届いた文の、いちばん下のリンクを開くと、ここに分析が出ます。'}),...(S.c?[el('button',{className:'b go',style:'margin-top:16px',textContent:'この端末の記録で見てみる',onclick(){TS=snap();teach()}})]:[]));return}
   const h_=(S.tc?.[o.i]||[]).filter(x=>x.d<o.d).at(-1),pv=h_?[h_.d,h_.s.map(x=>x[0])]:o.b?.[0]&&o.b[0][0]<o.d?o.b[0]:null,sk=SKL.map((k,i)=>({k,p:o.s[i]?.[0]||0,n:o.s[i]?.[1]||0,q:pv?.[1]?.[i]})),kn_=sk.filter(x=>x.n>=3),wk=[...kn_].sort((a,b)=>a.p-b.p).filter(x=>x.p<75).slice(0,3),H=t=>el('h3',{className:'sj',textContent:t}),mu=[...new Set((o.m||[]).filter(i=>Q[i]).map(i=>Q[i].u.id))].map(un),r=(o.r||[]).filter(x=>x[2]),lr=r.at(-1);
   const gp=o.t?SU.map((s,i)=>o.t[1][i]==null?null:[s,Math.round(o.t[1][i]/o.t[2]*100),o.g[i]]).filter(Boolean).sort((a,b)=>(b[2]-b[1])-(a[2]-a[1])):[],adv=[];
-  if(gp[0]&&gp[0][2]>gp[0][1])adv.push(`点の差がいちばん大きいのは${gp[0][0]}（あと${gp[0][2]-gp[0][1]}点）。授業の時間を多めに。`);wk.slice(0,2).forEach(x=>adv.push(`「${x.k}」が弱め（${x.p}%）。`+(mu.find(u=>SKM[u.id]===x.k)?`「${mu.find(u=>SKM[u.id]===x.k).t}」から。`:'')));
+  if(gp[0]&&gp[0][2]>gp[0][1])adv.push(`点の差がいちばん大きいのは${gp[0][0]}（あと${gp[0][2]-gp[0][1]}点）。授業の時間を多めに。`);wk.slice(0,2).forEach(x=>{const f=mu.find(u=>u&&SKM[u.id]===x.k);adv.push(`「${x.k}」が弱め（${x.p}%）。`+(f?`「${f.t}」から。`:''))});
   if(lr){const q=(o.q||[]).filter(x=>x[0]===lr[1]).at(-1),slow=lr[5]?lr[2]<80:lr[2]<230;if(q&&q[1]/q[2]<.67)adv.push(slow||lr[4]>=3?`音読「${lr[1]}」は、止まりやすく内容もつかめていない。意味のかたまりで区切る練習を。`:`音読「${lr[1]}」は読めているが、内容の正解が少ない。1文ごとに意味を言わせてみる。`);else if(slow||lr[4]>=3)adv.push(`音読「${lr[1]}」は、ゆっくり（止まった所${lr[4]}回）${q?'だが、内容はつかめている':''}。同じ文のくり返しで速さをつける。`)}
   if(o.a<5)adv.push(`2週間で動いた日は${o.a}日。量より、毎日ひらくことを優先。`);if(!adv.length)adv.push('大きな弱点はまだ見えません。このまま続けてOK。');
   T.replaceChildren(el('h2',{textContent:(o.n?o.n+'さん':'生徒')+'の分析'}),el('p',{className:'sm',textContent:o.st&&o.st!=='j'?`${md(o.d)}・${o.x}・2週間で${o.a}日`:`${md(o.d)}・${o.x}・目標${o.g.reduce((a,b)=>a+b)}点・2週間で${o.a}日`}),...(o.hg?.length?[el('h3',{className:'sj',textContent:'目標'}),el('ul',{className:'steps'},...o.hg.map(x=>el('li',{textContent:String(x).slice(0,200)})))]:[]),
@@ -1185,7 +1189,7 @@ function bhelp(){$('bo-hp').replaceChildren(el('details',{className:'bcl'},el('s
   el('li',{textContent:'ページを手で書く。単元の最初のページだけでOK。'}),
   el('li',{textContent:'問題集がまざっている・目次がない本は、空けたまま保存してOK。記録したページから「続き」を出すよ。'})),
   el('p',{className:'sm',textContent:'目次をとり直すときのコツ：明るい所で、真上から、1ページずつ。右はしのページの数字まで写るように。4枚まで一度に選べるよ。'})))}
-function bgrid(){const f5=$('bo-s').value==='5教科';$('bo-g').replaceChildren(...bus().map(u=>{const i=el('input',{inputMode:'numeric',value:BE.p[u.id]||'',placeholder:'ページ',onchange(){const n=+this.value.normalize('NFKC').replace(/\D/g,'');if(n)BE.p[u.id]=n;else delete BE.p[u.id];this.value=n||'';bcl()}});i.setAttribute('aria-label',u.t+'のページ');
+function bgrid(){BE.p??={};const f5=$('bo-s').value==='5教科';$('bo-g').replaceChildren(...bus().map(u=>{const i=el('input',{inputMode:'numeric',value:BE.p[u.id]||'',placeholder:'ページ',onchange(){const n=+this.value.normalize('NFKC').replace(/\D/g,'');if(n)BE.p[u.id]=n;else delete BE.p[u.id];this.value=n||'';bcl()}});i.setAttribute('aria-label',u.t+'のページ');
   const c=el('button',{type:'button',className:'b bph',textContent:'写真',onclick(){BE.cu=u.id;$('bo-q').click()}});c.setAttribute('aria-label',u.t+'の最初のページを写真でとる');return el('div',{className:'bkr bk3'},el('span',{textContent:(f5?u.s+' ':'')+u.t}),i,c)}));bcl();bhelp()}
 $('bo-q').onchange=async function(){const f=this.files[0];this.value='';const me=BE,u=me?.cu&&un(me.cu);if(!f||!u)return;const m=$('bo-m');m.textContent=`「${u.t}」のページを読み取り中…`;
   try{const w=await ocs();await w.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:''});const r=await w.recognize(new Blob([await shrink(f)],{type:'image/jpeg'}));if(BE!==me)return;
@@ -1615,7 +1619,7 @@ function stg(){const P=$('stg');
       el('div',{className:'ul',style:'display:grid;gap:8px'},...av.filter(u=>u.s===SSJ).sort((a,b)=>b.g-a.g).map(u=>{const d=sdone(u);return el('button',{className:'b op',style:'text-align:left',onclick(){sbegin(sids(u),u.s+' '+u.t,{su:u.id})}},el('b',{textContent:u.t}),el('span',{className:'sm',textContent:`${SG[S.st][u.g-1]}　${d===u.q.length?'できた！':`できた ${d}／${u.q.length}`}`}))}))]
      :[el('p',{style:'margin:14px 0',textContent:'この学年の問題は、いま作っているところ。'})]),
     el('p',{className:'sm',style:'margin-top:18px',textContent:'問題は少しずつふやしていくよ。'}),
-    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/24 01:39'}));bkshow('stage')}
+    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/24 02:14'}));bkshow('stage')}
 function stend(){mxrec();const v=Object.values(R.res),n=v.length,ok=v.filter(x=>x===2).length,b=R;
   $('play').replaceChildren(el('h2',{textContent:'おつかれさま',style:'margin-top:20px'}),el('p',{style:'font-size:20px;margin:10px 0'},el('b',{textContent:`${n}問中 ${ok}問`,style:'font-size:34px;color:var(--pur)'}),' 一回でできた'),el('p',{style:'margin:6px 0 0',textContent:n-ok?`まちがえた${n-ok}問は、明日もう一度出るよ。そのとき思い出せたら、覚えた証拠。`:'全部できた！ この調子でいこう。'}),...(praise()?[el('p',{className:'sm',textContent:praise()})]:[]),
     el('div',{style:'display:grid;gap:10px;margin-top:22px'},...(b.su?[el('button',{className:'b m go',textContent:'もう一度',onclick(){const u=SUN[S.st].find(x=>x.id===b.su);sbegin(sids(u),b.name,{su:u.id})}})]:[]),el('button',{className:'b go',textContent:'もどる',onclick:quit})))}
@@ -1697,7 +1701,7 @@ function ssetup(P){const ni=el('input',{value:S.snm||'',maxLength:20,autocomplet
     el('h3',{style:'margin-top:18px',textContent:'見やすさ'}),axbox(),el('h3',{style:'margin-top:18px',textContent:'色'}),thpick(),
     ...(SSET?[]:[tosline()]),
     el('button',{type:'button',className:'b m go',style:'margin-top:18px',textContent:SSET?'もどる':'はじめる',onclick(){S.sg[S.st]=sgr();S.ssu[S.st]=1;save();SSET=0;HGF=null;stg();scrollTo(0,0)}}),
-    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/24 01:39'}))}
+    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/24 02:14'}))}
 
 // ---- 利用規約への同意の案内。運営者・連絡先は TOS_OP / TOS_MAIL に入れると規約に出る ----
 const TOS_OP='',TOS_MAIL='';
@@ -1964,7 +1968,7 @@ function ybtn(t,u,k){if(!ybox(t,u,k))return '';
 // ---- 生徒の声から：英語は発音を聞ける・解き方の練習は合う問題だけ ----
 const MKW={q1:/方程式|の解|移項|人数/,q2:/比例/,q3:/連立|x=○,y=○/,q4:/通る|直線の式/,q5:/交点/,q7:/確率|さいころ|玉|くじ/,q8:/四分位/,q9:/説明|証明|いつも/,q14:/濃度|食塩/,q15:/抵抗|電流|電圧|オーム|電力/,q18:/\b(do|does|did|don't|doesn't|didn't)\b|否定|疑問/i};
 function mofq(x){const t=String(x.q[1])+' '+String(x.q[4]||x.q[3]||'');return mof(x.u).filter(m=>!MKW[m.id]||MKW[m.id].test(t))}
-function ensay(body,u){if(u?.s!=='英語'||!('speechSynthesis'in window))return[];const t=String(body).replace(/<[^>]+>/g,' ').match(/[A-Za-z][A-Za-z' ]*(?:[−–-]\s*[A-Za-z][A-Za-z' ]*)*[.!?]?/g);if(!t)return[];const s=t.map(x=>x.replace(/\s*[−–-]\s*/g,', ').trim()).filter(x=>x.length>1).join('. ');if(!s)return[];return[el('button',{type:'button',className:'b',style:'margin-top:6px',textContent:'🔊 英語の発音を聞く',onclick(){say(s)}})]}
+function ensay(body,u){if(u?.s!=='英語'||!('speechSynthesis'in window))return[];const t=String(body).replace(/<[^>]+>/g,' ').split(/(?<=[。．])/).filter(x=>!/書かない|ではない|まちがい|誤り|×|NG/.test(x)).join(' ').match(/[A-Za-z][A-Za-z' ]*(?:[−–-]\s*[A-Za-z][A-Za-z' ]*)*[.!?]?/g);if(!t)return[];const s=t.map(x=>x.replace(/\s*[−–-]\s*/g,', ').trim()).filter(x=>x.length>1).join('. ');if(!s)return[];return[el('button',{type:'button',className:'b',style:'margin-top:6px',textContent:'🔊 英語の発音を聞く',onclick(){say(s)}})]}
 // ---- 先生のNotionへ自動で届ける（1人1日1行。閉じるたび・5分ごとに上書き） ----
 function nsdata(){const d=day(),D_=S.l.filter(e=>e.d===d);let sv=0,ok=0;for(const e of D_)if(e.k==='drill'&&e.r){const v=Object.values(e.r);sv+=v.length;ok+=v.filter(x=>x===2).length}
   let td='';if(S.st==='j'&&S.c){try{const sp=steps().filter(s=>s.g==='d');td=`${sp.filter(s=>s.ok).length}/${sp.length}`}catch{}}
@@ -1974,14 +1978,24 @@ function nssend(){if(!S.ns?.u||!navigator.onLine)return;const x=nsdata();if(!x.t
   try{fetch(S.ns.u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...x,key:S.ns.k}),keepalive:true}).then(()=>{S.ns.h=h;S.ns.t=Date.now();save()}).catch(()=>{})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)nssend()});
 setInterval(()=>{if(!document.hidden)nssend()},300000);setTimeout(nssend,4000);
-// 先生から届いたリンク（#ns=…）を開くと、自動で届くようになる
-(()=>{const m=location.hash.match(/^#ns=([A-Za-z0-9_-]+)/);if(!m)return;try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));if(o.u&&/^https:\/\/script\.google\.com\//.test(o.u)){S.ns={u:o.u,k:o.k||''};save();history.replaceState(null,'',location.pathname+'#today');setTimeout(()=>alert('先生に、今日の記録が自動で届くようになったよ。LINEで送らなくてOK。'),300)}}catch{}})();
+// 先生から届いたリンク（#ns=…）を開くと、送る内容と送り先を見せて、「はい」のときだけ始める
+const NSWHAT='名前（ニックネーム）、日付、「今日やること」のできた数、解いた問題の数と正解の数、アプリを使った時間、その日の記録の文（何をやったか・メモ）';
+function nsask(o){const ov=el('div',{style:'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px'}),bx=el('div',{className:'panel',style:'background:var(--bg,#fff);color:var(--ink,inherit);border-radius:14px;padding:18px;max-width:420px;max-height:90vh;overflow:auto'});
+  const close=()=>ov.remove();
+  bx.append(el('h2',{textContent:'先生に自動で記録を送る？'}),el('p',{textContent:'「はい」を押すと、このアプリは毎日、先生のNotion（先生が用意した、Googleのしくみ経由の受け取り先）に、つぎの内容を自動で送ります。'}),el('p',{style:'font-weight:700',textContent:NSWHAT}),el('p',{className:'sm',textContent:'写真・録音・計算ノート・書いた答えの文は送りません。送るのは、アプリを閉じたときと、開いている間の5分ごとです。「もっと」→「設定」でいつでも止められます。'}),
+    el('div',{className:'row',style:'margin-top:12px'},el('button',{type:'button',className:'b m',textContent:'はい、送る',onclick(){S.ns={u:o.u,k:o.k||'',on:day()};save();close();try{if(S.st==='j')today()}catch{}}}),el('button',{type:'button',className:'b',textContent:'いいえ',onclick:close})));
+  ov.append(bx);document.body.append(ov)}
+function nscheck(){const m=location.hash.match(/^#ns=([A-Za-z0-9_-]+)/);if(!m)return;try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));history.replaceState(null,'',location.pathname+'#today');if(o.u&&/^https:\/\/script\.google\.com\//.test(o.u))setTimeout(()=>nsask(o),500)}catch{}}
+nscheck();addEventListener('hashchange',nscheck);
+// 設定に「先生への自動送信」と「止める」
+function nsrow(){const w=el('div',{className:'nsr',style:'margin-top:16px'});if(S.ns?.u)w.append(el('p',{},el('b',{textContent:'先生への自動送信：オン'})),el('p',{className:'sm',textContent:'送る内容：'+NSWHAT+'。'}),el('button',{type:'button',className:'b',textContent:'自動送信を止める',onclick(){delete S.ns;save();w.replaceWith(nsrow());try{if(S.st==='j')today()}catch{}}}));else w.append(el('p',{className:'sm',textContent:'先生への自動送信：オフ（先生から届いたリンクを開くと、オンにできます）'}));return w}
+{const _axb=axbox;axbox=function(){const b=_axb();b.append(nsrow());return b}}
 // 先生用：受け取りURLから、生徒に送るリンクを作る（#nsmk を開く）
 (()=>{if(location.hash!=='#nsmk')return;setTimeout(()=>{const u=prompt('Apps Script の「ウェブアプリ」のURLを貼ってね');if(!u)return;const k=prompt('合言葉（KEY）を入れてね')||'';const b=btoa(unescape(encodeURIComponent(JSON.stringify({u:u.trim(),k:k.trim()})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');const l=location.origin+location.pathname+'#ns='+b;try{navigator.clipboard.writeText(l)}catch{}prompt('このリンクを生徒にLINEで送ってね（コピーしたよ）',l);history.replaceState(null,'',location.pathname+'#today')},400)})();
 // ---- 生徒目線の見直し（12/24） ----
 // 点数・偏差値・あと○点は、生徒が「見る」をオンにしたときだけ出す
-const HSX=/あと\s*\d+\s*(日|点)|偏差値|目標\s*\d+\s*点|[A-E]判定|\d+\s*位/;
-function hsmark(){if(S.ax?.sc)return;document.getElementById('dc1')?.classList.add('sx');const W=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=W.nextNode()){const p=n.parentElement;if(!p||p.closest('#play,input,textarea,.sx,.axb,#v-teach,#v-about,#v-form,#v-log,#v-terms'))continue;const t=p.textContent;if(t.length<80&&HSX.test(t))p.classList.add('sx')}}
+const HSX=/あと\s*\d+\s*点|偏差値|目標\s*\d+\s*点|[A-E]判定|\d+\s*位/;
+function hsmark(){if(S.ax?.sc)return;document.getElementById('dc1')?.classList.add('sx');for(const th of document.querySelectorAll('table th')){if(th.classList.contains('sx')||!/偏差値|順位/.test(th.textContent))continue;const tb=th.closest('table'),ix=[...th.parentElement.children].indexOf(th);for(const tr of tb.rows)tr.cells[ix]?.classList.add('sx')}const W=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=W.nextNode()){const p=n.parentElement;if(!p||p.closest('#play,input,textarea,table,label,.sx,.axb,#v-teach,#v-about,#v-form,#v-log,#v-terms,#v-plan'))continue;const t=p.textContent;if(t.length<80&&HSX.test(t))p.classList.add('sx')}}
 new MutationObserver(()=>{clearTimeout(hsmark.t);hsmark.t=setTimeout(hsmark,60)}).observe(document.body,{childList:true,subtree:true});
 // つづけた日数と、昨日とのくらべ
 function act_(d){return (S.d[d]?.n||0)>0||S.l.some(e=>e.d===d)}
@@ -1998,7 +2012,8 @@ const IIS=['学校から帰ったら','夕ごはんのあと','おふろのあ�
 function iibox(){const w=el('div',{id:'iib',style:'margin:4px 0 14px'});if(S.ii&&!iibox.e){w.append(el('span',{className:'sm',textContent:'やる時間：'+S.ii+'　'}),el('button',{type:'button',className:'lk',textContent:'かえる',onclick(){iibox.e=1;today()}}));return w}
   w.append(el('p',{className:'sm',style:'margin:0 0 6px',textContent:'いつやる？ 決めておくと、つづけやすいよ'}),el('div',{className:'row'},...IIS.map(t=>el('button',{type:'button',className:'b',textContent:t,onclick(){S.ii=t;iibox.e=0;save();today()}}))));return w}
 // はじめの一歩を小さく（1問だけ）
-function onebtn(show){let b=document.getElementById('one');if(!b){b=el('button',{id:'one',type:'button',className:'b go',style:'margin-top:10px',textContent:'まず1問だけやる',onclick(){begin(pick(1),'1問だけ',{mx:0})}});document.getElementById('start').after(b)}b.hidden=!show}
+function onebtn(show){let b=document.getElementById('one');if(!b){b=el('button',{id:'one',type:'button',className:'b go',style:'margin-top:10px',textContent:'まず1問だけやる',onclick(){begin(pick(1),'1問だけ',{mx:0,ntk:1})}});document.getElementById('start').after(b)}b.hidden=!show}
+(()=>{const s=document.createElement('style');s.textContent='#pt,pre{white-space:pre-wrap;overflow-wrap:anywhere}.go{max-width:100%;box-sizing:border-box}.b{overflow-wrap:anywhere}.ar>.go{width:auto;flex:1 1 auto;min-width:0}';document.head.append(s)})();
 const V={plan:cfg,today,read,log,test,drill:units,more,sch,books,chal,teach,miss,note:nlist,kata(){$('kx').replaceChildren();kd()},road(){today();road()},real:reals,next,tq:tqv,about:()=>{},form:fmv,stage:stg,terms:()=>{}};
 const TB={plan:'more',miss:'more',note:'more',read:'more',kata:'more',real:'more',test:'log',next:'more',drill:'more',road:'more',books:'more',teach:'more',chal:'more',sch:'today'},SB={log:[['log','勉強'],['test','テスト']]};
 function route(){if(R){R=null;$('play').hidden=true;$('home').hidden=false}const h=location.hash.slice(1),v=h==='teach'||h.startsWith('t=')&&tin(h.slice(2))?'teach':h==='terms'?'terms':S.st!=='j'?(S.st&&['tq','log','about'].includes(h)?h:'stage'):!S.c?'plan':V[h]&&!(h==='next'&&!univ())?h:'today',tb=TB[v]||v;cv=v;document.querySelector('nav').hidden=S.st==='j'?!S.c:!S.st;{const mo=document.querySelector('nav a[href="#more"]');if(mo)mo.hidden=S.st!=='j';const o=$('l-s')?.options[0];if(o){o.text=o.value=S.st==='e'?'算数':'数学'}}if(v!=='plan')pc=null;if(v!=='kata'){krel();K.p=0}if(NT)nclose();if(v!=='read'){RC=null;rcoff()}if(v!=='miss'){MS=null;MF=null}if(v!=='read'&&RS){RS.halt?.();rstop();RS=null}
@@ -2006,7 +2021,7 @@ function route(){if(R){R=null;$('play').hidden=true;$('home').hidden=false}const
   const s=$('sub'),sb=v!=='plan'&&SB[tb]?.filter(x=>x[0]!=='next'||univ());s.hidden=true;if(sb?.length>1){s.hidden=false;s.replaceChildren(el('div',{className:'seg'},...sb.map(([k,t])=>{const a=el('a',{href:'#'+k,textContent:t});if(k===v)a.setAttribute('aria-current','page');return a})))}else if(v==='next'){s.hidden=false;s.replaceChildren(el('a',{href:'#road',className:'back',textContent:'‹ 目標にもどる'}))}else if((tb==='more'&&v!=='more'||v==='sch')&&S.c&&!RS&&!MS){s.hidden=false;s.replaceChildren(el('a',{href:v==='sch'?'#today':'#more',className:'back',textContent:'‹ もどる'}))}
   foc();V[v]();bdg();bkshow(v);scrollTo(0,0)}
 addEventListener('hashchange',route);document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)route()}));
-$('bk').onclick=()=>{const t=JSON.stringify(S);$('bkt').value=t;cp(t,$('bkm'));S.bkd=day();save()};
+$('bk').onclick=()=>{const t=JSON.stringify({...S,ns:undefined});$('bkt').value=t;cp(t,$('bkm'));S.bkd=day();save()};
 $('rs').onclick=()=>{try{const x=JSON.parse($('bkt').value);if(!x||typeof x.q!=='object'||!x.q||typeof x.d!=='object')throw 0;
   for(const k of['q','a','h','t','d','gk','u','sc'])S[k]=x[k]&&typeof x[k]==='object'?x[k]:{};if(Array.isArray(x.bo))S.bo=x.bo;if(x.wb?.m)S.wb=x.wb;if(x.me)S.me=x.me;delete S.td;S.l=Array.isArray(x.l)?x.l.filter(e=>e&&e.id&&e.d&&(e.k!=='drill'||e.r)&&(e.k!=='test'||okT(e))):[];S.g=okG(x.g)?x.g:[...PRE[440]];if(x.rd&&typeof x.rd==='object')S.rd=x.rd;if(Array.isArray(x.m))S.m=x.m.filter(m=>m&&m.id&&m.s&&Array.isArray(m.L));S.c=okC(x.c)?x.c:S.c;for(const k of['st','ssu','snm','sg','hg','tx','ax','th','thc','mxh','tk','tkd','mt','kx','bk0','bkd'])if(x[k]!=null&&typeof x[k]===typeof (S[k]??x[k]))S[k]=x[k];try{thset(S.th);axset()}catch{}setY();if(S.c?.hs?.length)getSC();for(const i in S.q)if(!Q[i])delete S.q[i];save();today();$('bkm').textContent='記録をもどしたよ。'}catch{$('bkm').textContent='読み取れなかった。コピーした文字を全部はってね。'}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...(R?{R}:{}),...(pc?{pc}:{})}));
