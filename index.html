@@ -45,7 +45,7 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 </style>
 <section id="v-plan" hidden><div class="w panel"><h2>学年と目標をえらぼう</h2><p class="sm" style="margin:6px 0 20px">あとで変えられるよ。</p>
 <h3>名前</h3><input id="p-nm" autocomplete="off" maxlength="20" placeholder="ニックネームでもOK" aria-label="名前" style="width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:10px"><p class="sm" style="margin:4px 0 26px"></p>
-<p class="sm" style="margin:0 0 10px">アプリの版：12/24 02:14</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
+<p class="sm" style="margin:0 0 10px">アプリの版：12/24 03:04</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
 <h3>志望校（3校まで）</h3><ol id="p-h" class="hl"></ol><p class="sm" id="p-hn" hidden>偏差値のめやすは、塾や模試の資料を見て入れてね。自分の模試の数字にも直せるよ。</p>
 <div id="p-s"><div class="sr"><select id="p-sp" aria-label="学校をさがす都道府県"></select><input id="p-q" autocomplete="off" placeholder="学校名でさがす（例：第一）" aria-label="学校名でさがす"></div><ul id="p-r" class="sl"></ul><p class="sm" id="p-rn" role="status"></p></div>
 <h3 style="margin-top:28px">5教科で、とりたい点</h3><div class="ops" id="p-t"></div><h3>高校のあと</h3><div class="ops" id="p-u"></div><h3>進み方</h3><div class="ops" id="p-a"></div>
@@ -164,7 +164,7 @@ body.hf #play{padding-bottom:60vh}
 <p>名前・勉強やテストの記録・写真・録音・計算ノートは、このスマホのブラウザの中だけに残ります。先生への自動送信をオンにしたとき以外、アプリが外に送ることはありません。</p>
 <p>先生に届くのは、自分で「先生に送る」を押して、LINEなどで送ったときです。</p>
 <h3>先生への自動送信（オンにしたときだけ）</h3>
-<p>先生から届いたリンクを開き、「はい、送る」を押したときだけ始まります。毎日、アプリを閉じたときと、開いている間の5分ごとに、名前（ニックネーム）、日付、「今日やること」のできた数、解いた問題の数と正解の数、アプリを使った時間、その日の記録の文（何をやったか・メモ）を送ります。写真・録音・計算ノート・書いた答えの文は送りません。</p>
+<p>先生から届いたリンクを開き、「はい、送る」を押したときだけ始まります。毎日、アプリを閉じたときと、開いている間の5分ごとに、名前（ニックネーム）、日付、「今日やること」のできた数、解いた問題の数と正解の数、アプリを使った時間、その日の記録の文（何をやったか・メモ）を送ります。テストの点数を記録した日は、各教科の点数・合計・目標との差・偏差値・順位（入れたとき）も届きます。写真・録音・計算ノート・書いた答えの文は送りません。</p>
 <p>送り先は、先生が用意したGoogleのしくみ（Google Apps Script）を通って、先生のNotionの表です。届いた記録は、先生のNotionに残ります。「もっと」→「設定」の「自動送信を止める」で、いつでも止められます。</p>
 <h3>外につながるとき</h3>
 <ul><li>アプリを開いたとき：アプリを置いているGitHubと、文字の書体のGoogle Fonts</li>
@@ -188,7 +188,7 @@ body.hf #play{padding-bottom:60vh}
 <li>問題と解説は確認していますが、まちがいがある場合があります。成績の向上や合格を約束するものではありません。</li>
 <li>記録は端末の中だけに保存されます。機種変更やデータの消去で消えることがあるので、ときどきバックアップをしてください。写真と録音は、バックアップで移せません。</li>
 <li>記録・写真・声の扱いは、<a href="#about">このアプリについて（記録の扱い）</a>に書いています。先生に送った記録や写真は、送った相手のところに残ります。</li>
-<li>先生への自動送信は、先生から届いたリンクを開いて「はい、送る」を押したときだけ始まります。送る内容（名前・日付・できた数・解いた問題と正解の数・使った時間・その日の記録の文）と送り先（先生が用意したGoogleのしくみを通った、先生のNotion）は、<a href="#about">このアプリについて</a>に書いています。設定からいつでも止められます。</li>
+<li>先生への自動送信は、先生から届いたリンクを開いて「はい、送る」を押したときだけ始まります。送る内容（名前・日付・できた数・解いた問題と正解の数・使った時間・その日の記録の文。テストを記録した日は点数・合計・目標との差・偏差値・順位も）と送り先（先生が用意したGoogleのしくみを通った、先生のNotion）は、<a href="#about">このアプリについて</a>に書いています。設定からいつでも止められます。</li>
 <li>テキストなどの写真は、自分の学習と先生への質問だけに使ってください。インターネットにのせたり、ほかの人に配ったりしないでください。人の顔や個人情報は写さないでください。</li>
 <li>アプリの問題や解説を、許可なく配ったり売ったりしないでください。</li>
 <li>アプリの内容やこの規約を変えたり、アプリを終わりにしたりすることがあります。大きな変更は、できるだけ前もってアプリの中でお知らせします。</li>
@@ -1619,7 +1619,7 @@ function stg(){const P=$('stg');
       el('div',{className:'ul',style:'display:grid;gap:8px'},...av.filter(u=>u.s===SSJ).sort((a,b)=>b.g-a.g).map(u=>{const d=sdone(u);return el('button',{className:'b op',style:'text-align:left',onclick(){sbegin(sids(u),u.s+' '+u.t,{su:u.id})}},el('b',{textContent:u.t}),el('span',{className:'sm',textContent:`${SG[S.st][u.g-1]}　${d===u.q.length?'できた！':`できた ${d}／${u.q.length}`}`}))}))]
      :[el('p',{style:'margin:14px 0',textContent:'この学年の問題は、いま作っているところ。'})]),
     el('p',{className:'sm',style:'margin-top:18px',textContent:'問題は少しずつふやしていくよ。'}),
-    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/24 02:14'}));bkshow('stage')}
+    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/24 03:04'}));bkshow('stage')}
 function stend(){mxrec();const v=Object.values(R.res),n=v.length,ok=v.filter(x=>x===2).length,b=R;
   $('play').replaceChildren(el('h2',{textContent:'おつかれさま',style:'margin-top:20px'}),el('p',{style:'font-size:20px;margin:10px 0'},el('b',{textContent:`${n}問中 ${ok}問`,style:'font-size:34px;color:var(--pur)'}),' 一回でできた'),el('p',{style:'margin:6px 0 0',textContent:n-ok?`まちがえた${n-ok}問は、明日もう一度出るよ。そのとき思い出せたら、覚えた証拠。`:'全部できた！ この調子でいこう。'}),...(praise()?[el('p',{className:'sm',textContent:praise()})]:[]),
     el('div',{style:'display:grid;gap:10px;margin-top:22px'},...(b.su?[el('button',{className:'b m go',textContent:'もう一度',onclick(){const u=SUN[S.st].find(x=>x.id===b.su);sbegin(sids(u),b.name,{su:u.id})}})]:[]),el('button',{className:'b go',textContent:'もどる',onclick:quit})))}
@@ -1701,7 +1701,7 @@ function ssetup(P){const ni=el('input',{value:S.snm||'',maxLength:20,autocomplet
     el('h3',{style:'margin-top:18px',textContent:'見やすさ'}),axbox(),el('h3',{style:'margin-top:18px',textContent:'色'}),thpick(),
     ...(SSET?[]:[tosline()]),
     el('button',{type:'button',className:'b m go',style:'margin-top:18px',textContent:SSET?'もどる':'はじめる',onclick(){S.sg[S.st]=sgr();S.ssu[S.st]=1;save();SSET=0;HGF=null;stg();scrollTo(0,0)}}),
-    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/24 02:14'}))}
+    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/24 03:04'}))}
 
 // ---- 利用規約への同意の案内。運営者・連絡先は TOS_OP / TOS_MAIL に入れると規約に出る ----
 const TOS_OP='',TOS_MAIL='';
@@ -1823,7 +1823,7 @@ function bkdue(){const b=S.bkd||S.bk0;return b&&Math.round((new Date(day()+'T00:
 let BKON=0,BKX=0;
 function bkshow(v){document.querySelector('.bkn')?.remove();if(BKX||!['today','stage'].includes(v)||R)return;if(bkdue()){BKON=1;S.bkn=S.bkd||S.bk0;save()}if(!BKON)return;const sec=v==='today'?document.querySelector('#v-today .panel'):$('stg');if(!sec)return;
   const m=el('p',{className:'sm',role:'status'}),box=el('div',{className:'bkn',role:'note'},el('b',{textContent:'記録をコピーしておこう'}),el('p',{textContent:'前のコピーから30日たったよ。スマホを変えたときも、続きからできるように。LINEなどに送っておけば安心。'}),
-    el('div',{className:'row',style:'margin-top:8px'},el('button',{type:'button',className:'b m',textContent:'今コピーする',onclick(){cp(JSON.stringify(S),m).then(ok=>{if(ok!==false){S.bkd=day();BKON=0;save();m.textContent='コピーしたよ。LINEなどにはって残しておいてね。'}})}}),el('button',{type:'button',className:'b',textContent:'あとで',onclick(){BKX=1;box.remove()}})),m);
+    el('div',{className:'row',style:'margin-top:8px'},el('button',{type:'button',className:'b m',textContent:'今コピーする',onclick(){cp(JSON.stringify({...S,ns:undefined}),m).then(ok=>{if(ok!==false){S.bkd=day();BKON=0;save();m.textContent='コピーしたよ。LINEなどにはって残しておいてね。'}})}}),el('button',{type:'button',className:'b',textContent:'あとで',onclick(){BKX=1;box.remove()}})),m);
   sec.prepend(box)}
 // ---- 基礎の解説の書きなおし（型：なぜそうなるかを言葉で1文 → 式や手順 → 覚え方・注意） ----
 // キーは問題のid（単元id-番号）。読みこみ時に、その問題の解説をこの文に置きかえる。
@@ -1979,7 +1979,7 @@ function nssend(){if(!S.ns?.u||!navigator.onLine)return;const x=nsdata();if(!x.t
 document.addEventListener('visibilitychange',()=>{if(document.hidden)nssend()});
 setInterval(()=>{if(!document.hidden)nssend()},300000);setTimeout(nssend,4000);
 // 先生から届いたリンク（#ns=…）を開くと、送る内容と送り先を見せて、「はい」のときだけ始める
-const NSWHAT='名前（ニックネーム）、日付、「今日やること」のできた数、解いた問題の数と正解の数、アプリを使った時間、その日の記録の文（何をやったか・メモ）';
+const NSWHAT='名前（ニックネーム）、日付、「今日やること」のできた数、解いた問題の数と正解の数、アプリを使った時間、その日の記録の文（何をやったか・メモ。テストの点数を記録した日は、各教科の点数・合計・目標との差・偏差値・順位も入ります）';
 function nsask(o){const ov=el('div',{style:'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px'}),bx=el('div',{className:'panel',style:'background:var(--bg,#fff);color:var(--ink,inherit);border-radius:14px;padding:18px;max-width:420px;max-height:90vh;overflow:auto'});
   const close=()=>ov.remove();
   bx.append(el('h2',{textContent:'先生に自動で記録を送る？'}),el('p',{textContent:'「はい」を押すと、このアプリは毎日、先生のNotion（先生が用意した、Googleのしくみ経由の受け取り先）に、つぎの内容を自動で送ります。'}),el('p',{style:'font-weight:700',textContent:NSWHAT}),el('p',{className:'sm',textContent:'写真・録音・計算ノート・書いた答えの文は送りません。送るのは、アプリを閉じたときと、開いている間の5分ごとです。「もっと」→「設定」でいつでも止められます。'}),
