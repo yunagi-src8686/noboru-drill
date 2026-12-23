@@ -45,7 +45,7 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 </style>
 <section id="v-plan" hidden><div class="w panel"><h2>学年と目標をえらぼう</h2><p class="sm" style="margin:6px 0 20px">あとで変えられるよ。</p>
 <h3>名前</h3><input id="p-nm" autocomplete="off" maxlength="20" placeholder="ニックネームでもOK" aria-label="名前" style="width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:10px"><p class="sm" style="margin:4px 0 26px"></p>
-<p class="sm" style="margin:0 0 10px">アプリの版：12/22 22:17</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
+<p class="sm" style="margin:0 0 10px">アプリの版：12/23 15:01</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
 <h3>志望校（3校まで）</h3><ol id="p-h" class="hl"></ol><p class="sm" id="p-hn" hidden>偏差値のめやすは、塾や模試の資料を見て入れてね。自分の模試の数字にも直せるよ。</p>
 <div id="p-s"><div class="sr"><select id="p-sp" aria-label="学校をさがす都道府県"></select><input id="p-q" autocomplete="off" placeholder="学校名でさがす（例：第一）" aria-label="学校名でさがす"></div><ul id="p-r" class="sl"></ul><p class="sm" id="p-rn" role="status"></p></div>
 <h3 style="margin-top:28px">5教科で、とりたい点</h3><div class="ops" id="p-t"></div><h3>高校のあと</h3><div class="ops" id="p-u"></div><h3>進み方</h3><div class="ops" id="p-a"></div>
@@ -677,7 +677,7 @@ function ask0(){
   P.replaceChildren(el('div',{className:'top'},el('button',{className:'b',textContent:'やめる',onclick:quit}),el('div',{className:'g'},bar),...(u.s==='数学'||u.s==='理科'||u.s==='算数'?[el('button',{className:'b',textContent:'計算',onclick(){nopen(null,1)}})]:[]),el('span',{className:'sm',textContent:`${R.i+1}/${R.ids.length}`})),
     el('p',{},el('span',{className:'lv',textContent:{c:'えらぶ',f:'短く答える',e:'説明する'}[k]}),el('span',{className:'sm',textContent:'　'+u.s+' '+u.t})));
   if(u.p){const d=el('details',{className:'psg',open:true});d.innerHTML='<summary>'+(u.pl||'英文')+'</summary>'+u.p;P.append(d)}
-  P.append(el('p',{className:'qq',innerHTML:F(q[1])}),...(/^[EH]\d/.test(u.id)?[]:tchips(q[1],u.s)));if(fig)P.append(el('div',{innerHTML:FIG[fig]()}));
+  P.append(el('p',{className:'qq',innerHTML:F(q[1])}),...(/^[EH]\d/.test(u.id)?[]:tchips(q[1],u.s)),ybtn(q[1],u));if(fig)P.append(el('div',{innerHTML:FIG[fig]()}));
   const act=el('div',{id:'act'});
   const fin=(ok,body)=>{mark(id,ok);R.res[id]??=ok;if(ok<2&&!R.ut&&!R.re.includes(id)&&k!=='e'){R.re.push(id);R.ids.push(id)}after(act,ok,body)};
   if(k==='c'){
@@ -1615,7 +1615,7 @@ function stg(){const P=$('stg');
       el('div',{className:'ul',style:'display:grid;gap:8px'},...av.filter(u=>u.s===SSJ).sort((a,b)=>b.g-a.g).map(u=>{const d=sdone(u);return el('button',{className:'b op',style:'text-align:left',onclick(){sbegin(sids(u),u.s+' '+u.t,{su:u.id})}},el('b',{textContent:u.t}),el('span',{className:'sm',textContent:`${SG[S.st][u.g-1]}　${d===u.q.length?'できた！':`できた ${d}／${u.q.length}`}`}))}))]
      :[el('p',{style:'margin:14px 0',textContent:'この学年の問題は、いま作っているところ。'})]),
     el('p',{className:'sm',style:'margin-top:18px',textContent:'問題は少しずつふやしていくよ。'}),
-    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 22:17'}));bkshow('stage')}
+    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/23 15:01'}));bkshow('stage')}
 function stend(){mxrec();const v=Object.values(R.res),n=v.length,ok=v.filter(x=>x===2).length,b=R;
   $('play').replaceChildren(el('h2',{textContent:'おつかれさま',style:'margin-top:20px'}),el('p',{style:'font-size:20px;margin:10px 0'},el('b',{textContent:`${n}問中 ${ok}問`,style:'font-size:34px;color:var(--pur)'}),' 一回でできた'),
     el('div',{style:'display:grid;gap:10px;margin-top:22px'},...(b.su?[el('button',{className:'b m go',textContent:'もう一度',onclick(){const u=SUN[S.st].find(x=>x.id===b.su);sbegin(sids(u),b.name,{su:u.id})}})]:[]),el('button',{className:'b go',textContent:'もどる',onclick:quit})))}
@@ -1697,7 +1697,7 @@ function ssetup(P){const ni=el('input',{value:S.snm||'',maxLength:20,autocomplet
     el('h3',{style:'margin-top:18px',textContent:'見やすさ'}),axbox(),el('h3',{style:'margin-top:18px',textContent:'色'}),thpick(),
     ...(SSET?[]:[tosline()]),
     el('button',{type:'button',className:'b m go',style:'margin-top:18px',textContent:SSET?'もどる':'はじめる',onclick(){S.sg[S.st]=sgr();S.ssu[S.st]=1;save();SSET=0;HGF=null;stg();scrollTo(0,0)}}),
-    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/22 22:17'}))}
+    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/23 15:01'}))}
 
 // ---- 利用規約への同意の案内。運営者・連絡先は TOS_OP / TOS_MAIL に入れると規約に出る ----
 const TOS_OP='',TOS_MAIL='';
@@ -1821,6 +1821,140 @@ function bkshow(v){document.querySelector('.bkn')?.remove();if(BKX||!['today','s
   const m=el('p',{className:'sm',role:'status'}),box=el('div',{className:'bkn',role:'note'},el('b',{textContent:'記録をコピーしておこう'}),el('p',{textContent:'前のコピーから30日たったよ。スマホを変えたときも、続きからできるように。LINEなどに送っておけば安心。'}),
     el('div',{className:'row',style:'margin-top:8px'},el('button',{type:'button',className:'b m',textContent:'今コピーする',onclick(){cp(JSON.stringify(S),m).then(ok=>{if(ok!==false){S.bkd=day();BKON=0;save();m.textContent='コピーしたよ。LINEなどにはって残しておいてね。'}})}}),el('button',{type:'button',className:'b',textContent:'あとで',onclick(){BKX=1;box.remove()}})),m);
   sec.prepend(box)}
+// ---- 基礎の解説の書きなおし（型：なぜそうなるかを言葉で1文 → 式や手順 → 覚え方・注意） ----
+// キーは問題のid（単元id-番号）。読みこみ時に、その問題の解説をこの文に置きかえる。
+const EXFIX={
+// 中学（式だけ・短すぎたもの）
+'m2-1':'食塩の重さ＝食塩水の重さ×濃度。x%は {x/100} 倍のこと。200×{x/100}＝2x（g）。',
+'r1-1':'オームの法則：抵抗＝電圧÷電流。6V÷2A＝3Ω。単位はオーム（Ω）。',
+'a2-0':'xの項を左、数を右へ移項する（符号が変わる）。5x−2x＝9＋3 で 3x＝12、x＝4。',
+'a3-2':'円柱の体積＝底面積×高さ。底面積は 3×3×π＝9π、9π×7＝63π（cm³）。',
+'a3-3':'球の体積＝{4/3}×π×半径³。{4/3}×π×27＝36π（cm³）。',
+'b1-0':'わり算は分数にして、数どうし・文字どうしで約分する。8÷2＝4、a²b÷ab＝a。答えは4a。',
+'k2-2':'「ない」に続く形は未然形。走る→走らない で、「ら」が入る。五段活用の動詞はア段の音になる。',
+'s2-3':'聖武天皇は、仏教の力で国を守ろうとして、奈良の東大寺に大仏をつくらせた。',
+'m1-1':'計算は、累乗 → かけ算・わり算 → たし算・ひき算の順。(−3)²＝9、9×2＝18、8÷(−4)＝−2。18−(−2)＝20。',
+'m3-2':'交点は、2つの式を同時に満たす点。x＋4＝−2x＋10 を解いて x＝2、y＝2＋4＝6。答えは(2, 6)。',
+'m4-1':'変化の割合＝yの増加量÷xの増加量。yは1から16へ15増え、xは3増えるので、15÷3＝5。',
+'m5-2':'n角形の内角の和は 180×(n−2)。六角形は 720度で、正六角形は6つの角が等しいので 720÷6＝120度。',
+'m6-0':'相似比が a：b なら、面積比は a²：b²、体積比は a³：b³。2³：3³＝8：27。',
+'a1-0':'(−2)³ は −2 を3回かけること。マイナスを3回かけるので答えはマイナス。(−2)×(−2)×(−2)＝−8。',
+'a2-1':'反比例は y＝{a/x}（xとyをかけると、いつも a）。a＝2×(−6)＝−12 なので y＝{−12/x}。',
+'a2-2':'比例は y＝ax。a＝−8÷4＝−2 で y＝−2x。x＝−3 を入れて y＝−2×(−3)＝6。',
+'a3-0':'おうぎ形の面積＝円の面積×{中心角/360}。円は 6×6×π＝36π、36π×{60/360}＝6π（cm²）。',
+// 小学 算数
+'E2a-1':'6のだんで、6×9＝54（ろっく ごじゅうし）。わからなければ 6×10＝60 から6をひく。',
+'E2a-2':'1こ4円が6こ分なので、かけ算。4×6＝24（円）。',
+'E2a-3':'1 m ＝ 100 cm。「センチ」は100こに分けた1つ分という意味。',
+'E2a-5':'1 L ＝ 10 dL。「デシ」は10こに分けた1つ分という意味。',
+'E3a-0':'わり算は、かけ算の九九を逆に使う。6×□＝24 となる□をさがすと 4。',
+'E3a-1':'9×□＝63 となる□をさがす。9のだんで 9×7＝63 なので 7。',
+'E3a-5':'1 km ＝ 1000 m。「キロ」は1000倍という意味。',
+'E4a-5':'12×□＝360 を考える。12×3＝36 なので、12×30＝360。答えは30。',
+'E6a-5':'x×6＝42 の x は、42を6でわった数。42÷6＝7。たしかめ：7×6＝42。',
+// 小学 国語
+'E2k-1':'「山」は「やま」と読む。山の形からできた漢字。音読みは「サン」（富士山など）。',
+'E2k-2':'「上」の反対は「下」。上下（じょうげ）のように、組みにして覚えよう。',
+'E2k-4':'木が2つで「林」、3つで「森」。木がふえるほど、木の多い所を表す。',
+'E2k-5':'「おおきい」は「大きい」。人が両手を広げた形からできた字。「太」は点がある別の字。',
+'E4k-1':'急ぐときほど、近道よりも安全で確かな道を通るほうが、結局は早く着く、という意味。',
+'E6k-1':'謙譲語は、自分の動作をへりくだって相手を高める言い方。「行く」は「参る」「うかがう」。ほかの3つは相手を高める尊敬語。',
+'E6k-2':'「拝見する」は「見る」の謙譲語。「拝」には、つつしんでする、という意味がある。',
+'E6k-4':'「賛成」は「よいと思って同意する」こと。反対の意味は「反対」。',
+'E6k-5':'俳句は「五・七・五」の17音で、季節を表す言葉（季語）を入れる。「五・七・五・七・七」は短歌。',
+// 小学 理科
+'E3r-0':'こん虫の体は、頭・むね・はらの3つに分かれている。あしは6本で、すべてむねについている。',
+'E3r-3':'日なたは日光が当たるので、地面があたたまる。日かげは日光が当たらず、つめたいまま。',
+'E4r-3':'満月は、太陽と反対の方向にある。だから夕方、太陽が西にしずむころ、東からのぼる。',
+'E4r-4':'夏の大三角は、ベガ・デネブ・アルタイルの3つ。シリウスは冬の夜空の星。',
+'E5r-3':'電磁石は、コイルのまき数を多くしたり、電流を大きくしたりすると強くなる。',
+'E6r-0':'ものが燃えるときは、空気中の酸素が使われる。酸素がなくなると火は消える。',
+'E6r-1':'石灰水は、二酸化炭素にふれると白くにごる。ものが燃えたあとの空気で確かめられる。',
+'E6r-4':'ヨウ素液は、でんぷんがあると青むらさき色になる。でんぷんを調べる薬。',
+'E6r-5':'心ぞうは、ポンプのように血液を全身に送り出す。肺は酸素をとり入れる所。',
+// 小学 社会
+'E3s-0':'「〒」はゆうびん局の地図記号。昔の役所「逓信省（ていしんしょう）」の「テ」からできた。',
+'E3s-1':'「文」は小・中学校の地図記号。「文字を学ぶ所」から。高校は「文」を○でかこむ。',
+'E3s-2':'地図は、ふつう上が北。方位記号がないときは、上が北と考える。',
+'E3s-3':'面積がいちばん大きいのは北海道。2番目の岩手県の約5倍もある。',
+'E3s-4':'茨城県の県庁所在地は水戸市。県庁がある市を、県庁所在地という。',
+'E5s-0':'日本でいちばん長い川は信濃川（約367km）。長野県から新潟県へ流れる。',
+'E5s-1':'東北地方や北陸は、夏に昼と夜の気温差が大きく、雪どけ水も多いので、米づくりがさかん。新潟県・秋田県などが有名。',
+'E5s-2':'中京工業地帯は、愛知県を中心に自動車工業がさかんで、工業の生産額が全国でいちばん多い。',
+'E5s-3':'日本の国土の約4分の3は山地。平地が少ないので、人は平野や盆地に多く住んでいる。',
+// 小学 歴史・英語
+'E6s-0':'聖徳太子は、仏教を広めようとして、奈良に法隆寺を建てた。世界でいちばん古い木の建物の一つ。',
+'E6s-1':'源頼朝は、平氏をたおしたあと、鎌倉に幕府を開いた。武士の政治のはじまり。',
+'E6s-2':'徳川家康は、1600年の関ヶ原の戦いに勝ち、1603年に江戸幕府を開いた。',
+'E6s-5':'国会は、衆議院と参議院の2つでできている（二院制）。法律や予算を決める。',
+'E5e-0':'「りんご」は apple。orange はオレンジ、banana はバナナ、grape はぶどう。',
+'E5e-1':'How are you? は「元気？」。I\'m fine, thank you.（元気です、ありがとう）と答える。',
+'E5e-2':'「月曜日」は Monday。Moon（月）の日、という意味。',
+// 小学 読み取り
+'E2y-1':'さいしょの文に「おじいさんと川へつりに行きました」とある。だれと、は「と」の前を見る。',
+'E2y-4':'「つれたのは、手のひらくらいの魚でした」とある。大きさは「くらい」の前を見る。',
+'E3y-0':'さいしょの文に「石の下や落ち葉の下など、しめった所にすんでいます」とある。',
+'E3y-3':'「やわらかいおなかを守ることができます」とある。かたいせなかが外に出て、おなかをかくす。',
+'E3y-4':'「そのふんは、土のえいようになります」とある。「その」は、すぐ前の「ふん」をさす。',
+'E4g-2':'6月のぼうの先は、60の目もりの所。だから60冊。',
+'E5o-0':'お知らせの題名に「〜カレーを作ろう〜」とある。いちばん大事なことは、題名に書かれることが多い。',
+'E5o-3':'定員のところに「申しこみが多いときは、くじびき」とある。',
+'E5o-4':'持ち物は「エプロン、三角きん、手ふきタオル」。包丁は書かれていない。',
+'E6d-3':'「交差点を西へ曲がって 100 m 進むと、左側にパン屋」とあるので、パン屋は交差点の西。',
+// 高校
+'H1t-1':'30°・60°・90° の直角三角形の辺の比は 1：√3：2。cos 60°＝となりの辺÷斜辺＝1/2。',
+'H1t-3':'単位円で、点の座標は (cos θ, sin θ)。半径1なので、三平方の定理から sin²θ＋cos²θ＝1。',
+'H1k-0':'古文の「いと」は「とても・たいへん」。打消と組むと「いと〜ず」で「それほど〜ない」。',
+'H1k-3':'助動詞「ず」は打消（〜ない）。「行かず」＝行かない。',
+'H1c-3':'0℃、1.013×10⁵ Pa（標準状態）では、どの気体も 1 mol で約 22.4 L になる。',
+'H1p-3':'地上で物を落とすと、1秒ごとに速さが約 9.8 m/s ずつ増える。これが重力加速度。',
+'H1b-1':'ミトコンドリアは、酸素を使って有機物を分解し、エネルギー（ATP）を取り出す。',
+'H1b-2':'葉緑体は、光のエネルギーで、二酸化炭素と水から有機物（デンプンなど）をつくる。',
+'H1b-3':'ATP は、生物の「エネルギーの通貨」。分解されるときに出すエネルギーで、体のはたらきを動かす。'
+};
+for(const k in EXFIX){const x=Q[k];if(!x)continue;const q=x.q,j=q[0]==='c'?4:q[0]==='f'?3:-1;if(j>0)q[j]=EXFIX[k]}
+// ---- 問題をよみとく（問題文の理解を助ける補助具） ----
+const YW=[
+[/入らない|でない|ではない|ないもの|ないのは|使わない|まちがって|正しくない|あてはまらない|ちがうもの/,'「〜ない」をさがす問題。正しいものではなく、あてはまらないものを1つ選ぶ。'],
+[/ずつ/,'「ずつ」＝どれも同じ数。1つ分 × いくつ分 で考える。'],
+[/あまり|あまる/,'「あまり」＝配ったあとに残った数。'],
+[/たりない|足りない/,'「たりない」＝あと少しで配れない数。'],
+[/以上/,'「以上」＝その数もふくむ（10以上 は 10、11、12…）。'],
+[/以下/,'「以下」＝その数もふくむ（10以下 は …9、10）。'],
+[/未満/,'「未満」＝その数はふくまない（10未満 は 9まで）。'],
+[/より(何|多い|少ない|大きい|小さい|長い|短い|高い|早い)|ちがい|差/,'「ちがい・差」＝大きいほうから小さいほうをひく。'],
+[/合計|全部で|あわせて|合わせて/,'「合計・あわせて」＝たし算でまとめる。'],
+[/平均/,'「平均」＝合計 ÷ 個数。'],
+[/何倍|倍/,'「何倍」＝くらべる量 ÷ もとにする量。'],
+[/割合|％|%|割/,'「割合」＝くらべる量 ÷ もとにする量。何の何％かを確かめる。'],
+[/速さ|時速|分速|秒速/,'速さ・時間・道のりは「道のり＝速さ×時間」。単位（時間・分）をそろえる。'],
+[/なぜ|理由|わけ/,'「なぜ」ときかれたら、答えは「〜から・〜ため」の形。本文の「から」「ため」をさがす。'],
+[/筆者|いちばん伝えたい|まとめ/,'筆者の考えは、さいごの段落や「〜のです」「〜でしょう」の文に書かれることが多い。'],
+[/すべて|全部選/,'「すべて」＝あてはまるものが2つ以上あるかもしれない。'],
+[/それぞれ/,'「それぞれ」＝1つずつ別々に答える。'],
+[/\(\s*\)|（\s*）|（　）|\( \)/,'（ ）に入るものを考える。前後の言葉とのつながりを見よう。']];
+const YFORM=[[/数字だけ/,'数字だけを書く（単位はいらない）'],[/○π/,'「36π」のように、πをつけた形'],[/漢字\s*(\d|[一二三四])\s*字/,m=>'漢字'+m[1]+'字で書く'],[/ひらがな/,'ひらがなで書く'],[/x=○,y=○/,'「x=2,y=3」の形'],[/\(x,y\)/,'「(2,6)」のような座標の形'],[/語以上|語以内/,'語数を数えながら書く'],[/字以内|字以上/,'字数を守って書く'],[/(\d+)\s*字で/,m=>m[1]+'字で書く']];
+function ysplit(t){return String(t).replace(/<br\s*\/?>/g,'。').replace(/<[^>]+>/g,'').split(/(?<=[。？?！!])/).map(s=>s.trim()).filter(Boolean)}
+function ybox(t,u){
+  let ss=ysplit(t);if(ss.length===1&&/、/.test(ss[0])){const a=ss[0].split('、');ss=[a.slice(0,-1).join('、'),a[a.length-1]].filter(x=>x.length>1)}const qs=[...ss].reverse().find(s=>/[？?]|□|書こう|答えよう|求めよう|選ぼう|しよう|なさい/.test(s))||ss[ss.length-1]||'',known=ss.filter(s=>s!==qs);
+  const em=s=>F(s).replace(/(何[a-zA-Zぁ-んァ-ヶ一-龥%％]{0,3}|いくつ|どれ|どこ|だれ|いつ|なぜ|どの|どちら|どう|どんな|□)/g,'<mark>$1</mark>');
+  const num=s=>F(s).replace(/([0-9０-９]+(?:[.．][0-9]+)?\s*(?:cm²|cm³|cm|mm|km|m²|m|kg|g|L|dL|mL|円|人|こ|個|本|冊|枚|分|秒|時間|時|日|度|°|％|%|倍|回|ページ)?)/g,'<b class="yn">$1</b>');
+  const words=YW.filter(([r])=>r.test(t)).slice(0,3).map(w=>w[1]);
+  const form=YFORM.map(([r,f])=>{const m=String(t).match(r);return m?(typeof f==='function'?f(m):f):null}).filter(Boolean);
+  if(!known.length&&!words.length&&!form.length&&!u?.p)return null;
+  const box=el('div',{className:'ybox'});
+  box.append(el('p',{className:'yh',textContent:'① きかれていること'}),el('p',{className:'yq',innerHTML:em(qs)}));
+  if(known.length)box.append(el('p',{className:'yh',textContent:'② わかっていること'}),el('ul',{},...known.map(s=>el('li',{innerHTML:num(s)}))));
+  if(u?.p)box.append(el('p',{className:'sm',textContent:'上の'+(u.pl||'文章')+'から、②や答えの手がかりをさがそう。'}));
+  if(words.length)box.append(el('p',{className:'yh',textContent:'③ 気をつけることば'}),el('ul',{},...words.map(w=>el('li',{textContent:w}))));
+  if(form.length)box.append(el('p',{className:'yh',textContent:'④ 答えの形'}),el('p',{textContent:form.join('、')}));
+  box.append(el('p',{className:'sm',textContent:'わかったら、①を自分のことばで言ってみよう。'}));
+  return box}
+function ybtn(t,u){if(!ybox(t,u))return '';
+  const w=el('div',{className:'yw'});let open=false,b;
+  b=el('button',{className:'b ybt',textContent:'🔍 問題をよみとく',onclick(){open=!open;b.textContent=open?'よみときを閉じる':'🔍 問題をよみとく';if(open){const x=ybox(t,u);w.append(x);x.scrollIntoView({block:'nearest'})}else w.querySelector('.ybox')?.remove()}});
+  b.setAttribute('aria-expanded','false');w.append(b);return w}
+(()=>{const s=document.createElement('style');s.textContent='.yw{margin:6px 0 10px}.ybt{font-size:.9em;padding:6px 12px}.ybox{border:1.5px solid var(--btn);border-radius:12px;padding:10px 14px;margin-top:8px}.ybox .yh{font-weight:700;margin:8px 0 2px;color:var(--btn)}.ybox .yq{font-size:1.05em}.ybox ul{margin:2px 0;padding-left:1.2em}.ybox mark{background:var(--hl2,#fff3b0);color:inherit;padding:0 2px;border-radius:3px}.ybox .yn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}';document.head.append(s)})();
 const V={plan:cfg,today,read,log,test,drill:units,more,sch,books,chal,teach,miss,note:nlist,kata(){$('kx').replaceChildren();kd()},road(){today();road()},real:reals,next,tq:tqv,about:()=>{},form:fmv,stage:stg,terms:()=>{}};
 const TB={plan:'more',miss:'more',note:'more',read:'more',kata:'more',real:'more',test:'log',next:'more',drill:'more',road:'more',books:'more',teach:'more',chal:'more',sch:'today'},SB={log:[['log','勉強'],['test','テスト']]};
 function route(){if(R){R=null;$('play').hidden=true;$('home').hidden=false}const h=location.hash.slice(1),v=h==='teach'||h.startsWith('t=')&&tin(h.slice(2))?'teach':h==='terms'?'terms':S.st!=='j'?(S.st&&['tq','log','about'].includes(h)?h:'stage'):!S.c?'plan':V[h]&&!(h==='next'&&!univ())?h:'today',tb=TB[v]||v;cv=v;document.querySelector('nav').hidden=S.st==='j'?!S.c:!S.st;{const mo=document.querySelector('nav a[href="#more"]');if(mo)mo.hidden=S.st!=='j';const o=$('l-s')?.options[0];if(o){o.text=o.value=S.st==='e'?'算数':'数学'}}if(v!=='plan')pc=null;if(v!=='kata'){krel();K.p=0}if(NT)nclose();if(v!=='read'){RC=null;rcoff()}if(v!=='miss'){MS=null;MF=null}if(v!=='read'&&RS){RS.halt?.();rstop();RS=null}
