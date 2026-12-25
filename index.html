@@ -45,7 +45,7 @@ nav a[aria-current]{color:var(--pur);font-weight:700}nav a[aria-current] svg{fil
 </style>
 <section id="v-plan" hidden><div class="w panel"><h2>学年と目標をえらぼう</h2><p class="sm" style="margin:6px 0 20px">あとで変えられるよ。</p>
 <h3>名前</h3><input id="p-nm" autocomplete="off" maxlength="20" placeholder="ニックネームでもOK" aria-label="名前" style="width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:17px;margin-top:10px"><p class="sm" style="margin:4px 0 26px"></p>
-<p class="sm" style="margin:0 0 10px">アプリの版：12/25 20:55</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
+<p class="sm" style="margin:0 0 10px">アプリの版：12/25 21:04</p><h3>見やすさ</h3><div id="p-ax"></div><h3>色</h3><div id="p-th"></div><h3>学校</h3><div class="ops" id="p-st" style="grid-template-columns:repeat(3,1fr)"></div><h3>今の学年</h3><div class="ops op2" id="p-g"></div><h3>受ける都道府県</h3><div style="margin:10px 0 26px"><select id="p-p" aria-label="受ける都道府県" style="width:100%;font-size:17px;min-height:50px"></select></div>
 <h3>志望校（3校まで）</h3><ol id="p-h" class="hl"></ol><p class="sm" id="p-hn" hidden>偏差値のめやすは、塾や模試の資料を見て入れてね。自分の模試の数字にも直せるよ。</p>
 <div id="p-s"><div class="sr"><select id="p-sp" aria-label="学校をさがす都道府県"></select><input id="p-q" autocomplete="off" placeholder="学校名でさがす（例：第一）" aria-label="学校名でさがす"></div><ul id="p-r" class="sl"></ul><p class="sm" id="p-rn" role="status"></p></div>
 <h3 style="margin-top:28px">5教科で、とりたい点</h3><div class="ops" id="p-t"></div><h3>高校のあと</h3><div class="ops" id="p-u"></div><h3>進み方</h3><div class="ops" id="p-a"></div>
@@ -1622,7 +1622,7 @@ function stg(){const P=$('stg');
       el('div',{className:'ul',style:'display:grid;gap:8px'},...av.filter(u=>u.s===SSJ).sort((a,b)=>b.g-a.g).map(u=>{const d=sdone(u);return el('button',{className:'b op',style:'text-align:left',onclick(){sbegin(sids(u),u.s+' '+u.t,{su:u.id})}},el('b',{textContent:u.t}),el('span',{className:'sm',textContent:`${SG[S.st][u.g-1]}　${d===u.q.length?'できた！':`できた ${d}／${u.q.length}`}`}))}))]
      :[el('p',{style:'margin:14px 0',textContent:'この学年の問題は、いま作っているところ。'})]),
     el('p',{className:'sm',style:'margin-top:18px',textContent:'問題は少しずつふやしていくよ。'}),
-    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/25 20:55'}));bkshow('stage')}
+    el('button',{className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/25 21:04'}));bkshow('stage')}
 function stend(){mxrec();const v=Object.values(R.res),n=v.length,ok=v.filter(x=>x===2).length,b=R;
   $('play').replaceChildren(el('h2',{textContent:'おつかれさま',style:'margin-top:20px'}),el('p',{style:'font-size:20px;margin:10px 0'},el('b',{textContent:`${n}問中 ${ok}問`,style:'font-size:34px;color:var(--pur)'}),' 一回でできた'),el('p',{style:'margin:6px 0 0',textContent:n-ok?`まちがえた${n-ok}問は、明日もう一度出るよ。そのとき思い出せたら、覚えた証拠。`:'全部できた！ この調子でいこう。'}),...(praise()?[el('p',{className:'sm',textContent:praise()})]:[]),
     el('div',{style:'display:grid;gap:10px;margin-top:22px'},...(b.su?[el('button',{className:'b m go',textContent:'もう一度',onclick(){const u=SUN[S.st].find(x=>x.id===b.su);sbegin(sids(u),b.name,{su:u.id})}})]:[]),el('button',{className:'b go',textContent:'もどる',onclick:quit})))}
@@ -1704,7 +1704,7 @@ function ssetup(P){const ni=el('input',{value:S.snm||'',maxLength:20,autocomplet
     el('h3',{style:'margin-top:18px',textContent:'見やすさ'}),axbox(),el('h3',{style:'margin-top:18px',textContent:'色'}),thpick(),
     ...(SSET?[]:[tosline()]),
     el('button',{type:'button',className:'b m go',style:'margin-top:18px',textContent:SSET?'もどる':'はじめる',onclick(){S.sg[S.st]=sgr();S.ssu[S.st]=1;save();SSET=0;HGF=null;stg();scrollTo(0,0)}}),
-    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/25 20:55'}))}
+    el('button',{type:'button',className:'b',style:'margin-top:10px',textContent:'小学・中学・高校をえらびなおす',onclick(){SSET=0;S.st=null;save();route()}}),el('p',{className:'sm',style:'margin-top:14px',textContent:'アプリの版：12/25 21:04'}))}
 
 // ---- 利用規約への同意の案内。運営者・連絡先は TOS_OP / TOS_MAIL に入れると規約に出る ----
 const TOS_OP='',TOS_MAIL='';
@@ -2047,13 +2047,14 @@ function hwparse(txt){const out=[];let sj='',bk='';
     l=l.replace(/[(][^)]*[)]/g,m=>/\d+\s*(?:ページ|枚|問|回)|p\.?\s*\d/i.test(m)&&!HWF.test(l)?m.slice(1,-1):' ').replace(/\s+/g,' ').trim();const s=(l.match(HWSJ)||[])[0];if(s&&l.replace(/[【】\[\]:：\s]/g,'').length<=s.length+1){sj=s;continue}const sj1=s||sj;
     let it=null,m;
     if(m=l.match(/p\.?\s*(\d{1,3})\s*(?:[~〜\-–ー〰]|\.{2,}|…)\s*p?\.?\s*(\d{1,3})/i)||l.match(/p\.?\s*(\d{1,3})\s*p\.?\s*(\d{1,3})/i)||l.match(/(\d{1,3})\s*(?:[~〜\-–ー〰]|\.{2,}|…)\s*(\d{1,3})\s*(?:ページ|頁|P\b)/i))it={k:'r',a:+m[1],b:+m[2],u:'ページ'};
+    else if(/毎日/.test(l)&&!/p\.?\s*\d/i.test(l))it={k:'d'};
     else if(HWF.test(l))it={k:'f'};
     else if(m=l.match(/(\d{1,3})\s*(?:[~〜\-–ー〰]|\.{2,}|…)\s*(\d{1,3})\s*(番|問|回|課|号)/))it={k:'r',a:+m[1],b:+m[2],u:m[3]};
     else if(m=l.match(/(\d{1,3})\s*(ページ|頁|枚|問|題|回|日分|こ|個|課|冊|本)/))it={k:'r',a:1,b:+m[1],u:m[2]==='頁'?'ページ':m[2]};
     else if(HWD.test(l))it={k:'d'};else continue;
     if(HWD.test(l)&&it.k!=='r')it={k:'d'};
     if(it.k==='r'&&!(it.b>=it.a&&it.b-it.a<400))continue;
-    let n=l.replace(/p\.?\s*\d+\s*(?:[~〜\-–ー〰]|\.{2,}|…)?\s*p\.?\s*\d+/ig,'').replace(/p\.?\s*\d+\s*(?:[~〜\-–ー〰]|\.{2,}|…)\s*\d+/ig,'').replace(/\d+\s*(?:[~〜\-–ー〰]|\.{2,}|…)\s*\d+\s*(?:ページ|頁|番|問|回|課|号|P\b)?/ig,'').replace(/\d+\s*(?:ページ|頁|枚|問|題|回|日分|こ|個|課|冊|本)/g,'').replace(/(?:提出|しめきり|締切|まで)[^、。]*$/,'').replace(/[、。:：\s]+$/,'').trim();
+    let n=l.replace(/p\.?\s*\d+\s*(?:[~〜\-–ー〰]|\.{2,}|…)?\s*p\.?\s*\d+/ig,'').replace(/p\.?\s*\d+\s*(?:[~〜\-–ー〰]|\.{2,}|…)\s*\d+/ig,'').replace(/\d+\s*(?:[~〜\-–ー〰]|\.{2,}|…)\s*\d+\s*(?:ページ|頁|番|問|回|課|号|P\b)?/ig,'').replace(/\d+\s*(?:ページ|頁|枚|問|題|回|日分|こ|個|課|冊|本)/g,'').replace(/(?:提出|しめきり|締切|まで)[^、。]*$/,'').replace(/毎日/g,'').replace(/[、。:：\s]+$/,'').trim();
     if(!n)n=it.k==='f'?(l.match(HWF)||['作品'])[0]:'課題';if(sj1&&!n.includes(sj1)&&it.k!=='d')n=sj1+' '+n;it.n=n.slice(0,24);it.id=uid();out.push(it)}
   return out}
 const hwds=(a,b)=>{const o=[];for(let d=new Date(a+'T00:00:00');;d.setDate(d.getDate()+1)){const s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(s>b||o.length>120)break;o.push(s)}return o};
