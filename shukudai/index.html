@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>やすみの しゅくだい</title><meta name="theme-color" content="#0f7b6c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="しゅくだい"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6fafb,#0f1a1d);--ink:light-dark(#14323a,#e8f1f2);--sub:light-dark(#5a6f75,#a9bcc0);--line:light-dark(#d3e3e6,#2c4247);--btn:light-dark(#0f7b6c,#2ea891);--tint:light-dark(#e3f2ef,#18302d);--ok:light-dark(#1f8a5b,#5fd19b);--hl2:light-dark(#eaf7f0,#163126)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans CJK JP",sans-serif}
+.w{max-width:560px;margin:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px))}h2{font-size:24px;margin:2px 0 10px}h3{font-size:19px;margin:20px 0 8px}p{margin:0 0 8px}.sm{font-size:14px;color:var(--sub)}
+.b{border:2px solid var(--line);background:none;color:inherit;font:inherit;border-radius:14px;padding:8px 14px;min-height:48px;cursor:pointer}.b.m{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}.b[aria-pressed=true]{border-color:var(--btn);background:var(--tint);font-weight:700}.lk{border:0;background:none;color:var(--btn);text-decoration:underline;font:inherit;min-height:44px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}input,select{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:6px 10px;min-height:44px;max-width:100%}label{display:block}
+.txg{display:block;height:12px;border-radius:6px;background:var(--tint);overflow:hidden;margin:6px 0}.txg i{display:block;height:100%;background:var(--ok)}
+.g6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g6 .b{min-height:60px;font-size:20px;font-weight:700}
+</style></head><body><div class="w"><h2 id="ttl">やすみの しゅくだい</h2><div id="hw-b"></div><p class="sm" style="margin-top:28px">写真の文字は、この スマホの中だけで 読み取ります。しゅくだいの記録も、この スマホの中だけに のこります。</p></div>
+<script>
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const md=s=>+s.slice(5,7)+'/'+ +s.slice(8),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const K='shukudai-v1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch{}S.l??=[];S.hw??=null;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+let ocw=null;const ocs=()=>ocw??=(async()=>{const b=new URL('../ocr/',location.href).href;await new Promise((ok,ng)=>{const s=el('script',{src:b+'tesseract.min.js',onload:ok,onerror:ng});document.head.append(s)});const w=await Tesseract.createWorker('jpn',1,{workerPath:b+'worker.min.js',corePath:b,langPath:b,gzip:true,workerBlobURL:false});return w})().catch(e=>{ocw=null;throw e});
+function setup(){const B=$('hw-b');const nm=el('input',{value:S.nm||'',placeholder:'なまえ（ニックネームでOK）',autocomplete:'off'});
+  B.replaceChildren(el('p',{textContent:'はじめに、おしえてね。'}),el('label',{},'なまえ',nm),el('p',{style:'margin-top:14px',textContent:'なん年生？'}),el('div',{className:'g6'},...[1,2,3,4,5,6].map(g=>el('button',{type:'button',className:'b',textContent:g+'年',onclick(){S.nm=nm.value.trim().slice(0,12);S.g=g;save();hwview()}}))))}
+// ---- 長期休みの課題：課題の写真を読み取り、期間・休みの日・ペースから毎日の分量を出す。遅れたら責めずに計算し直す ----
+let HWE=null,HWB='';const hap=(e,v)=>{e.setAttribute('aria-pressed',String(!!v));return e};
+const HWSJ=/国語|数学|算数|英語|理科|社会|技術|家庭|音楽|美術|保健|体育|書写|道徳|生活/;
+const HWF=/感想文|作文|自由研究|ポスター|習字|書道|書き初め|書初め|レポート|標語|工作|調べ学習|新聞|俳句|短歌|絵画|写生/;
+const HWD=/日記|毎日|あさがお|朝顔|観察記録|音読カード|生活表|生活記録/;
+const HWSTEP={感想文:['本を読む','下書き','清書'],作文:['テーマを決める','下書き','清書'],自由研究:['テーマを決める','調べる・実験','まとめる','仕上げ'],レポート:['調べる','下書き','清書'],新聞:['調べる','下書き','仕上げ'],ポスター:['下絵','色ぬり'],工作:['作る','仕上げ']};
+const hwsteps=n=>{for(const k in HWSTEP)if(n.includes(k))return HWSTEP[k];return['とりかかる','仕上げ']};
+// 1行ずつ「数学ワーク p.20〜45」「プリント5枚」「読書感想文」の形をさがす
+function hwparse(txt){const out=[];let sj='';
+  for(let l of String(txt).normalize('NFKC').split(/\n+/)){l=l.replace(/^[\s・●○◎■□◆◇\-*]*(?:\d{1,2}[.)、:]\s*)?/,'').replace(/\s+/g,' ').trim();if(l.length<2)continue;
+    l=l.replace(/[(][^)]*[)]/g,m=>/\d+\s*(?:ページ|枚|問|回)|p\.?\s*\d/i.test(m)&&!HWF.test(l)?m.slice(1,-1):' ').replace(/\s+/g,' ').trim();const s=(l.match(HWSJ)||[])[0];if(s&&l.replace(/[【】\[\]:：\s]/g,'').length<=s.length+1){sj=s;continue}const sj1=s||sj;
+    let it=null,m;
+    if(m=l.match(/p\.?\s*(\d{1,3})\s*[~〜\-–ー]\s*p?\.?\s*(\d{1,3})/i)||l.match(/p\.?\s*(\d{1,3})\s*p\.?\s*(\d{1,3})/i)||l.match(/(\d{1,3})\s*[~〜\-–ー]\s*(\d{1,3})\s*(?:ページ|頁|P\b)/i))it={k:'r',a:+m[1],b:+m[2],u:'ページ'};
+    else if(HWF.test(l))it={k:'f'};
+    else if(m=l.match(/(\d{1,3})\s*[~〜\-–ー]\s*(\d{1,3})\s*(番|問|回|課|号)/))it={k:'r',a:+m[1],b:+m[2],u:m[3]};
+    else if(m=l.match(/(\d{1,3})\s*(ページ|頁|枚|問|題|回|日分|こ|個|課|冊|本)/))it={k:'r',a:1,b:+m[1],u:m[2]==='頁'?'ページ':m[2]};
+    else if(HWD.test(l))it={k:'d'};else continue;
+    if(HWD.test(l)&&it.k!=='r')it={k:'d'};
+    if(it.k==='r'&&!(it.b>=it.a&&it.b-it.a<400))continue;
+    let n=l.replace(/p\.?\s*\d+\s*[~〜\-–ー]?\s*p\.?\s*\d+/ig,'').replace(/p\.?\s*\d+\s*[~〜\-–ー]\s*\d+/ig,'').replace(/\d+\s*[~〜\-–ー]\s*\d+\s*(?:ページ|頁|番|問|回|課|号|P\b)?/ig,'').replace(/\d+\s*(?:ページ|頁|枚|問|題|回|日分|こ|個|課|冊|本)/g,'').replace(/(?:提出|しめきり|締切|まで)[^、。]*$/,'').replace(/[、。:：\s]+$/,'').trim();
+    if(!n)n=it.k==='f'?(l.match(HWF)||['作品'])[0]:'課題';if(sj1&&!n.includes(sj1)&&it.k!=='d')n=sj1+' '+n;it.n=n.slice(0,24);it.id=uid();out.push(it)}
+  return out}
+const hwds=(a,b)=>{const o=[];for(let d=new Date(a+'T00:00:00');;d.setDate(d.getDate()+1)){const s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(s>b||o.length>120)break;o.push(s)}return o};
+const hwdow=s=>new Date(s+'T00:00:00').getDay();
+// 残りの量を、今日（今日の分を記録ずみなら明日）からの勉強日に分ける
+function hwplan(){const h=S.hw;if(!h?.z)return null;const t=day(),start=[h.a||t,t].sort().at(-1),last=hwds(start,h.z),bf=Math.max(0,+h.bf||0),end=last.length>bf+1?last[last.length-1-bf]:h.z;
+  const done=h.ld===t,days=hwds(start,end).filter(d=>!(h.off||[]).includes(d)&&!(done&&d===t));const W=days.map((d,i)=>h.pc==='front'?1.6-1.2*i/Math.max(1,days.length-1):h.pc==='wk'?([0,6].includes(hwdow(d))?2:1):1),WS=W.reduce((a,b)=>a+b,0)||1;
+  const P={};days.forEach(d=>P[d]=[]);
+  for(const it of h.it){if(it.k==='d'){for(const d of hwds(start,h.z))if(!(done&&d===t))(P[d]??=[]).push({it,w:it.n});continue}
+    if(it.k==='f'){const st=hwsteps(it.n),i0=it.pd||0;if(i0>=st.length||!days.length)continue;const rest=st.slice(i0),gap=days.length/rest.length;rest.forEach((s,j)=>{const d=days[Math.min(days.length-1,Math.floor(gap*j+gap/2))];P[d].push({it,w:`${it.n}：${s}`,st:i0+j})});continue}
+    const cur=it.pd??it.a-1,rem=it.b-cur;if(rem<=0||!days.length)continue;
+    if(+it.per>0){let c=cur;for(const d of days){if(c>=it.b)break;const to=Math.min(it.b,c+ +it.per);P[d].push({it,a:c+1,b:to});c=to}continue}
+    let acc=0,c=cur;days.forEach((d,i)=>{acc+=W[i];const to=cur+Math.round(rem*acc/WS);if(to>c){P[d].push({it,a:c+1,b:to});c=to}})}
+  return{days:Object.keys(P).sort(),P,end,done,late:days.length===0&&h.it.some(it=>it.k==='r'&&(it.pd??it.a-1)<it.b)}}
+const hwrng=x=>x.w||(x.it.u==='ページ'?`p.${x.a}${x.b>x.a?'〜'+x.b:''}`:`${x.a}${x.b>x.a?'〜'+x.b:''}${x.it.u}`);
+const hwtxt=x=>x.w||`${x.it.n} ${hwrng(x)}`;
+function hwtoday(){const p=hwplan();if(!p||day()<(S.hw.a||day())||day()>S.hw.z)return[];return(p.P[day()]||[])}
+async function hwread(fs){HWB='写真を読み取り中…（はじめは少し時間がかかるよ）';hwv();let txt='';try{const w=await ocs();await w.setParameters({tessedit_pageseg_mode:'6',tessedit_char_whitelist:''});for(const f of[...fs].slice(0,4))txt+=(await w.recognize(f)).data.text+'\n'}catch{HWB='読み取れなかったよ。明るい所で、真上からとってね。手で足すこともできるよ。';hwv();return}
+  txt=txt.normalize('NFKC').replace(/([^\x00-\x7F])[ \t]+(?=[^\x00-\x7F])/g,'$1').replace(/([^\x00-\x7F])[ \t]+(?=[^\x00-\x7F])/g,'$1');window.__hwr=txt;const l=hwparse(txt);HWE??={...(S.hw||{}),it:[...(S.hw?.it||[])]};HWE.it.push(...l);HWB=l.length?`${l.length}こ見つけたよ。まちがっていたら直してね。`:'課題が見つからなかったよ。手で足してね。';hwv()}
+function hwedit(){const f=HWE,box=el('div',{className:'hwe'}),e=el('p',{className:'sm',role:'status',textContent:HWB});
+  const inp=(o,k,ph,mode,w)=>{const i=el('input',{value:o[k]??'',placeholder:ph,autocomplete:'off',oninput(){o[k]=this.value}});if(mode)i.inputMode=mode;if(w)i.style.width=w;return i};
+  const file=el('input',{type:'file',accept:'image/*',multiple:true,hidden:true,onchange(){if(this.files.length)hwread(this.files)}});
+  box.append(el('div',{className:'row'},el('button',{type:'button',className:'b m',textContent:'📷 しゅくだいの紙を 写真で とる',onclick(){file.click()}}),file),e);
+  box.append(el('h3',{textContent:'しゅくだい'}),...f.it.map((it,i)=>{const typ=el('select',{onchange(){it.k=this.value;HWB='';hwv()}},...[['r','ページ・数'],['f','作品（作文など）'],['d','毎日（日記など）']].map(([v,t])=>el('option',{value:v,textContent:t,selected:it.k===v})));typ.setAttribute('aria-label','課題の種類');
+    return el('div',{className:'hwr'},el('div',{className:'row'},inp(it,'n','名前（例：数学ワーク）',null,'100%')),el('div',{className:'row'},typ,...(it.k==='r'?[inp(it,'a','から','numeric','4.5em'),'〜',inp(it,'b','まで','numeric','4.5em'),inp(it,'u','単位','', '4.5em'),el('label',{className:'sm'},'1日',inp(it,'per','自動','numeric','4em'))]:it.k==='f'?[el('span',{className:'sm',textContent:hwsteps(it.n||'').join('→')})]:[]),el('button',{type:'button',className:'lk',textContent:'消す',onclick(){f.it.splice(i,1);hwv()}})))}),
+    el('button',{type:'button',className:'b',textContent:'＋ 手で足す',onclick(){f.it.push({id:uid(),k:'r',n:'',a:1,b:'',u:'ページ'});hwv()}}));
+  const dt=(k,lab)=>el('label',{},lab,el('input',{type:'date',value:f[k]||'',onchange(){f[k]=this.value;hwv()}}));
+  box.append(el('h3',{textContent:'期間'}),el('div',{style:'display:grid;grid-template-columns:1fr 1fr;gap:8px'},dt('a','始める日'),dt('z','終わらせたい日（提出日）')),
+    el('label',{className:'sm',style:'display:flex;gap:8px;align-items:center'},'最後に予備の日を',el('select',{onchange(){f.bf=+this.value}},...[0,1,2,3,5].map(n=>el('option',{value:n,textContent:n+'日',selected:(f.bf??2)===n}))),'とっておく'));
+  if(f.a&&f.z&&f.z>=f.a){f.off??=[];const ds=hwds(f.a,f.z);box.append(el('p',{className:'sm',style:'margin-top:10px',textContent:'お休みの日（旅行・部活など）を押してね'}),el('div',{className:'hwcal'},...ds.map(d=>{const on=f.off.includes(d);return hap(el('button',{type:'button',className:'b'+(on?' off':''),textContent:md(d)+'（'+'日月火水木金土'[hwdow(d)]+'）',onclick(){const o=f.off.includes(d);f.off=o?f.off.filter(x=>x!==d):[...f.off,d];this.classList.toggle('off',!o);hap(this,!o)}}),on)})))}
+  box.append(el('h3',{textContent:'ペース'}),el('div',{className:'row'},...[['even','毎日同じくらい'],['front','最初にがんばる'],['wk','週末に多め']].map(([v,t])=>hap(el('button',{type:'button',className:'b',textContent:t,onclick(){f.pc=v;hwv()}}),(f.pc||'even')===v))),
+    el('p',{className:'sm',textContent:'「1日」に数を入れた課題は、その量ずつ進めるよ（空ならおまかせ）。'}));
+  const er=el('p',{className:'sm',role:'status'});
+  box.append(er,el('div',{className:'row',style:'margin-top:10px'},el('button',{type:'button',className:'b m',textContent:'この内容で予定を作る',onclick(){const it=f.it.map(x=>({...x,n:String(x.n||'').trim().slice(0,24),a:+String(x.a||1).normalize('NFKC').replace(/\D/g,'')||1,b:+String(x.b||'').normalize('NFKC').replace(/\D/g,''),per:+String(x.per||'').normalize('NFKC').replace(/\D/g,'')||0,u:String(x.u||'ページ').trim().slice(0,6)||'ページ'})).filter(x=>x.n);
+      if(!it.length){er.textContent='しゅくだいを 1つ以上 入れてね。';return}const bad=it.find(x=>x.k==='r'&&!(x.b>=x.a));if(bad){er.textContent=`「${bad.n}」の数を入れてね（「まで」は「から」より大きく）。`;return}if(!f.a||!f.z||f.z<f.a){er.textContent='始める日と、終わらせたい日を選んでね。';return}
+      const old=S.hw;it.forEach(x=>{const o=old?.it?.find(y=>y.id===x.id);if(o&&o.pd!=null)x.pd=x.k==='r'?Math.min(Math.max(o.pd,x.a-1),x.b):o.pd});S.hw={a:f.a,z:f.z,bf:f.bf??2,off:(f.off||[]).filter(d=>d>=f.a&&d<=f.z),pc:f.pc||'even',it,ld:old?.ld};HWE=null;HWB='';save();hwv()}}),
+    ...(S.hw?[el('button',{type:'button',className:'b',textContent:'やめる',onclick(){HWE=null;HWB='';hwv()}})]:[])));
+  return box}
+function hwview(){const B=$('hw-b');if(!B)return;document.title=hwseason()+'の しゅくだい';$('ttl').textContent=hwseason()+'の しゅくだい';if(!S.g)return setup();if(S.hw&&!HWE)return hwviewE();if(HWE||!S.hw){HWE??={a:day(),bf:2,pc:'even',off:[],it:[]};B.replaceChildren(el('p',{className:'sm',textContent:'おうちの人と いっしょに、しゅくだいの紙を 写真で とってね。好きなペースで、毎日の分を 出すよ。'}),hwedit());return}
+  const h=S.hw,p=hwplan(),t=day(),tl=hwtoday(),fin=h.it.every(it=>it.k==='d'||(it.k==='f'?(it.pd||0)>=hwsteps(it.n).length:(it.pd??it.a-1)>=it.b));
+  const tot=h.it.filter(i=>i.k!=='d'),pct=Math.round(tot.reduce((a,it)=>a+(it.k==='f'?(it.pd||0)/hwsteps(it.n).length:((it.pd??it.a-1)-(it.a-1))/(it.b-it.a+1)),0)/Math.max(1,tot.length)*100);
+  const out=[el('p',{className:'sm',textContent:`${md(h.a)}〜${md(h.z)}・予備${h.bf}日・${({even:'毎日同じくらい',front:'最初にがんばる',wk:'週末に多め'})[h.pc]}`}),el('span',{className:'txg'},el('i',{style:`width:${Math.max(0,Math.min(100,pct))}%`})),el('p',{className:'sm',textContent:fin?'ぜんぶ終わったね。おつかれさま！':`ぜんぶで ${pct}% できたよ。`})];
+  if(!fin){if(t<h.a)out.push(el('p',{textContent:`${md(h.a)}から始まるよ。`}));else if(p.done)out.push(el('p',{textContent:'今日の分はできたよ。明日からの分を計算し直したよ。'}));
+    else if(p.late)out.push(el('p',{textContent:'予定の日が終わったよ。「直す」で日にちを先にしよう。'}));
+    else if(tl.length){const ins=[];out.push(el('h3',{textContent:'今日の分'}),el('ul',{className:'hwt'},...tl.map(x=>{let c;if(x.it.k==='r'){c=el('input',{inputMode:'numeric',placeholder:`例 ${x.b}`,autocomplete:'off',style:'width:5.5em'});c.setAttribute('aria-label',x.it.n+' どこまでやった');ins.push([x,c])}else{c=el('input',{type:'checkbox'});c.style.cssText='width:24px;height:24px';ins.push([x,c])}return el('li',{},el('span',{textContent:hwtxt(x)}),x.it.k==='r'?el('label',{className:'sm'},'どこまで？',c):c)})),
+      el('button',{type:'button',className:'b m',textContent:'今日の分を記録',onclick(){let any=0,bad='';for(const[x,c]of ins){if(x.it.k==='r'){const v=+c.value.normalize('NFKC').replace(/\D/g,'');if(v&&!(v>=x.it.a-1&&v<=x.it.b))bad=`「${x.it.n}」は ${x.it.a}〜${x.it.b} の数字を入れてね。`;if(v&&v>=x.it.a-1&&v<=x.it.b){const from=(x.it.pd??x.it.a-1)+1;x.it.pd=v;any=1;if(v>=from)S.l.push({id:uid(),k:'hw',d:t,m:x.it.n,a:from,b:v,u:x.it.u})}}else if(c.checked){any=1;if(x.it.k==='f'){x.it.pd=Math.max(x.it.pd||0,x.st+1)}S.l.push({id:uid(),k:'hw',d:t,m:hwtxt(x)})}}if(bad){HWB=bad}else if(!any){HWB='やった所の数字を入れるか、できたものにチェックしてね。'}else{h.ld=t;HWB='';save()}hwv()}}),el('p',{className:'sm',role:'status',textContent:HWB}),
+      el('p',{className:'sm',textContent:'全部できなくても大丈夫。やった所まで入れれば、残りを毎日に分け直すよ。'}))}
+    else out.push(el('p',{textContent:'今日はお休みの日だよ。'}))}
+  if(!fin&&p.days.length)out.push(el('details',{className:'hwf'},el('summary',{textContent:'これからの予定'}),...p.days.filter(d=>d>t||(p.done&&d>=t)).map(d=>el('div',{className:'hwday'},el('b',{textContent:md(d)+'（'+'日月火水木金土'[hwdow(d)]+'）'}),el('span',{textContent:(p.P[d]||[]).map(hwtxt).join('・')||'—'})))));
+  out.push(el('div',{className:'row',style:'margin-top:12px'},el('button',{type:'button',className:'lk',textContent:'直す（課題・日にち・ペース）',onclick(){HWE=JSON.parse(JSON.stringify(S.hw));hwv()}}),el('button',{type:'button',className:'lk',textContent:'消す',onclick(){if(!confirm('長期休みの課題の予定を消す？'))return;S.hw=null;save();hwv()}})));
+  B.replaceChildren(...out)}
+function hwv(){hwview()}
+(()=>{const s=document.createElement('style');s.textContent='.hwe h3,#v-hw h3{margin:18px 0 8px}.hwr{border:1.5px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px;display:grid;gap:6px}.hwr .row{gap:6px}.hwr input,.hwr select{min-height:44px}.hwcal{display:flex;flex-wrap:wrap;gap:6px}.hwcal .b{min-height:40px;padding:4px 8px;font-size:14px}.hwcal .b.off{background:var(--tint);text-decoration:line-through;color:var(--sub)}.hwt{list-style:none;padding:0;margin:0 0 10px}.hwt li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.hwf{margin-top:14px}.hwf summary{min-height:44px;align-content:center;font-weight:700;cursor:pointer}.hwday{display:grid;grid-template-columns:6.5em 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}';document.head.append(s)})();
+
+// ---- 小学生むけ「長期休みの しゅくだい」：ひらがな・大きなボタン・「できた！」だけ・1日の時間の目安・スタンプ ----
+const HWIC=[[/日記|絵日記/,'📔'],[/音読/,'🗣️'],[/あさがお|朝顔|観察/,'🌱'],[/自由研究|研究/,'🔬'],[/感想文|作文/,'📝'],[/習字|書道|書き初め|書初め/,'🖌️'],[/絵|ポスター|写生|工作/,'🎨'],[/漢字/,'✏️'],[/計算|算数|数学/,'🔢'],[/国語/,'📖'],[/英語/,'🔤'],[/理科/,'🧪'],[/社会/,'🗾']];
+const hwic=n=>(HWIC.find(([r])=>r.test(n))||[0,'📄'])[1];
+const hwseason=()=>{const m=+((S.hw?.z||day()).slice(5,7));return m>=7&&m<=9?'夏休み':m>=12||m<=1?'冬休み':m<=4?'春休み':'長期休み'};
+// 1つ分の時間の目安（分）。学年が低いほど、1ページに時間がかかる
+function hwmin(x){const g=+(S.g||3),it=x.it;if(it.k==='d')return /日記|絵日記/.test(it.n)?10:5;if(it.k==='f')return 20;const n=x.b-x.a+1,u=it.u;return Math.round(n*(u==='ページ'?(g<=2?6:5):u==='枚'?8:u==='問'||u==='題'?1:u==='回'?3:5))}
+const hwcap=()=>Math.max(20,(+(S.g||3))*10+10);
+function hwsnap(){const h=S.hw,t=day();if(h.tdy?.d===t||h.ld===t||t<h.a||t>h.z)return;const p=hwplan();h.tdy={d:t,l:(p.P[t]||[]).map(x=>({id:x.it.id,st:x.st,a:x.a,b:x.b,w:x.w})),k:{}};save()}
+function hwtodayE(){const h=S.hw;if(h.tdy?.d!==day())return[];return h.tdy.l.map(x=>({...x,it:h.it.find(i=>i.id===x.id)})).filter(x=>x.it)}
+function hwviewE(){hwsnap();const B=$('hw-b'),h=S.hw,t=day(),p=hwplan(),tl=hwtodayE(),stp=h.stp||{};const T=document.querySelector('#v-hw h2');if(T)T.textContent=hwseason()+'の しゅくだい';
+  const fin=h.it.every(it=>it.k==='d'||(it.k==='f'?(it.pd||0)>=hwsteps(it.n).length:(it.pd??it.a-1)>=it.b));
+  const tot=h.it.filter(i=>i.k!=='d'),pct=Math.round(tot.reduce((a,it)=>a+(it.k==='f'?(it.pd||0)/hwsteps(it.n).length:((it.pd??it.a-1)-(it.a-1))/(it.b-it.a+1)),0)/Math.max(1,tot.length)*100);
+  const out=[];const dd=new Date(t+'T00:00:00');
+  out.push(...(S.nm?[el('p',{style:'font-weight:700;margin:0',textContent:S.nm+'さん、'+(h.ld===t?'きょうも がんばったね':'きょうも いっしょに やろう')})]:[]),el('div',{className:'hwe-top'},el('b',{textContent:`${dd.getMonth()+1}月${dd.getDate()}日（${'日月火水木金土'[dd.getDay()]}）`}),el('span',{textContent:`スタンプ ${Object.keys(stp).length}こ`})),el('span',{className:'txg'},el('i',{style:`width:${Math.max(0,Math.min(100,pct))}%`})),el('p',{className:'sm',textContent:fin?'ぜんぶ おわったね！ よく がんばったね':`しゅくだい ぜんぶで ${pct}% できたよ`}));
+  if(fin)out.push(el('div',{className:'hwe-stamp',textContent:'🎉'}));
+  else if(t<h.a)out.push(el('p',{className:'hwe-msg',textContent:`${md(h.a)}から はじまるよ`}));
+  else if(h.ld===t)out.push(el('div',{className:'hwe-stamp',textContent:'🌸'}),el('p',{className:'hwe-msg',textContent:'きょうは おしまい！ また あしたね'}));
+  else if(tl.length){const mins=tl.reduce((a,x)=>a+hwmin(x),0),dn=h.tdy.k;
+    out.push(el('h3',{textContent:`きょうの しゅくだい（だいたい ${mins}分）`}),el('ul',{className:'hwe-l'},...tl.map((x,i)=>{const k=x.it.id+':'+(x.st??''),on=!!dn[k];return el('li',{className:on?'on':''},el('span',{className:'ic',textContent:hwic(x.it.n)}),el('span',{className:'tx'},el('b',{textContent:x.w?x.w:x.it.n}),x.w?'':el('span',{textContent:hwrng(x)})),el('button',{type:'button',className:'b'+(on?' m':''),textContent:on?'✓ できた':'できた？',onclick(){hwtap(x,k);hwfin(tl)}}))})),
+      el('p',{className:'sm',textContent:'できなかった分は、あしたからの よていに まわすから だいじょうぶ。'}))}
+  else if(p.late)out.push(el('p',{className:'hwe-msg',textContent:'よていの日が おわったよ。おうちの人と 日にちを なおそう'}));
+  else out.push(el('p',{className:'hwe-msg',textContent:'きょうは おやすみの日だよ'}));
+  // スタンプのカレンダー
+  if(h.a&&h.z){const ds=hwds(h.a,h.z);out.push(el('h3',{textContent:'スタンプ'}),el('div',{className:'hwe-cal'},...[...'日月火水木金土'].map(w=>el('span',{className:'wk',textContent:w})),...Array.from({length:hwdow(ds[0])},()=>el('span')),...ds.map(d=>el('div',{className:(stp[d]?'y ':'')+(d===t?'t ':'')+((h.off||[]).includes(d)?'off':''),textContent:+d.slice(8)}))))}
+  if(!fin&&p.days.length)out.push(el('details',{className:'hwf'},el('summary',{textContent:'これからの よてい'}),...p.days.filter(d=>d>t||(p.done&&d>=t)).map(d=>{const l=p.P[d]||[];return el('div',{className:'hwday'},el('b',{textContent:md(d)+'（'+'日月火水木金土'[hwdow(d)]+'）'}),el('span',{textContent:(l.map(x=>hwic(x.it.n)+' '+hwtxt(x)).join('　')||'—')+(l.length?`（${l.reduce((a,x)=>a+hwmin(x),0)}分）`:'')}))})));
+  const mx=Math.max(0,...p.days.map(d=>(p.P[d]||[]).reduce((a,x)=>a+hwmin(x),0)));
+  out.push(el('details',{className:'hwf hwp'},el('summary',{textContent:'おうちの人へ'}),el('p',{className:'sm',textContent:`1日の めやすは、${S.g||'?'}年生で ${hwcap()}分くらい（学年×10分＋10分）。いちばん多い日は ${mx}分の よていです。`+(mx>hwcap()+10?'少し多いので、お休みの日をへらすか、ペースを「毎日同じくらい」にすると楽になります。':'')}),
+    el('div',{className:'row'},el('button',{type:'button',className:'b',textContent:'しゅくだい・日にちを なおす',onclick(){HWE=JSON.parse(JSON.stringify(S.hw));hwv()}}),el('button',{type:'button',className:'lk',textContent:'けす',onclick(){if(!confirm('しゅくだいの よていを けしますか？'))return;S.hw=null;save();hwv()}}))));
+  B.replaceChildren(...out)}
+function hwtap(x,k){const t=day(),h=S.hw,dn=h.tdy.k,it=x.it;if(dn[k]){const o=dn[k];if(it.k==='r'||it.k==='f')it.pd=o.p;S.l=S.l.filter(e=>e.id!==o.l);delete dn[k];if(h.ld===t){delete h.ld;delete (h.stp||{})[t]}}else{const lid=uid(),prev=it.pd;if(it.k==='r'){const from=(it.pd??it.a-1)+1;it.pd=Math.max(it.pd??it.a-1,x.b);S.l.push({id:lid,k:'hw',d:t,m:it.n,a:from,b:x.b,u:it.u})}else{if(it.k==='f')it.pd=Math.max(it.pd||0,x.st+1);S.l.push({id:lid,k:'hw',d:t,m:hwtxt(x)})}dn[k]={p:prev,l:lid}}save()}
+function hwfin(tl){const t=day(),h=S.hw;if(tl.length&&tl.every(x=>h.tdy.k[x.it.id+':'+(x.st??'')])){h.ld=t;(h.stp??={})[t]=1;save()}hwv()}
+(()=>{const s=document.createElement('style');s.textContent='.hwe-top{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 8px}.hwe-top b{font-size:22px}.hwe-top span{font-weight:700;color:var(--btn)}.hwe-l{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}.hwe-l li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px}.hwe-l li.on{border-color:var(--ok,#1f8a5b);background:var(--hl2,#eef8f2)}.hwe-l .ic{font-size:32px;text-align:center}.hwe-l .tx b{display:block;font-size:19px;line-height:1.4}.hwe-l .tx span{font-size:17px}.hwe-l .b{min-height:56px;min-width:96px;font-size:18px;font-weight:700;white-space:nowrap}.hwe-cal .wk{font-size:13px;color:var(--sub);text-align:center}.hwe-stamp{font-size:84px;text-align:center;margin:10px 0 0;animation:hwpop .6s}@keyframes hwpop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}.hwe-msg{font-size:21px;font-weight:700;text-align:center;margin:8px 0 14px}.hwe-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.hwe-cal div{aspect-ratio:1;border:1.5px solid var(--line);border-radius:10px;display:grid;place-items:center;font-size:14px;position:relative}.hwe-cal .y::after{content:"🌸";position:absolute;font-size:24px}.hwe-cal .t{border:2.5px solid var(--btn)}.hwe-cal .off{opacity:.45}.hwp{margin-top:20px}';document.head.append(s)})();
+
+hwview();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// Androidのホーム画面に置く案内
+let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;const b=el('button',{type:'button',className:'b',style:'margin-top:16px',textContent:'📲 ホーム画面に おく',onclick(){ip.prompt();ip.userChoice.finally(()=>b.remove())}});document.querySelector('.w').append(b)});
+</script></body></html>
